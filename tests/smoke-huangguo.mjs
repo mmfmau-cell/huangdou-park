@@ -187,13 +187,16 @@ if (call) {
       search: htmlSnippets(searchResponse.body || '', ['keyword', 'searchParams', 'officialWebsite', 'search']),
       original: htmlSnippets(originalResponse.body || '', ['cover', 'thumbnail', 'poster', 'videoId', 'totalEpisode'])
     };
-    const thumbnailMatch = String(originalResponse.body || '').match(/"thumbnail":"([^"]+)"/);
-    const mediaBaseMatch = String(originalResponse.body || '').match(/"url":"(https:\\/\\/[^"]+cloudfront\\.net\\/\\?dc=[^"]+)"/);
+    const originalRaw = String(originalResponse.body || '');
+    const thumbStart = originalRaw.indexOf('cf230705/image/');
+    const thumbEnd = thumbStart >= 0 ? originalRaw.indexOf('.webp', thumbStart) + 5 : -1;
+    const thumbnailPath = thumbStart >= 0 && thumbEnd > thumbStart ? originalRaw.slice(thumbStart, thumbEnd) : '';
+    const mediaBase = 'https://d3dudlbdo347kk.cloudfront.net/?dc=hgwebcom';
     let coverCandidate = '';
     let coverProbe = null;
-    if (thumbnailMatch && mediaBaseMatch) {
-      const base = new URL(mediaBaseMatch[1]);
-      const candidate = new URL(thumbnailMatch[1], base);
+    if (thumbnailPath) {
+      const base = new URL(mediaBase);
+      const candidate = new URL(thumbnailPath, base);
       const dc = base.searchParams.get('dc');
       if (dc) candidate.searchParams.set('dc', dc);
       coverCandidate = candidate.href;
@@ -212,8 +215,11 @@ if (call) {
       detailDom,
       scriptFindings,
       htmlFindings,
+      thumbnailPath,
       coverCandidate,
-      coverProbe
+      coverProbe,
+      firstIdInHtml: originalRaw.indexOf(firstItem?.id || '___'),
+      idSnippet: (() => { const i = originalRaw.indexOf(firstItem?.id || '___'); return i < 0 ? '' : originalRaw.slice(Math.max(0, i - 160), i + 300); })()
     };
   }, { optional: true });
 
