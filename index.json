@@ -15,11 +15,11 @@
     {
       "key": "yeguo_duanju",
       "name": "野果短剧（测试版）",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "minAppVersion": "0.9.2",
-      "description": "0.1.2：修复媒体权限声明并启用 AES-CBC 封面解密；自动接口测试通过，Android 实机播放待用户复测。",
-      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/yeguo-duanju-0.1.2.js",
-      "sha256": "2c5838c400ab6b4fbff046578346c5a179ca6037bb56c6dfb6daee353752fa7f",
+      "description": "0.1.3：HLS 改用应用协议要求的 browser 媒体模式；列表、搜索、详情、播放地址与接口自动测试通过。封面解码及 Android 实机播放仍待验收。",
+      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/yeguo-duanju-0.1.3.js",
+      "sha256": "a49e7647333ee59c5d83c318aa18f0dc82a17cfd27841940327b938dbe733b6d",
       "apiVersion": 2
     }
   ]
