@@ -1,0 +1,71 @@
+# 独立站点适配清单
+
+本项目采用**一站一插件**：每个站点独立实现和验收，不因接口看起来相似就默认共用代码。可在确认协议相同后抽取公共工具，但每个站点仍保留独立入口、版本和测试记录。
+
+## 验收标准
+
+每个站点完成后，逐项记录以下结果：
+
+- [ ] 插件可被 Hentai-Park v0.17.0 加载，manifest 与权限声明有效
+- [ ] 首页/分类列表、分页和分类筛选
+- [ ] 搜索及分页（源站支持时）
+- [ ] 详情、封面、简介和标签
+- [ ] 分集/章节列表
+- [ ] 播放地址解析，区分 HLS/MP4，并保留必要请求头
+- [ ] 失败场景、域名变化和空数据处理
+- [ ] 真实站点流程测试；未能实测的项目明确标记，不以静态检查代替
+- [ ] 写入索引并核对 SHA-256
+
+## 41 个站点
+
+| 状态 | Key | 站点 | 原始类型 | 当前阶段 |
+|---|---|---|---|---|
+| [ ] | `bf_hg` | 🔞 黄果短剧 | tvbox-api | 待检查 |
+| [ ] | `bf_avdb` | 🔞 AVDB（FongMi专用） | javascript | 待检查 |
+| [ ] | `bf_getav` | 🔞 GetAV（免代理） | javascript | 待检查 |
+| [ ] | `adapter_missav_media` | 🔞 MissAV官方 | tvbox-api | 待检查 |
+| [ ] | `bf_hsc` | 🔞 黄色仓库 | tvbox-api | 待检查 |
+| [ ] | `py_hanime1` | Hanime1（免翻） | python | 待检查 |
+| [ ] | `py_hanxiucao` | 含羞草（免改地址） | python | 待检查 |
+| [ ] | `py_anwangtiantang` | 暗网天堂 | python | 待检查 |
+| [ ] | `py_lulidao18` | 萝莉岛18 | python | 待检查 |
+| [ ] | `bf_av123` | 🔞 123AV | javascript | 待检查 |
+| [ ] | `bf_kanav` | 🔞 KanAV | javascript | 待检查 |
+| [ ] | `py_mitaozb` | 蜜桃ZB | python | 待检查 |
+| [ ] | `bf_hdou` | 🔞 黄桃短剧 | tvbox-api | 待检查 |
+| [ ] | `bf_dj91` | 🔞 91短剧 | tvbox-api | 待检查 |
+| [ ] | `bf_yg` | 🔞 野果短剧（FongMi专用） | javascript | 待检查 |
+| [ ] | `bf_e18` | 🔞 18J | tvbox-api | 待检查 |
+| [ ] | `bf_bh` | 🔞 笔盒 | tvbox-api | 待检查 |
+| [ ] | `bf_uu` | 🔞 uu视频 | tvbox-api | 待检查 |
+| [ ] | `bf_b5x` | 🔞 5x5x影院 | tvbox-api | 待检查 |
+| [ ] | `bf_xanimu` | 🔞 Xanimu卡通 | tvbox-api | 待检查 |
+| [ ] | `bf_cartoon18` | 🔞 成人卡通 | tvbox-api | 待检查 |
+| [ ] | `bf_qimao` | 🔞 七猫短剧 | tvbox-api | 待检查 |
+| [ ] | `bf_cdj` | 🔞 超短剧 | tvbox-api | 待检查 |
+| [ ] | `bf_h51` | 🔥 51黑料 | tvbox-api | 待检查 |
+| [ ] | `bf_xqy` | 🔞 兴趣院 | tvbox-api | 待检查 |
+| [ ] | `bf_ll` | 🔞 爱了爱了 | tvbox-api | 待检查 |
+| [ ] | `r18_00` | 豆豆资源 | tvbox-api | 待检查 |
+| [ ] | `r18_01` | 乐播资源 | tvbox-api | 待检查 |
+| [ ] | `r18_02` | 奶子资源 | tvbox-api | 待检查 |
+| [ ] | `r18_04` | 爱坤资源 | tvbox-api | 待检查 |
+| [ ] | `r18_05` | 番号资源 | xml-api | 待检查 |
+| [ ] | `r18_06` | 成人站 | xml-api | 待检查 |
+| [ ] | `r18_07` | 滴滴资源 | tvbox-api | 待检查 |
+| [ ] | `r18_08` | 黑料API | tvbox-api | 待检查 |
+| [ ] | `r18_09` | 火速资源 | tvbox-api | 待检查 |
+| [ ] | `bf_avxq` | 🔞 AV星球 | tvbox-api | 待检查 |
+| [ ] | `bf_ixxx` | 🔞 Ixxx | tvbox-api | 待检查 |
+| [ ] | `bf_mq` | 🔞 秘圈 | tvbox-api | 待检查 |
+| [ ] | `bf_nc` | 🔞 嫩草（FongMi专用） | javascript | 待检查 |
+| [ ] | `bf_mb` | 🔞 秒播 | tvbox-api | 待检查 |
+| [ ] | `adapter_missav` | 🔞 MissAV | tvbox-api | 待检查 |
+
+## 实施约定
+
+1. 每个已迁移站点放在 `sources/<key>.js`，独立维护。
+2. 未完成测试的插件不加入正式安装索引。
+3. 需要 Cookie/Token 的站点通过插件设置让用户自行填写，不提交个人凭据。
+4. 原始 TVBox API、JS、Python、XML 入口分别分析；不假定它们属于同一协议。
+5. 每次提交更新本清单，记录代码、测试和已知限制。
