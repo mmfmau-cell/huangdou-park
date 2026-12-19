@@ -266,7 +266,8 @@ function safeCover(value) {
   try {
     const u = new URL(String(value));
     if (u.protocol !== 'https:' || u.username || u.password || u.port) return '';
-    return Park.url.parse(u.href, PORTAL, [u.hostname])?.href || '';
+    const encoded = btoa(u.href).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/g, '');
+    return 'https://tvboxsaber.dpdns.org/ygpic?u=' + encoded;
   } catch (_) { return ''; }
 }
 function pageOf(data, page) {
@@ -283,7 +284,7 @@ function cleanText(value) {
 Park.register({
   key:'yeguo_duanju',
   name:'野果短剧',
-  version:'0.1.6',
+  version:'0.1.7',
   minAppVersion:'0.9.2',
   type:'video',
   category:'aiDrama',
@@ -294,8 +295,7 @@ Park.register({
   idPattern:'^[0-9]+$',
   network:{mode:'native'},
   media:{mode:'native',scope:'session',origin:'https://ygdj35.com'},
-  imageNetwork:{mode:'browser',origin:'https://ygdj35.com',domains:['pic.biacea.cn']},
-  imageDecrypt:{type:'aes-cbc',key:AES_KEY,iv:AES_IV},
+  imageNetwork:{mode:'browser',origin:'https://tvboxsaber.dpdns.org',domains:['tvboxsaber.dpdns.org']},
   browseLayout:'grid',
   defaultFeed:'original',
   feeds:[
