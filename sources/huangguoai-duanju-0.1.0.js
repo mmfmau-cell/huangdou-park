@@ -40,17 +40,19 @@ function pointAdd(q,r) {
   return {x,y};
 }
 function pointMul(k,point) { let r=null,q=point,n=k;while(n>0n){if(n&1n)r=pointAdd(r,q);q=pointAdd(q,q);n>>=1n;}return r; }
-function randomScalar() { const raw=Park.crypto.randomBytes(32);return (toBig(raw)%(N-1n))+1n; }
-function hmacSha256(key,data) {
-  let k=key.slice(); if(k.length>64)k=Park.crypto.digestBytes('sha256',k);
+async function randomScalar() { const raw=await Park.crypto.randomBytes(32);return (toBig(raw)%(N-1n))+1n; }
+async function hmacSha256(key,data) {
+  let k=key.slice();
+  if(k.length>64)k=await Park.crypto.digestBytes('sha256',k);
   while(k.length<64)k.push(0);
   const inner=xor(k,new Array(64).fill(0x36));
   const outer=xor(k,new Array(64).fill(0x5c));
-  return Park.crypto.digestBytes('sha256',concat(outer,Park.crypto.digestBytes('sha256',concat(inner,data))));
+  const innerHash=await Park.crypto.digestBytes('sha256',concat(inner,data));
+  return await Park.crypto.digestBytes('sha256',concat(outer,innerHash));
 }
-function hkdf(ikm,salt,info) {
-  const prk=hmacSha256(salt,ikm);
-  return hmacSha256(prk,concat(info,[1]));
+async function hkdf(ikm,salt,info) {
+  const prk=await hmacSha256(salt,ikm);
+  return await hmacSha256(prk,concat(info,[1]));
 }
 function ivFor(seq) { return [0,0,0,0,0,0,0,0,(seq>>>24)&255,(seq>>>16)&255,(seq>>>8)&255,seq&255]; }
 function safeCover(value) {
@@ -92,7 +94,7 @@ async function requestJson(plugin,url,options={}) {
   try{return JSON.parse(String(r.body||''));}catch(_){throw Park.error('PARSE','黄果接口返回无效 JSON');}
 }
 async function handshake(plugin,scope) {
-  const scalar=randomScalar();
+  const scalar=await randomScalar();
   const pub=pointMul(scalar,{x:GX,y:GY});
   const clientPub=[4,...to32(pub.x),...to32(pub.y)];
   const hello=await requestJson(plugin,ORIGIN+'/api/'+scope+'/request',{method:'POST',json:{v:1,type:'hello',client_pub:b64url(clientPub)}});
@@ -119,16 +121,16 @@ async function encryptedCall(plugin,scope,path,method='GET',body='') {
     let s=sessions[scope];
     if(!s||s.expiresAt-Math.floor(Date.now()/1000)<=5||s.seq>=16384)s=sessions[scope]=await handshake(plugin,scope);
     const seq=++s.seq,ts=Math.floor(Date.now()/1000)+s.clockOffset;
-    const request={request:{method,path,body:body?b64(utf8(body)):'',content_type:body?'application/json':'',visitor_id:visitorId(),channel_code:''}};
+    const request={request:{method,path,body:body?b64(utf8(body)):'',content_type:body?'application/json':'',visitor_id:await visitorId(),channel_code:''}};
     const plaintext=utf8(JSON.stringify(request));
     const aad=utf8(''+new TextDecoder().decode(concat(s.info,utf8('\nreq\n'+seq+'\n'+ts))));
-    const encrypted=Park.crypto.aesGcmEncrypt(hex(plaintext),s.reqKey,hex(ivFor(seq)),hex(aad));
+    const encrypted=await Park.crypto.aesGcmEncrypt(hex(plaintext),s.reqKey,hex(ivFor(seq)),hex(aad));
     const envelope={v:1,type:'call',kid:s.kid,sid:s.sid,seq,ts,ciphertext:b64url(encrypted)};
     const response=await requestJson(plugin,ORIGIN+'/api/'+scope+'/request',{method:'POST',json:envelope});
     if(response.type!=='result'||response.kid!==s.kid||response.sid!==s.sid||Number(response.seq)!==seq||Number(response.ts)!==ts)
       throw Park.error('PARSE','黄果加密响应校验失败');
     const resAad=utf8(new TextDecoder().decode(concat(s.info,utf8('\nres\n'+seq+'\n'+ts))));
-    const plain=Park.crypto.aesGcmDecrypt(hex(fromB64url(response.ciphertext)),s.resKey,hex(ivFor(seq)),hex(resAad));
+    const plain=await Park.crypto.aesGcmDecrypt(hex(fromB64url(response.ciphertext)),s.resKey,hex(ivFor(seq)),hex(resAad));
     const wrapped=JSON.parse(new TextDecoder().decode(new Uint8Array(plain)));
     if(!wrapped||Number(wrapped.status)<200||Number(wrapped.status)>=300)throw Park.error('HTTP','黄果内部接口请求失败');
     const raw=JSON.parse(new TextDecoder().decode(new Uint8Array(unb64(wrapped.body))));
@@ -140,7 +142,7 @@ async function encryptedCall(plugin,scope,path,method='GET',body='') {
   return next;
 }
 let visitor='';
-function visitorId(){if(!visitor)visitor=hex(Park.crypto.randomBytes(16));return visitor;}
+async function visitorId(){if(!visitor)visitor=hex(await Park.crypto.randomBytes(16));return visitor;}
 async function publicGet(plugin,path) {
   // 公开只读 GET 优先直连；服务端拒绝时通过 public 通道重试。
   try {
