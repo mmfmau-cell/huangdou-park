@@ -26,3 +26,8 @@ ported or working until its adapter is implemented and tested.
 
 Some entries may require site-specific cookies or tokens. Those will be exposed
 as user configuration rather than embedding private credentials.
+
+
+## 当前进度（2026-12-19）
+
+黄果短剧官方站插件已推进到 0.4.0。使用 Hentai-Park v0.17.0 官方 Node source-runner 验证了插件加载、原创列表分页、搜索、详情和公开单集 HLS 清单请求。Android 原生播放器实机播放和封面 CDN 解析仍未完成，因此插件暂不加入正式 index.json；请勿将当前 sources 文件视为已发布的稳定安装版本。
