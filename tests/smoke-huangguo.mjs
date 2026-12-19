@@ -203,7 +203,7 @@ if (call) {
         for (let count = 0; count < 8; count++) {
           const index = source.toLowerCase().indexOf(term.toLowerCase(), from);
           if (index < 0) break;
-          output.push({ term, snippet: source.slice(Math.max(0, index - 100), Math.min(source.length, index + 240)).replace(/\\s+/g, ' ') });
+          output.push({ term, snippet: source.slice(Math.max(0, index - 300), Math.min(source.length, index + (term === 'episodes' ? 1400 : 240))).replace(/\\s+/g, ' ') });
           from = index + term.length;
         }
       }
