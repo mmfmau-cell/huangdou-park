@@ -1,6 +1,7 @@
 // 黄果短剧官方站（huangguo.com）
 // Hentai-Park v0.17.0 adapter. Only the official origin is queried.
 const ORIGIN = 'https://huangguo.com';
+const API_ORIGIN = 'https://dqsibjrdsxx5r.cloudfront.net';
 const UA = 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36';
 
 function safeUrl(value, base = ORIGIN) {
@@ -72,28 +73,69 @@ function getMeta(doc, selector) {
   const el = doc.querySelector(selector);
   return el ? (el.getAttribute('content') || '') : '';
 }
+function extractJsonObjectAfterKey(source, key) {
+  const marker = '"' + key + '":{';
+  const index = source.indexOf(marker);
+  if (index < 0) return null;
+  const start = index + marker.length - 1;
+  let depth = 0, inString = false, escaped = false;
+  for (let i = start; i < source.length; i++) {
+    const ch = source[i];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (ch === '\\') escaped = true;
+      else if (ch === '"') inString = false;
+      continue;
+    }
+    if (ch === '"') inString = true;
+    else if (ch === '{') depth++;
+    else if (ch === '}' && --depth === 0) {
+      try { return JSON.parse(source.slice(start, i + 1)); } catch (_) { return null; }
+    }
+  }
+  return null;
+}
+function extractInitialVideo(html) {
+  const marker = 'self.__next_f.push([1,';
+  let pos = 0;
+  while ((pos = html.indexOf(marker, pos)) >= 0) {
+    const quoteStart = pos + marker.length;
+    let quoteEnd = quoteStart + 1;
+    let escaped = false;
+    for (; quoteEnd < html.length; quoteEnd++) {
+      const ch = html[quoteEnd];
+      if (escaped) { escaped = false; continue; }
+      if (ch === '\\') { escaped = true; continue; }
+      if (ch === '"') break;
+    }
+    if (quoteEnd >= html.length) break;
+    try {
+      const decoded = JSON.parse(html.slice(quoteStart, quoteEnd + 1));
+      const video = extractJsonObjectAfterKey(decoded, 'initialVideo');
+      if (video && Array.isArray(video.episodes)) return video;
+    } catch (_) {}
+    pos = quoteEnd + 1;
+  }
+  return null;
+}
 function parseDetail(html, pageUrl, id) {
   const doc = Park.html.parse(html);
-  const title = getMeta(doc, 'meta[property="og:title"]') || clean(doc.querySelector('h1')) ||
+  const video = extractInitialVideo(html);
+  const title = video?.title || getMeta(doc, 'meta[property="og:title"]') || clean(doc.querySelector('h1')) ||
     (doc.querySelector('title') && clean(doc.querySelector('title'))) || String(id);
-  const description = getMeta(doc, 'meta[name="description"]') ||
+  const description = video?.description || getMeta(doc, 'meta[name="description"]') ||
     getMeta(doc, 'meta[property="og:description"]') || clean(doc.querySelector('main p'));
-  const cover = safeImageUrl(getMeta(doc, 'meta[property="og:image"]'), pageUrl);
-  const chapters = [];
-  const seen = new Set();
-  // Only explicit episode metadata is trusted. Generic links include related works
-  // whose titles contain phrases such as “全10集”; those are not episode buttons.
-  for (const el of doc.querySelectorAll('[data-episode], [data-episode-id]')) {
-    const label = clean(el) || el.getAttribute('aria-label') || '';
-    if (/锁|前往\s*App|App查看|VIP|解锁/i.test(label)) continue;
-    const raw = el.getAttribute('data-episode-id') || el.getAttribute('data-episode') || '';
-    const match = label.match(/(?:第\s*)?(\d+)\s*(?:集|期)/) || label.match(/EP\s*(\d+)/i);
-    const episodeId = String(raw || (match && match[1]) || '').trim();
-    if (!episodeId || seen.has(episodeId)) continue;
-    seen.add(episodeId);
-    chapters.push({ id: episodeId, title: label || ('第' + episodeId + '集') });
-  }
-  return { id: String(id), title, cover, subtitle: description, chapters };
+  const rawEpisodes = Array.isArray(video?.episodes) ? video.episodes : [];
+  const freeCount = Number(video?.freeEpisodeCount);
+  const publicEpisodes = Number.isFinite(freeCount)
+    ? rawEpisodes.slice(0, Math.max(0, freeCount))
+    : rawEpisodes;
+  const chapters = publicEpisodes
+    .filter(ep => ep && ep.chapterId && ep.url && Number(ep.episode) > 0)
+    .map(ep => ({ id: String(ep.chapterId), title: ep.title || ('第' + ep.episode + '集') }));
+  const result = { id: String(id), title, cover: '', subtitle: description, chapters: chapters.length > 1 ? chapters : [] };
+  if (chapters.length === 1) result.singleChapterId = chapters[0].id;
+  return result;
 }
 function buildSearchFields(form, fieldName, keyword, page) {
   const fields = {};
@@ -111,7 +153,7 @@ function buildSearchFields(form, fieldName, keyword, page) {
 Park.register({
   key: 'huangguo_official',
   name: '黄果短剧（官方）',
-  version: '0.3.3',
+  version: '0.4.0',
   minAppVersion: '0.9.2',
   type: 'video',
   category: 'aiDrama',
@@ -169,23 +211,33 @@ Park.register({
     const slug = String(id || '');
     if (!/^[a-z0-9-]+$/i.test(slug)) throw Park.error('INVALID_ID', '无效作品编号');
     const result = await getPage(this, '/videos/' + encodeURIComponent(slug));
-    const detail = parseDetail(result.html, result.url, slug);
-    if (episodeId !== '_' && !detail.chapters.some(chapter => chapter.id === String(episodeId))) {
-      throw Park.error('NOT_FOUND', '该集数未在官网公开选集列表中找到');
+    const video = extractInitialVideo(result.html);
+    if (!video || !video.id || !Array.isArray(video.episodes)) {
+      throw Park.error('UNSUPPORTED', '官网页面没有提供可验证的公开剧集数据');
     }
-    if (detail.chapters.length > 1 && episodeId !== '_') {
-      throw Park.error('UNSUPPORTED', '官网多集播放器的选集切换方式尚未验证，暂不返回可能错误的媒体地址');
+    const freeCount = Number(video.freeEpisodeCount);
+    const publicEpisodes = Number.isFinite(freeCount)
+      ? video.episodes.slice(0, Math.max(0, freeCount))
+      : video.episodes;
+    const chosen = episodeId === '_' || !episodeId
+      ? publicEpisodes.find(ep => ep.chapterId === video.firstChapterId) || publicEpisodes[0]
+      : publicEpisodes.find(ep => String(ep.chapterId) === String(episodeId));
+    if (!chosen) throw Park.error('NOT_FOUND', '该集不在官网公开剧集列表中');
+    const mediaPath = String(chosen.url || '');
+    if (!/^bktadminup\/[a-z0-9/_-]+\.m3u8$/i.test(mediaPath) || mediaPath.includes('..')) {
+      throw Park.error('UNSUPPORTED', '官网返回的公开剧集媒体路径格式不受支持');
     }
-    const doc = Park.html.parse(result.html);
-    const sources = [];
-    for (const el of doc.querySelectorAll('video source[src], video[src]')) {
-      const raw = el.getAttribute('src');
-      const url = safeUrl(raw, result.url);
-      if (url) sources.push({ url, format: /\.mp4(?:\?|$)/i.test(url) ? 'video/mp4' : 'application/x-mpegURL' });
+    if (!/^[a-f0-9]{24}$/i.test(String(video.id))) {
+      throw Park.error('UNSUPPORTED', '官网作品媒体编号格式未验证');
     }
-    if (!sources.length) {
-      throw Park.error('UNSUPPORTED', '官网播放地址由页面脚本动态加载；当前公开 HTML 未暴露可直接播放的媒体地址，暂不猜测或绕过播放器。');
-    }
-    return sources;
+    const mediaUrl = API_ORIGIN + '/officialWebsite/video/' + encodeURIComponent(video.id) +
+      '/m3u8/' + mediaPath.split('/').map(encodeURIComponent).join('/');
+    return [{
+      label: '原画',
+      url: mediaUrl,
+      format: 'hls',
+      preferred: true,
+      headers: { Origin: ORIGIN, Referer: ORIGIN + '/videos/' + encodeURIComponent(slug) }
+    }];
   }
 });
