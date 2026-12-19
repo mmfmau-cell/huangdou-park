@@ -257,9 +257,17 @@ function itemOf(raw) {
   const title = String(raw?.title || raw?.name || '').trim();
   if (id === undefined || id === null || !title) return null;
   const badge = raw?.badge?.text || raw?.serialize_status_text || raw?.play_count_text || '';
-  // 封面源目前返回 AES-CBC 密文，不能当作普通图片 URL 展示；待验证图片解密流程后补齐。
-  return {id:String(id), title, cover:'', subtitle:String(badge || '').trim() || undefined,
+  const cover = safeCover(raw?.cover || raw?.cover_img);
+  return {id:String(id), title, cover, subtitle:String(badge || '').trim() || undefined,
     tags:Array.isArray(raw?.tags) ? raw.tags.map(String).slice(0,20) : undefined};
+}
+function safeCover(value) {
+  if (!value) return '';
+  try {
+    const u = new URL(String(value));
+    if (u.protocol !== 'https:' || u.username || u.password || u.port) return '';
+    return Park.url.parse(u.href, PORTAL, [u.hostname])?.href || '';
+  } catch (_) { return ''; }
 }
 function pageOf(data, page) {
   const rows = Array.isArray(data?.list) ? data.list : [];
@@ -275,7 +283,7 @@ function cleanText(value) {
 Park.register({
   key:'yeguo_duanju',
   name:'野果短剧',
-  version:'0.1.0',
+  version:'0.1.2',
   minAppVersion:'0.9.2',
   type:'video',
   category:'aiDrama',
@@ -285,7 +293,8 @@ Park.register({
   linkPatterns:['(?:ygdj35\\.com|yeguodj\\.com)/[^?]*?(?:video|detail)[=/]([0-9]+)'],
   idPattern:'^[0-9]+$',
   network:{mode:'native'},
-  media:{mode:'native',origin:FALLBACK_ORIGIN},
+  media:{mode:'native',origin:'https://ygdj35.com'},
+  imageDecrypt:{type:'aes-cbc',key:AES_KEY,iv:AES_IV},
   browseLayout:'grid',
   defaultFeed:'original',
   feeds:[
@@ -326,7 +335,7 @@ Park.register({
     return {
       id:String(d?.video_id??workId),
       title:String(d?.title||'野果短剧作品'),
-      cover:'',
+      cover:safeCover(d?.social_cover || d?.cover),
       subtitle:cleanText(d?.serialize_status_text||''),
       description:cleanText(d?.description)+(tags.length?'\\n标签：'+tags.join(' / '):''),
       tags,
@@ -346,9 +355,9 @@ Park.register({
     if(!url) throw Park.error('UNSUPPORTED','原站没有返回可播放地址');
     let parsed;
     try { parsed=new URL(url); } catch (_) { throw Park.error('PARSE','播放地址格式错误'); }
-    if(!['https:','http:'].includes(parsed.protocol)||parsed.username||parsed.password) throw Park.error('BLOCKED','播放地址不安全');
+    if(parsed.protocol!=='https:'||parsed.username||parsed.password||parsed.port) throw Park.error('BLOCKED','播放地址必须为 HTTPS 公网地址');
     const format=/\.mp4(?:$|\?)/i.test(parsed.href)?'mp4':'hls';
     return [{label:'原站线路',url:parsed.href,format,preferred:true,
-      headers:{Referer:FALLBACK_ORIGIN+'/',Origin:FALLBACK_ORIGIN}}];
+      headers:{Referer:'https://ygdj35.com/',Origin:'https://ygdj35.com'}}];
   }
 });
