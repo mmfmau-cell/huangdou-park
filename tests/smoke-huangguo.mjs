@@ -1,10 +1,11 @@
-import { loadSource, probeImage } from '../Hentai-Park/tools/source-runner/host.mjs';
+import { loadSource, probeImage, Park } from '../Hentai-Park/tools/source-runner/host.mjs';
 
 const failures = [];
 const results = [];
 let call;
 let firstItem;
 let detail;
+let sourceDef;
 
 async function test(name, fn, { optional = false } = {}) {
   try {
@@ -24,6 +25,7 @@ async function test(name, fn, { optional = false } = {}) {
 const loaded = await test('v0.17.0 runtime load + manifest', async () => {
   const result = await loadSource('huangguo-duanju.js');
   call = result.call;
+  sourceDef = result.def;
   const m = result.manifest;
   if (m.key !== 'huangguo_official' || m.type !== 'video') {
     throw new Error('manifest key/type mismatch');
@@ -73,6 +75,43 @@ if (call) {
       }, { optional: true });
     }
   }
+
+
+  await test('inspect official search and cover DOM', async () => {
+    const [searchResponse, originalResponse] = await Promise.all([
+      sourceDef.http.request({ url: 'https://huangguo.com/search', headers: { Accept: 'text/html' } }),
+      sourceDef.http.request({ url: 'https://huangguo.com/original', headers: { Accept: 'text/html' } })
+    ]);
+    const searchDoc = Park.html.parse(searchResponse.body || '');
+    const originalDoc = Park.html.parse(originalResponse.body || '');
+    const forms = [...searchDoc.querySelectorAll('form')].map(form => ({
+      action: form.getAttribute('action') || '',
+      method: form.getAttribute('method') || 'get',
+      inputs: [...form.querySelectorAll('input')].map(input => ({
+        name: input.getAttribute('name') || '',
+        type: input.getAttribute('type') || 'text',
+        placeholder: input.getAttribute('placeholder') || ''
+      }))
+    }));
+    const allInputs = [...searchDoc.querySelectorAll('input')].map(input => ({
+      name: input.getAttribute('name') || '',
+      type: input.getAttribute('type') || 'text',
+      placeholder: input.getAttribute('placeholder') || ''
+    }));
+    const firstLink = originalDoc.querySelector('a[href^="/videos/"]');
+    const card = firstLink && (firstLink.closest('article') || firstLink.closest('li') || firstLink.parentElement?.parentElement || firstLink);
+    const images = card ? [...card.querySelectorAll('img')].map(img => ({
+      attributes: [...img.attributes].map(attr => ({ name: attr.name, value: attr.value })).slice(0, 12)
+    })) : [];
+    return {
+      searchStatus: searchResponse.status,
+      searchUrl: searchResponse.url,
+      forms,
+      allInputs,
+      firstWorkHref: firstLink?.getAttribute('href') || '',
+      images
+    };
+  }, { optional: true });
 
   await test('site search', async () => {
     const keyword = String(firstItem?.title || '短剧').slice(0, 6);
