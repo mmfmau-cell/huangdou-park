@@ -5,7 +5,7 @@ const checks=[];
 function check(name,ok,detail=''){checks.push({name,ok,detail});console.log((ok?'PASS ':'FAIL ')+name+(detail?' '+detail:''));}
 const {manifest,call}=await loadSource('yeguo-duanju.js');
 check('manifest loads',manifest.key==='yeguo_duanju'&&manifest.type==='video',manifest.version);
-check('valid HLS browser media permission',manifest.media?.mode==='browser'&&manifest.media?.scope==='session'&&manifest.media?.origin==='https://ygdj35.com');
+check('valid HLS native session media permission',manifest.media?.mode==='native'&&manifest.media?.scope==='session'&&manifest.media?.origin==='https://ygdj35.com');
 check('AES-CBC cover decrypt declared',manifest.imageDecrypt?.type==='aes-cbc');
 const first=await call('feed','original',{page:1});
 check('original feed',Array.isArray(first.items)&&first.items.length>0,'items='+(first.items?.length||0));
@@ -26,7 +26,7 @@ if(item){
  check('detail and chapters',!!detail.title&&Array.isArray(detail.chapters)&&detail.chapters.length>0,'chapters='+(detail.chapters?.length||0));
  const stream=await call('videos',item.id,detail.chapters[0].id);
  check('video resolver',Array.isArray(stream)&&!!stream[0]?.url,stream[0]?.format||'');
-  if(stream[0]?.url){try{console.log('MEDIA_ORIGIN',new URL(stream[0].url).origin,'MEDIA_FORMAT',stream[0].format);}catch{}}
+  if(stream[0]?.url){try{const u=new URL(stream[0].url);console.log('MEDIA_ORIGIN',u.origin,'MEDIA_FORMAT',stream[0].format);check('external CDN host',u.origin!=='https://ygdj35.com',u.origin);}catch{}}
  if(stream[0]?.url){
   const response=await fetch(stream[0].url,{headers:{Range:'bytes=0-0'},signal:AbortSignal.timeout(15000)});
   check('media endpoint',response.status===200||response.status===206,'HTTP '+response.status);
