@@ -56,3 +56,10 @@ as user configuration rather than embedding private credentials.
 - 排查发现原站封面 URL 返回 HTTP 200，但响应体并非有效 PNG/JPEG；原 TVBox 适配器使用 `https://tvboxsaber.dpdns.org/ygpic?u=` 对原始封面地址做解码代理。
 - 0.1.7 将封面 URL 改为该代理，声明独立 `imageNetwork` 权限；CI 实测代理返回 HTTP 200、560763 bytes，PNG 签名 `89504e470d0a1a0a0000000d` 有效。
 - Hentai-Park v0.17.0 runner：列表、封面字节解码、分页、分类、排行、搜索、详情、HLS 播放端点均通过。Android 列表封面显示仍待用户复测。
+
+
+### 野果短剧 0.1.8 缩略图比例（2026-12-20）
+
+- 列表与搜索作品项统一增加 `coverAspect: 9/16`，使用手机竖屏海报比例。
+- 仅影响野果短剧，不改变其他站点的缩略图布局。
+- 插件版本 0.1.8，Android 界面显示效果待用户实机复测。
