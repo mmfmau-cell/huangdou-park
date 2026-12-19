@@ -1,0 +1,20 @@
+name: 野果短剧 API live smoke test
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tests/smoke-yeguo-api.mjs"
+      - ".github/workflows/yeguo-smoke.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Probe official public API contract
+        run: node tests/smoke-yeguo-api.mjs
