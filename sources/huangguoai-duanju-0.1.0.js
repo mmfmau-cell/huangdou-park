@@ -1,0 +1,235 @@
+// 黄果短剧（huangguoai.com）独立适配器
+// Hentai-Park v0.17.0；只使用站点公开只读接口，不实现账号/付费/锁定集绕过。
+const ORIGIN = 'https://huangguoai.com';
+const UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36';
+const PAGE_SIZE = 20;
+const IMAGE_KEY = 'f5d965df75336270';
+const IMAGE_IV = '97b60394abc2fbe1';
+const IMAGE_HOSTS = ['pic.qnlycc.cn','new.qnlycc.cn','image.qnlycc.cn','pic.aluxvl.cn','new2.qnlycc.cn'];
+const P = 0xffffffff00000001000000000000000000000000ffffffffffffffffffffffffn;
+const A = P - 3n;
+const N = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n;
+const GX = 0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296n;
+const GY = 0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5n;
+const sessions = Object.create(null);
+const queues = Object.create(null);
+
+function utf8(s) { return Array.from(new TextEncoder().encode(String(s))); }
+function hex(bytes) { return Array.from(bytes, b => Number(b).toString(16).padStart(2,'0')).join(''); }
+function fromHex(s) { const out=[]; for(let i=0;i<s.length;i+=2) out.push(parseInt(s.slice(i,i+2),16)); return out; }
+function b64(bytes) { let s=''; for(const b of bytes) s+=String.fromCharCode(b); return btoa(s); }
+function unb64(s) { const raw=atob(String(s).replace(/-/g,'+').replace(/_/g,'/')); return Array.from(raw,c=>c.charCodeAt(0)); }
+function b64url(bytes) { return b64(bytes).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function fromB64url(s) { return unb64(String(s).replace(/-/g,'+').replace(/_/g,'/')); }
+function concat(...parts) { const out=[]; for(const p of parts) out.push(...p); return out; }
+function xor(a,b) { return a.map((v,i)=>v^b[i]); }
+function mod(x,m=P) { const r=x%m; return r<0n?r+m:r; }
+function powMod(base,exp,m=P) { let x=mod(base,m),r=1n; while(exp>0n){if(exp&1n)r=mod(r*x,m);x=mod(x*x,m);exp>>=1n;}return r; }
+function toBig(bytes) { let n=0n; for(const b of bytes)n=(n<<8n)|BigInt(b);return n; }
+function to32(n) { const out=new Array(32).fill(0); for(let i=31;i>=0;i--){out[i]=Number(n&255n);n>>=8n;}return out; }
+function pointAdd(q,r) {
+  if(!q)return r;if(!r)return q;
+  if(q.x===r.x && mod(q.y+r.y)===0n)return null;
+  let slope;
+  if(q.x===r.x && q.y===r.y) {
+    if(q.y===0n)return null;
+    slope=mod((3n*q.x*q.x+A)*powMod(2n*q.y,P-2n));
+  } else slope=mod((r.y-q.y)*powMod(r.x-q.x,P-2n));
+  const x=mod(slope*slope-q.x-r.x);
+  const y=mod(slope*(q.x-x)-q.y);
+  return {x,y};
+}
+function pointMul(k,point) { let r=null,q=point,n=k;while(n>0n){if(n&1n)r=pointAdd(r,q);q=pointAdd(q,q);n>>=1n;}return r; }
+function randomScalar() { const raw=Park.crypto.randomBytes(32);return (toBig(raw)%(N-1n))+1n; }
+function hmacSha256(key,data) {
+  let k=key.slice(); if(k.length>64)k=Park.crypto.digestBytes('sha256',k);
+  while(k.length<64)k.push(0);
+  const inner=xor(k,new Array(64).fill(0x36));
+  const outer=xor(k,new Array(64).fill(0x5c));
+  return Park.crypto.digestBytes('sha256',concat(outer,Park.crypto.digestBytes('sha256',concat(inner,data))));
+}
+function hkdf(ikm,salt,info) {
+  const prk=hmacSha256(salt,ikm);
+  return hmacSha256(prk,concat(info,[1]));
+}
+function ivFor(seq) { return [0,0,0,0,(seq>>>24)&255,(seq>>>16)&255,(seq>>>8)&255,seq&255,0,0,0,0]; }
+function safeCover(value) {
+  if(!value)return '';
+  try {
+    const u=new URL(String(value),ORIGIN);
+    if(u.protocol!=='https:'||!IMAGE_HOSTS.includes(u.hostname)||u.username||u.password||u.port)return '';
+    return u.href;
+  } catch(_){return '';}
+}
+function parsePage(data,page) {
+  const d=data&&typeof data==='object'?data:{};
+  const rows=Array.isArray(d.items)?d.items:(Array.isArray(d.list)?d.list:[]);
+  const pg=d.pagination||{};
+  const items=rows.map(x=>{
+    const id=x?.id??x?.video_id;
+    const title=String(x?.title||'').trim();
+    if(id==null||!title)return null;
+    const tags=Array.isArray(x.tags)?x.tags.map(String):[];
+    return {id:String(id),title,cover:safeCover(x.cover),coverAspect:9/16,
+      subtitle:String(x.badge||x.cate_name||'').trim()||undefined,
+      tags:tags.length?tags:undefined};
+  }).filter(Boolean);
+  const pages=Number(pg.pages||d.pages||0);
+  const total=Number(pg.total||d.total||items.length);
+  return {items,page:Number(pg.page||d.page||page),total,totalPages:pages||Math.max(1,Math.ceil(total/PAGE_SIZE)),
+    hasNext:pages?Number(pg.page||d.page||page)<pages:items.length>=PAGE_SIZE};
+}
+function assertBiz(value) {
+  if(!value||typeof value!=='object')throw Park.error('PARSE','黄果接口响应格式错误');
+  if(Number(value.status)!==1)throw Park.error('HTTP',String(value.msg||'黄果接口暂不可用'));
+  return value.data;
+}
+async function requestJson(plugin,url,options={}) {
+  const r=await plugin.http.request({url,method:options.method||'GET',headers:{
+    Accept:'application/json','Content-Type':'application/json','Referer':ORIGIN+'/',Origin:ORIGIN,'User-Agent':UA
+  },json:options.json,timeout:18000});
+  if(!r.ok)throw Park.error('HTTP','黄果接口请求失败（HTTP '+r.status+'）');
+  try{return JSON.parse(String(r.body||''));}catch(_){throw Park.error('PARSE','黄果接口返回无效 JSON');}
+}
+async function handshake(plugin,scope) {
+  const scalar=randomScalar();
+  const pub=pointMul(scalar,{x:GX,y:GY});
+  const clientPub=[4,...to32(pub.x),...to32(pub.y)];
+  const hello=await requestJson(plugin,ORIGIN+'/api/'+scope+'/request',{method:'POST',json:{v:1,type:'hello',client_pub:b64url(clientPub)}});
+  if(hello.type!=='hello'||!hello.kid||!hello.sid||!hello.server_pub||!hello.salt||hello.site!=='huangguoai.com')
+    throw Park.error('PARSE','黄果加密握手响应不完整');
+  const expires=Number(hello.expires_at),serverTime=Number(hello.server_time);
+  if(!(expires>serverTime)||expires-serverTime>600)throw Park.error('PARSE','黄果加密会话有效期异常');
+  const peer=fromB64url(hello.server_pub);
+  if(peer.length!==65||peer[0]!==4)throw Park.error('PARSE','黄果服务端公钥格式错误');
+  const q={x:toBig(peer.slice(1,33)),y:toBig(peer.slice(33,65))};
+  if(q.x>=P||q.y>=P||mod(q.y*q.y-(q.x*q.x*q.x+A*q.x+0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604bn)!==0n)
+    throw Park.error('PARSE','黄果服务端公钥曲线校验失败');
+  const shared=pointMul(scalar,q);
+  if(!shared)throw Park.error('PARSE','黄果 ECDH 密钥协商失败');
+  const info=utf8('dx150-edge-v1\n'+scope+'\n'+hello.site+'\n'+hello.kid+'\n'+hello.sid);
+  const salt=fromB64url(hello.salt);
+  const reqKey=hkdf(to32(shared.x),salt,concat(info,utf8('\nreq')));
+  const resKey=hkdf(to32(shared.x),salt,concat(info,utf8('\nres')));
+  return {scope,kid:hello.kid,sid:hello.sid,info,reqKey:hex(reqKey),resKey:hex(resKey),
+    expiresAt:expires,clockOffset:serverTime-Math.floor(Date.now()/1000),seq:0};
+}
+async function encryptedCall(plugin,scope,path,method='GET',body='') {
+  const run=async()=>{
+    let s=sessions[scope];
+    if(!s||s.expiresAt-Math.floor(Date.now()/1000)<=5||s.seq>=16384)s=sessions[scope]=await handshake(plugin,scope);
+    const seq=++s.seq,ts=Math.floor(Date.now()/1000)+s.clockOffset;
+    const request={request:{method,path,body:body?b64(utf8(body)):'',content_type:body?'application/json':'',visitor_id:visitorId(),channel_code:''}};
+    const plaintext=utf8(JSON.stringify(request));
+    const aad=utf8(''+new TextDecoder().decode(concat(s.info,utf8('\nreq\n'+seq+'\n'+ts))));
+    const encrypted=Park.crypto.aesGcmEncrypt(hex(plaintext),s.reqKey,hex(ivFor(seq)),hex(aad));
+    const envelope={v:1,type:'call',kid:s.kid,sid:s.sid,seq,ts,ciphertext:b64url(encrypted)};
+    const response=await requestJson(plugin,ORIGIN+'/api/'+scope+'/request',{method:'POST',json:envelope});
+    if(response.type!=='result'||response.kid!==s.kid||response.sid!==s.sid||Number(response.seq)!==seq||Number(response.ts)!==ts)
+      throw Park.error('PARSE','黄果加密响应校验失败');
+    const resAad=utf8(new TextDecoder().decode(concat(s.info,utf8('\nres\n'+seq+'\n'+ts))));
+    const plain=Park.crypto.aesGcmDecrypt(hex(fromB64url(response.ciphertext)),s.resKey,hex(ivFor(seq)),hex(resAad));
+    const wrapped=JSON.parse(new TextDecoder().decode(new Uint8Array(plain)));
+    if(!wrapped||Number(wrapped.status)<200||Number(wrapped.status)>=300)throw Park.error('HTTP','黄果内部接口请求失败');
+    const raw=JSON.parse(new TextDecoder().decode(new Uint8Array(unb64(wrapped.body))));
+    return assertBiz(raw);
+  };
+  const previous=queues[scope]||Promise.resolve();
+  const next=previous.then(run,run);
+  queues[scope]=next.then(()=>undefined,()=>undefined);
+  return next;
+}
+let visitor='';
+function visitorId(){if(!visitor)visitor=hex(Park.crypto.randomBytes(16));return visitor;}
+async function publicGet(plugin,path) {
+  // 公开只读 GET 优先直连；服务端拒绝时通过 public 通道重试。
+  try {
+    const r=await plugin.http.request({url:ORIGIN+path,headers:{Accept:'application/json',Referer:ORIGIN+'/',Origin:ORIGIN,'User-Agent':UA},timeout:12000});
+    if(r.ok){const j=JSON.parse(String(r.body||''));return assertBiz(j);}
+  } catch (_) {}
+  return encryptedCall(plugin,'public',path);
+}
+async function dynamicGet(plugin,path){return encryptedCall(plugin,'dynamic',path);}
+async function playbackPost(plugin,path){return encryptedCall(plugin,'playback',path,'POST','{}');}
+function clean(value){return String(value||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();}
+
+Park.register({
+  key:'huangguoai_duanju',
+  name:'黄果短剧（huangguoai.com）',
+  version:'0.1.0',
+  minAppVersion:'0.9.2',
+  type:'video',
+  category:'aiDrama',
+  description:'黄果短剧新站独立适配；公开列表、分类、搜索、详情与 HLS 播放。',
+  homepage:ORIGIN+'/',
+  domains:['huangguoai.com'],
+  linkPatterns:['huangguoai\\.com/video/(\\d+)'],
+  idPattern:'^\\d+$',
+  network:{mode:'native'},
+  imageHeaders:{Referer:ORIGIN+'/'},
+  imageNetwork:{mode:'native',origin:ORIGIN,domains:IMAGE_HOSTS},
+  imageDecrypt:{type:'aes-cbc',key:IMAGE_KEY,iv:IMAGE_IV},
+  media:{mode:'browser',origin:ORIGIN,scope:'session'},
+  browseLayout:'grid',
+  defaultFeed:'hot',
+  feeds:[
+    {key:'latest',label:'最近更新'},
+    {key:'original',label:'黄果原创'},
+    {key:'ai_duanju',label:'AI短剧'},
+    {key:'ai_manju',label:'AI漫剧'},
+    {key:'ai_huanlian',label:'AI换脸'},
+    {key:'ai_mogai',label:'AI魔改'},
+    {key:'hot',label:'热播榜'},
+    {key:'recommend',label:'推荐榜'},
+    {key:'potential',label:'潜力榜'}
+  ],
+  async feed(key,{page=1}={}) {
+    const p=Math.max(1,Number(page)||1);
+    if(key==='latest')return parsePage(await publicGet(this,'/api/home/latest?page='+p),p);
+    if(key==='original')return parsePage(await publicGet(this,'/api/videos?is_original=1&sort=new&page='+p+'&size='+PAGE_SIZE),p);
+    const categories={ai_duanju:'ai-duanju',ai_manju:'ai-manju',ai_huanlian:'ai-huanlian',ai_mogai:'ai-mogai'};
+    if(categories[key])return parsePage(await publicGet(this,'/api/videos/category/'+categories[key]+'?page='+p+'&size='+PAGE_SIZE),p);
+    if(['hot','recommend','potential'].includes(key)) {
+      const data=await publicGet(this,'/api/ranks/'+key);
+      const items=(Array.isArray(data?.items)?data.items:[]).map(x=>({
+        id:String(x.video_id??x.id??''),title:String(x.title||''),cover:safeCover(x.cover),coverAspect:9/16,
+        subtitle:String(x.metric_label||x.cate_name||''),tags:Array.isArray(x.tags)?x.tags.map(String):undefined
+      })).filter(x=>x.id&&x.title);
+      return {items,page:1,total:items.length,totalPages:1,hasNext:false};
+    }
+    throw Park.error('NOT_FOUND','未知黄果栏目');
+  },
+  async search({keyword,page=1}={}) {
+    const q=String(keyword||'').trim();if(!q)return {items:[],page:1,hasNext:false};
+    const p=Math.max(1,Number(page)||1);
+    const data=await dynamicGet(this,'/api/search?q='+encodeURIComponent(q)+'&page='+p);
+    return parsePage(data,p);
+  },
+  async detail(id) {
+    const work=String(id||'');if(!/^\\d+$/.test(work))throw Park.error('INVALID_ID','黄果作品编号无效');
+    const d=await dynamicGet(this,'/api/videos/'+work);
+    const episodes=Array.isArray(d?.episodes)?d.episodes:[];
+    const chapters=episodes.filter(ep=>Number(ep?.status)===1&&Number(ep?.ep_num)>0).map(ep=>({
+      id:String(ep.ep_num),title:clean(ep.title)||('第'+ep.ep_num+'集')
+    }));
+    const cover=safeCover(d.cover);
+    return {id:work,title:String(d.title||'黄果短剧作品'),cover,subtitle:String(d.score?('评分 '+d.score):''),
+      description:clean(d.description),tags:Array.isArray(d.tags)?d.tags.map(String):[],chapters};
+  },
+  async videos(id,episodeId='_') {
+    const work=String(id||'');if(!/^\\d+$/.test(work))throw Park.error('INVALID_ID','黄果作品编号无效');
+    const d=await dynamicGet(this,'/api/videos/'+work);
+    const episodes=Array.isArray(d?.episodes)?d.episodes:[];
+    const chosen=episodeId==='_'||!episodeId?episodes.find(ep=>Number(ep?.status)===1):episodes.find(ep=>String(ep.ep_num)===String(episodeId)&&Number(ep?.status)===1);
+    if(!chosen)throw Park.error('NOT_FOUND','该集不是官网公开可播放剧集');
+    const ep=Number(chosen.ep_num);
+    const data=await playbackPost(this,'/api/videos/'+work+'/episodes/'+ep+'/playback');
+    const url=String(data?.streams?.main||data?.streams?.preview||'');
+    if(!url)throw Park.error('UNSUPPORTED','黄果没有返回可播放的 HLS 地址');
+    const parsed=Park.url.parse(url,ORIGIN,['yd-lphu-hls.tjyyjk.cn','tp2.qnlycc.cn','yd-lphu-hls.tjyyjk.cn']);
+    if(!parsed)throw Park.error('BLOCKED','黄果播放地址不在允许的 HTTPS 媒体范围内');
+    const headers={Referer:ORIGIN+'/'};
+    if(data?.cdn?.authKey&&data?.cdn?.authValue)headers[String(data.cdn.authKey).toLowerCase()]=String(data.cdn.authValue);
+    return [{label:'H.264 原画',url:parsed.href,format:'hls',preferred:true,headers}];
+  }
+});
