@@ -90,7 +90,7 @@ async function requestJson(plugin,url,options={}) {
   const r=await plugin.http.request({url,method:options.method||'GET',headers:{
     Accept:'application/json','Content-Type':'application/json','Referer':ORIGIN+'/',Origin:ORIGIN,'User-Agent':UA
   },json:options.json,timeout:18000});
-  if(!r.ok)throw Park.error('HTTP','黄果接口请求失败（HTTP '+r.status+'）');
+  if(!r.ok)throw Park.error('HTTP','黄果接口请求失败（HTTP '+r.status+'）：'+String(r.body||'').slice(0,500));
   try{return JSON.parse(String(r.body||''));}catch(_){throw Park.error('PARSE','黄果接口返回无效 JSON');}
 }
 async function handshake(plugin,scope) {
