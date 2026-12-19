@@ -172,3 +172,11 @@
 - 已发布 0.1.3：`media: { mode: 'browser', origin: 'https://ygdj35.com' }`。
 - Actions #50504847876 全部通过：manifest 媒体权限、Raw 下载与索引 SHA-256、列表封面 URL、原创分页、分类、排行、搜索、详情、HLS 解析及媒体端点 HTTP 200。
 - Android 实机连续播放仍待用户复测。封面 URL 已成功提取，实际图片解码和界面显示尚未完成验收。
+
+
+### 野果短剧 0.1.7 封面修复（2026-12-20）
+
+- 原始列表封面 URL 虽 HTTP 200，但响应体不是有效图片数据；直接声明 AES-CBC 图片解密也无法解码。
+- 对照原始 TVBox 适配器发现其通过 `tvboxsaber.dpdns.org/ygpic` 图片代理取得解码后的图片。
+- 0.1.7 通过该代理生成封面 URL，并声明 `imageNetwork`。CI 实测返回有效 PNG 签名，列表与播放接口测试通过。
+- 尚需 Android 实机确认缩略图显示。
