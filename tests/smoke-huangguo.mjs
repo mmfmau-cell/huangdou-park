@@ -103,13 +103,43 @@ if (call) {
     const images = card ? [...card.querySelectorAll('img')].map(img => ({
       attributes: [...img.attributes].map(attr => ({ name: attr.name, value: attr.value })).slice(0, 12)
     })) : [];
+    let detailDom = {};
+    if (firstItem?.id) {
+      const detailResponse = await sourceDef.http.request({
+        url: 'https://huangguo.com/videos/' + encodeURIComponent(firstItem.id),
+        headers: { Accept: 'text/html' }
+      });
+      const detailDoc = Park.html.parse(detailResponse.body || '');
+      const episodeCandidates = [...detailDoc.querySelectorAll('[data-episode],a,button')]
+        .map(el => ({
+          text: Park.html.text(el).replace(/\s+/g, ' ').trim().slice(0, 100),
+          href: el.getAttribute('href') || '',
+          dataEpisode: el.getAttribute('data-episode') || '',
+          dataEpisodeId: el.getAttribute('data-episode-id') || '',
+          className: el.getAttribute('class') || ''
+        }))
+        .filter(item => /集|期|EP\s*\d+|episode|播放|选集|鎖|锁/i.test(
+          [item.text, item.dataEpisode, item.dataEpisodeId, item.className].join(' ')
+        )).slice(0, 40);
+      detailDom = {
+        status: detailResponse.status,
+        episodeCandidates,
+        videoElements: [...detailDoc.querySelectorAll('video,video source,source')].map(el => ({
+          tag: el.tagName,
+          src: el.getAttribute('src') || '',
+          type: el.getAttribute('type') || ''
+        })),
+        scripts: [...detailDoc.querySelectorAll('script[src]')].map(el => el.getAttribute('src')).slice(0, 20)
+      };
+    }
     return {
       searchStatus: searchResponse.status,
       searchUrl: searchResponse.url,
       forms,
       allInputs,
       firstWorkHref: firstLink?.getAttribute('href') || '',
-      images
+      images,
+      detailDom
     };
   }, { optional: true });
 
