@@ -1,4 +1,22 @@
 import { loadSource, probeImage, Park } from '../Hentai-Park/tools/source-runner/host.mjs';
+import { createHash, createDecipheriv } from 'node:crypto';
+
+function decryptOfficialData(value) {
+  const bytes = Buffer.from(String(value || '').trim(), 'base64');
+  const interfaceKey = Buffer.from('65dc07d1b7915c6b2937432b091837a7', 'utf8');
+  const mixed = Buffer.concat([interfaceKey, bytes.subarray(0, 12)]);
+  const half = mixed.length >> 1;
+  const salt = createHash('sha256').update(mixed).digest().subarray(8, 24);
+  const left = Buffer.concat([salt, mixed.subarray(0, half)]);
+  const right = Buffer.concat([mixed.subarray(half), salt]);
+  const p = createHash('sha256').update(left).digest();
+  const h = createHash('sha256').update(right).digest();
+  const key = Buffer.concat([p.subarray(0, 8), h.subarray(8, 24), p.subarray(24)]);
+  const iv = Buffer.concat([h.subarray(0, 4), p.subarray(12, 20), h.subarray(28)]);
+  const decipher = createDecipheriv('aes-256-cbc', key, iv);
+  const plain = Buffer.concat([decipher.update(bytes.subarray(12)), decipher.final()]);
+  return JSON.parse(plain.toString('utf8'));
+}
 
 const failures = [];
 const results = [];
@@ -283,9 +301,22 @@ if (call) {
     ]);
     const siteConfigText = await siteConfigResponse.text();
     const searchApiText = await searchApiResponse.text();
+    const siteConfigPayload = JSON.parse(siteConfigText);
+    const searchPayload = JSON.parse(searchApiText);
+    const siteConfigData = decryptOfficialData(siteConfigPayload.data);
+    const searchData = decryptOfficialData(searchPayload.data);
     const apiFindings = {
-      siteConfig: { status: siteConfigResponse.status, body: siteConfigText.slice(0, 2500) },
-      search: { status: searchApiResponse.status, body: searchApiText.slice(0, 3500) }
+      siteConfig: {
+        status: siteConfigResponse.status,
+        keys: Object.keys(siteConfigData || {}),
+        sourceList: siteConfigData?.sourceList || [],
+        landingPageUrl: siteConfigData?.landingPageUrl || ''
+      },
+      search: {
+        status: searchApiResponse.status,
+        keys: Object.keys(searchData || {}),
+        firstResult: Array.isArray(searchData?.list) ? searchData.list[0] : (Array.isArray(searchData?.items) ? searchData.items[0] : null)
+      }
     };
     const publicEpisode = initialVideo?.episodes?.find(item => item.chapterId === initialVideo.firstChapterId) || initialVideo?.episodes?.[0];
     const publicEpisodePath = publicEpisode?.url || '';
