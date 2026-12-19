@@ -362,6 +362,14 @@ if (call) {
         } catch (error) { coverCandidates.push({ url: candidate, error: error?.code || error?.message || String(error) }); }
       }
     }
+    const imageSource = (siteConfigData?.sourceList || []).find(item => item.type === 'IMAGE' && item.isActive);
+    const imageBase = imageSource?.domain?.find(item => item.url?.startsWith('https://'))?.url || '';
+    const imageCandidate = imageBase && initialVideo?.cover ? new URL(initialVideo.cover, imageBase).href : '';
+    let imageProbe = null;
+    if (imageCandidate) {
+      try { const result = await probeImage(imageCandidate); imageProbe = { status: result.status, type: result.type, bytes: result.bytes }; }
+      catch (error) { imageProbe = { error: error?.code || error?.message || String(error) }; }
+    }
     const initialVideoSummary = initialVideo ? { id: initialVideo.id, title: initialVideo.title, cover: initialVideo.cover, episodeCount: initialVideo.episodes?.length || 0, freeEpisodeCount: initialVideo.freeEpisodeCount, firstChapterId: initialVideo.firstChapterId, firstEpisode: publicEpisode } : null;
     const originalRaw = String(originalResponse.body || '');
     const thumbStart = originalRaw.indexOf('cf230705/image/');
@@ -399,6 +407,9 @@ if (call) {
       keyFindings,
       segmentFindings,
       coverCandidates,
+      imageBase,
+      imageCandidate,
+      imageProbe,
       thumbnailPath,
       videoIds,
       coverCandidate,
