@@ -227,6 +227,19 @@ if (call) {
       siteConfig: { status: siteConfigResponse.status, body: siteConfigText.slice(0, 2500) },
       search: { status: searchApiResponse.status, body: searchApiText.slice(0, 3500) }
     };
+    const publicEpisodePath = 'bktadminup/sp/m5/92/k2/mq/5ee49afd1d334f49aaefc04fc0a67268.m3u8';
+    const publicHlsUrl = apiBase + '/api/app/vid/h5/m3u8/' + publicEpisodePath;
+    const publicHlsResponse = await fetch(publicHlsUrl, {
+      headers: { Accept: '*/*', Origin: 'https://huangguo.com', Referer: 'https://huangguo.com/' },
+      signal: AbortSignal.timeout(15000)
+    });
+    const publicHlsText = await publicHlsResponse.text();
+    const hlsFindings = {
+      url: publicHlsUrl,
+      status: publicHlsResponse.status,
+      contentType: publicHlsResponse.headers.get('content-type') || '',
+      bodyStart: publicHlsText.slice(0, 600)
+    };
     const originalRaw = String(originalResponse.body || '');
     const thumbStart = originalRaw.indexOf('cf230705/image/');
     const thumbEnd = thumbStart >= 0 ? originalRaw.indexOf('.webp', thumbStart) + 5 : -1;
@@ -257,6 +270,7 @@ if (call) {
       scriptFindings,
       htmlFindings,
       apiFindings,
+      hlsFindings,
       thumbnailPath,
       videoIds,
       coverCandidate,
