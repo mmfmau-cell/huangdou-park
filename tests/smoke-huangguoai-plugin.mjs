@@ -1,4 +1,4 @@
-import { loadSource, probeImage } from '../Hentai-Park/tools/source-runner/host.mjs';
+import { loadSource, probeImage, Park } from '../Hentai-Park/tools/source-runner/host.mjs';
 import { createDecipheriv } from 'node:crypto';
 
 const checks=[];
@@ -7,6 +7,15 @@ function decryptCover(bytes){
   const decipher=createDecipheriv('aes-128-cbc',Buffer.from('f5d965df75336270','utf8'),Buffer.from('97b60394abc2fbe1','utf8'));
   return Buffer.concat([decipher.update(bytes),decipher.final()]);
 }
+const randomBytes=await Park.crypto.randomBytes(32);
+check('native crypto randomBytes',Array.isArray(randomBytes)&&randomBytes.length===32,'length='+(randomBytes?.length||0));
+const digest=await Park.crypto.digestBytes('sha256',randomBytes);
+check('native crypto SHA-256',Array.isArray(digest)&&digest.length===32,'length='+(digest?.length||0));
+const testKey='00'.repeat(32),testIv='00'.repeat(12);
+const testCipher=await Park.crypto.aesGcmEncrypt('010203',testKey,testIv,'');
+check('native crypto AES-GCM encrypt',Array.isArray(testCipher)&&testCipher.length===19,'length='+(testCipher?.length||0));
+const testPlain=await Park.crypto.aesGcmDecrypt(testCipher.map(x=>x.toString(16).padStart(2,'0')).join(''),testKey,testIv,'');
+check('native crypto AES-GCM decrypt',Array.isArray(testPlain)&&testPlain.join(',')==='1,2,3','plain='+(testPlain||[]).join(','));
 const {manifest,call}=await loadSource('huangguoai-duanju-0.1.0.js');
 check('manifest loads',manifest.key==='huangguoai_duanju'&&manifest.type==='video',manifest.version);
 check('image AES-CBC config',manifest.imageDecrypt?.type==='aes-cbc'&&manifest.imageDecrypt.key==='f5d965df75336270');
