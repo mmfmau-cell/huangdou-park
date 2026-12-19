@@ -43,3 +43,8 @@ as user configuration rather than embedding private credentials.
 已新增独立适配器 `sources/yeguo-duanju.js`（0.1.0），并使用 Hentai-Park v0.17.0 官方 Node source-runner 做真实接口集成测试。GitHub Actions run #（见 yeguo-plugin-test）通过：manifest 加载、原创列表第 1/2 页、探索分类、排行榜、催更榜、搜索、详情 10 集、HLS 播放地址解析和媒体端点 HTTP 200 均通过。插件自动读取官方线路发布页并验证动态线路，再创建域名解析器。
 
 当前限制：列表/详情封面暂留空，原始图片需要进一步确认 AES-CBC 图片解密参数和图片域权限；测试只证明播放 URL 可访问，不代表 Android 原生播放器已完成实机连续播放。野果插件尚未加入 `index.json`，不作为正式安装版本发布。
+
+
+### 野果短剧 0.1.3 播放权限修复（2026-12-19）
+
+用户实机反馈仍出现“站点没有声明有效的媒体权限”。对照 Hentai-Park v0.17.0 `SOURCE_API.md` 后确认：HLS 应使用 `media.mode: 'browser'`，此前误用 `native`。已发布 0.1.3，将媒体模式改为 browser，保留 `origin: https://ygdj35.com`。Actions #50504847876 通过：媒体权限 manifest 检查、Raw 下载 SHA-256 与索引一致、列表封面 URL 提取、分页/搜索/详情/播放解析及媒体端点 HTTP 200。注意：CI 不等于 Android 实机播放验收；封面 URL 已提取，但实际图片解码显示仍待实机确认。
