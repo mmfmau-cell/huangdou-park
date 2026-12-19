@@ -187,7 +187,9 @@ if (call) {
             const index = js.indexOf(key);
             if (index >= 0) configValues.push(js.slice(Math.max(0, index - 40), Math.min(js.length, index + 160)).replace(/\\s+/g, ' '));
           }
-          if (snippets.length || apiRoutes.length || configValues.length) output.push({ url: raw, status: response.status, snippets: snippets.slice(0, 24), apiRoutes, configValues });
+          const decryptModuleIndex = js.indexOf('86681:');
+          const decryptModule = decryptModuleIndex >= 0 ? js.slice(decryptModuleIndex, decryptModuleIndex + 5000).replace(/\\s+/g, ' ') : '';
+          if (snippets.length || apiRoutes.length || configValues.length || decryptModule) output.push({ url: raw, status: response.status, snippets: snippets.slice(0, 24), apiRoutes, configValues, decryptModule });
         } catch (error) {
           output.push({ url: raw, error: error?.code || error?.message || String(error) });
         }
