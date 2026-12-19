@@ -111,8 +111,8 @@ async function handshake(plugin,scope) {
   if(!shared)throw Park.error('PARSE','黄果 ECDH 密钥协商失败');
   const info=utf8('dx150-edge-v1\n'+scope+'\n'+hello.site+'\n'+hello.kid+'\n'+hello.sid);
   const salt=fromB64url(hello.salt);
-  const reqKey=hkdf(to32(shared.x),salt,concat(info,utf8('\nreq')));
-  const resKey=hkdf(to32(shared.x),salt,concat(info,utf8('\nres')));
+  const reqKey=await hkdf(to32(shared.x),salt,concat(info,utf8('\nreq')));
+  const resKey=await hkdf(to32(shared.x),salt,concat(info,utf8('\nres')));
   return {scope,kid:hello.kid,sid:hello.sid,info,reqKey:hex(reqKey),resKey:hex(resKey),
     expiresAt:expires,clockOffset:serverTime-Math.floor(Date.now()/1000),seq:0};
 }
