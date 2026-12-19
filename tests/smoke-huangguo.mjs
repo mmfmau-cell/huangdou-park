@@ -187,6 +187,19 @@ if (call) {
       search: htmlSnippets(searchResponse.body || '', ['keyword', 'searchParams', 'officialWebsite', 'search']),
       original: htmlSnippets(originalResponse.body || '', ['cover', 'thumbnail', 'poster', 'videoId', 'totalEpisode'])
     };
+    const thumbnailMatch = String(originalResponse.body || '').match(/"thumbnail":"([^"]+)"/);
+    const mediaBaseMatch = String(originalResponse.body || '').match(/"url":"(https:\\/\\/[^"]+cloudfront\\.net\\/\\?dc=[^"]+)"/);
+    let coverCandidate = '';
+    let coverProbe = null;
+    if (thumbnailMatch && mediaBaseMatch) {
+      const base = new URL(mediaBaseMatch[1]);
+      const candidate = new URL(thumbnailMatch[1], base);
+      const dc = base.searchParams.get('dc');
+      if (dc) candidate.searchParams.set('dc', dc);
+      coverCandidate = candidate.href;
+      try { coverProbe = await probeImage(coverCandidate); }
+      catch (error) { coverProbe = { error: error?.code || error?.message || String(error) }; }
+    }
     return {
       searchStatus: searchResponse.status,
       searchUrl: searchResponse.url,
@@ -198,7 +211,9 @@ if (call) {
       images,
       detailDom,
       scriptFindings,
-      htmlFindings
+      htmlFindings,
+      coverCandidate,
+      coverProbe
     };
   }, { optional: true });
 
