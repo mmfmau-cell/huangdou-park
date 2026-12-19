@@ -116,12 +116,14 @@ if (call) {
     const firstWorkHtml = firstLink?.outerHTML?.slice(0, 1200) || '';
     const firstWorkParentHtml = firstLink?.parentElement?.parentElement?.outerHTML?.slice(0, 1800) || '';
     let detailDom = {};
+    let detailRaw = '';
     if (firstItem?.id) {
       const detailResponse = await sourceDef.http.request({
         url: 'https://huangguo.com/videos/' + encodeURIComponent(firstItem.id),
         headers: { Accept: 'text/html' }
       });
-      const detailDoc = Park.html.parse(detailResponse.body || '');
+      detailRaw = String(detailResponse.body || '');
+      const detailDoc = Park.html.parse(detailRaw);
       const episodeCandidates = [...detailDoc.querySelectorAll('[data-episode],a,button')]
         .map(el => ({
           text: Park.html.text(el).replace(/\s+/g, ' ').trim().slice(0, 100),
@@ -135,7 +137,6 @@ if (call) {
         )).slice(0, 40);
       detailDom = {
         status: detailResponse.status,
-        raw: String(detailResponse.body || ''),
         episodeCandidates,
         videoElements: [...detailDoc.querySelectorAll('video,video source,source')].map(el => ({
           tag: el.tagName,
@@ -187,7 +188,7 @@ if (call) {
     const htmlFindings = {
       search: htmlSnippets(searchResponse.body || '', ['keyword', 'searchParams', 'officialWebsite', 'search']),
       original: htmlSnippets(originalResponse.body || '', ['cover', 'thumbnail', 'poster', 'videoId', 'totalEpisode']),
-      detail: htmlSnippets(detailDom.raw || '', ['cover', 'thumbnail', 'videoId', 'totalEpisode', 'sourceURL', 'episode', 'locked'])
+      detail: htmlSnippets(detailRaw, ['cover', 'thumbnail', 'videoId', 'totalEpisode', 'sourceURL', 'episode', 'locked'])
     };
     const originalRaw = String(originalResponse.body || '');
     const thumbStart = originalRaw.indexOf('cf230705/image/');
