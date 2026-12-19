@@ -48,3 +48,11 @@ as user configuration rather than embedding private credentials.
 ### 野果短剧 0.1.3 播放权限修复（2026-12-19）
 
 用户实机反馈仍出现“站点没有声明有效的媒体权限”。对照 Hentai-Park v0.17.0 `SOURCE_API.md` 后确认：HLS 应使用 `media.mode: 'browser'`，此前误用 `native`。已发布 0.1.3，将媒体模式改为 browser，保留 `origin: https://ygdj35.com`。Actions #50504847876 通过：媒体权限 manifest 检查、Raw 下载 SHA-256 与索引一致、列表封面 URL 提取、分页/搜索/详情/播放解析及媒体端点 HTTP 200。注意：CI 不等于 Android 实机播放验收；封面 URL 已提取，但实际图片解码显示仍待实机确认。
+
+
+### 野果短剧封面修复 0.1.7（2026-12-20）
+
+- 实机反馈：播放与下载正常，但列表缩略图无封面。
+- 排查发现原站封面 URL 返回 HTTP 200，但响应体并非有效 PNG/JPEG；原 TVBox 适配器使用 `https://tvboxsaber.dpdns.org/ygpic?u=` 对原始封面地址做解码代理。
+- 0.1.7 将封面 URL 改为该代理，声明独立 `imageNetwork` 权限；CI 实测代理返回 HTTP 200、560763 bytes，PNG 签名 `89504e470d0a1a0a0000000d` 有效。
+- Hentai-Park v0.17.0 runner：列表、封面字节解码、分页、分类、排行、搜索、详情、HLS 播放端点均通过。Android 列表封面显示仍待用户复测。
