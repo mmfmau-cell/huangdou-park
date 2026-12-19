@@ -140,9 +140,10 @@ function aesGcmDecryptLarge(ciphertext,key,iv,aad) {
 function safeCover(value) {
   if(!value)return '';
   try {
-    const raw=String(value); const u=(raw.startsWith('https://')||raw.startsWith('http://'))?new URL(raw):new URL(raw,'https://pic.hfdqcn.cn');
-    if(u.protocol!=='https:'||!IMAGE_HOSTS.includes(u.hostname)||u.username||u.password||u.port)return '';
-    return u.href;
+    const u=new URL(String(value),'https://pic.hfdqcn.cn');
+    if(u.protocol!=='https:'||u.username||u.password||u.port)return '';
+    const parsed=Park.url.parse(u.href,ORIGIN,[u.hostname]);
+    return parsed?parsed.href:'';
   } catch(_){return '';}
 }
 function parsePage(data,page) {
@@ -246,7 +247,7 @@ function clean(value){return String(value||'').replace(/<[^>]*>/g,' ').replace(/
 Park.register({
   key:'huangguoai_duanju',
   name:'黄果短剧（huangguoai.com）',
-  version:'0.1.0',
+  version:'0.1.1',
   minAppVersion:'0.9.2',
   type:'video',
   category:'aiDrama',
@@ -257,9 +258,8 @@ Park.register({
   idPattern:'^\\d+$',
   network:{mode:'native'},
   imageHeaders:{Referer:ORIGIN+'/'},
-  imageNetwork:{mode:'native',origin:ORIGIN,domains:IMAGE_HOSTS},
   imageDecrypt:{type:'aes-cbc',key:IMAGE_KEY,iv:IMAGE_IV},
-  media:{mode:'browser',origin:ORIGIN,scope:'session'},
+  media:{mode:'native',origin:ORIGIN,scope:'session',requestHeaders:{'x-cdn-auth':{scope:'playback-origin'},'x-cdn-app':{scope:'playback-origin'}}},
   browseLayout:'grid',
   defaultFeed:'hot',
   feeds:[
@@ -319,7 +319,12 @@ Park.register({
     const parsed=Park.url.parse(url,ORIGIN,['yd-lphu-hls.bustvg.cn','yd-lphu-hls.tjyyjk.cn','yd-lphu-long.hzjvlo.cn','yd-lphu-hls.hzjvlo.cn','yd-hls.hzjvlo.cn','tp2.qnlycc.cn','tp2.drleao.cn','tp3.drleao.cn','tp4.drleao.cn','tp8.drleao.cn']);
     if(!parsed){let host='invalid';try{host=new URL(url).hostname;}catch(_){}throw Park.error('BLOCKED','黄果播放地址不在允许的 HTTPS 媒体范围内（CDN：'+host+'）');}
     const headers={Referer:ORIGIN+'/'};
-    if(data?.cdn?.authKey&&data?.cdn?.authValue)headers[String(data.cdn.authKey).toLowerCase()]=String(data.cdn.authValue);
+    if(data?.cdn?.m3u8Enabled){
+      if(data.cdn.authKey!=='x-cdn-auth'||typeof data.cdn.authValue!=='string'||!data.cdn.authValue||!/^[0-9]{1,12}$/.test(String(data.cdn.app)))
+        throw Park.error('PARSE','黄果 CDN 播放授权参数无效');
+      headers['x-cdn-auth']=data.cdn.authValue;
+      headers['x-cdn-app']=String(data.cdn.app);
+    }
     return [{label:'H.264 原画',url:parsed.href,format:'hls',preferred:true,headers}];
   }
 });
