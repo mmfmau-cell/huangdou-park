@@ -23,6 +23,16 @@ if(first.items?.[0]?.cover){
  }
  check('cover image HTTP response',cr.ok,'HTTP '+cr.status+' bytes='+raw.length+' type='+(cr.headers.get('content-type')||''));
  check('cover image decodes',isImage(decoded),'signature='+decoded.subarray(0,12).toString('hex'));
+
+ const enc=Buffer.from(first.items[0].cover,'utf8').toString('base64').replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');
+ const proxyUrl='https://tvboxsaber.dpdns.org/ygpic?u='+enc;
+ try {
+  const pr=await fetch(proxyUrl,{signal:AbortSignal.timeout(20000)});
+  const pb=Buffer.from(await pr.arrayBuffer());
+  check('legacy image proxy HTTP response',pr.ok,'HTTP '+pr.status+' bytes='+pb.length+' type='+(pr.headers.get('content-type')||''));
+  check('legacy image proxy decodes',isImage(pb),'signature='+pb.subarray(0,12).toString('hex'));
+ } catch(e) { check('legacy image proxy request',false,String(e)); }
+
 }
 
 const second=await call('feed','original',{page:2});
