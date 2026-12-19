@@ -111,7 +111,7 @@ function buildSearchFields(form, fieldName, keyword, page) {
 Park.register({
   key: 'huangguo_official',
   name: '黄果短剧（官方）',
-  version: '0.3.2',
+  version: '0.3.3',
   minAppVersion: '0.9.2',
   type: 'video',
   category: 'aiDrama',
@@ -148,37 +148,14 @@ Park.register({
     const q = String(keyword || '').trim();
     if (!q) return { items: [], page: 1, hasNext: false };
     const p = Math.max(1, Number(page) || 1);
-    const searchPage = await getPage(this, '/search');
-    const doc = Park.html.parse(searchPage.html);
-    const form = doc.querySelector('form');
-    if (!form) throw Park.error('UNSUPPORTED', '官网搜索页未提供可识别的搜索表单');
-    const action = safeUrl(form.getAttribute('action') || '/search', searchPage.url);
-    if (!action) throw Park.error('BLOCKED', '搜索表单目标不是官方主站');
-    const field = form.querySelector('input[type="search"],input[name*="keyword"],input[name*="q"],input[name*="search"]') ||
-      form.querySelector('input:not([type="hidden"]):not([type="submit"])');
-    const fieldName = field && field.getAttribute('name');
-    if (!fieldName) throw Park.error('UNSUPPORTED', '官网搜索参数尚未识别');
-    const fields = buildSearchFields(form, fieldName, q, p);
-    const method = String(form.getAttribute('method') || 'get').toLowerCase();
-    let result;
-    if (method === 'get') {
-      const target = new URL(action);
-      for (const [name, value] of Object.entries(fields)) target.searchParams.set(name, value);
-      result = await getPage(this, target.href);
-    } else if (method === 'post') {
-      const response = await this.http.request({
-        url: action,
-        method: 'POST',
-        form: fields,
-        headers: { 'User-Agent': UA, 'Accept': 'text/html,application/xhtml+xml', 'Referer': searchPage.url },
-        timeout: 18000
-      });
-      result = { html: String(response.body || ''), url: response.url || action };
-    } else {
-      throw Park.error('UNSUPPORTED', '官网搜索表单使用暂不支持的提交方式');
-    }
+    // Confirmed from the official site's public Next.js search component:
+    // /search?keyword=...&categoryId=...&page=...
+    const params = new URLSearchParams({ keyword: q });
+    if (p > 1) params.set('page', String(p));
+    const result = await getPage(this, '/search?' + params.toString());
     const items = extractCards(result.html, result.url);
     return { items, page: p, hasNext: hasNextPage(result.html, result.url, p) };
+
   },
 
   async detail(id) {
