@@ -154,7 +154,7 @@ function decryptPayload(value) {
   return parsed.data;
 }
 function decodePortal(html) {
-  const m = /Base64\\.decode\\(\\s*["']([^"']+)["']\\s*\\)/.exec(String(html || ''));
+  const m = /Base64\.decode\(\s*["']([^"']+)["']\s*\)/.exec(String(html || ''));
   if (!m) return '';
   try { return bytesToText(b64ToBytes(m[1])); } catch (_) { return ''; }
 }
@@ -164,7 +164,7 @@ function parseLines(text) {
     const m = new RegExp('var\\s+' + name + '\\s*=\\s*\\[([\\s\\S]*?)\\]').exec(text || '');
     if (!m) continue;
     for (const match of m[1].matchAll(/["']([^"']+)["']/g)) {
-      const value = match[1].replace(/\\\//g, '/').replace(/\\/+$/, '');
+      const value = match[1].replace(/\\\//g, '/').replace(/\/+$/, '');
       try {
         const u = new URL(value);
         if (u.protocol === 'https:' && !u.username && !u.password && !u.port && u.pathname === '/' && !u.search && !u.hash && !out.includes(u.origin)) out.push(u.origin);
@@ -299,7 +299,7 @@ Park.register({
   },
   async videos(id,episodeId='_') {
     const workId=String(id||'');
-    if(!/^\\d+$/.test(workId)) throw Park.error('INVALID_ID','无效作品编号');
+    if(!/^\d+$/.test(workId)) throw Park.error('INVALID_ID','无效作品编号');
     const d=await api.call(this,'/api/playlet/detail',{video_id:workId});
     const episodes=Array.isArray(d?.episodes)?d.episodes:[];
     const chosen=episodeId==='_'||!episodeId?episodes[0]:episodes.find(ep=>String(ep.id)===String(episodeId));
