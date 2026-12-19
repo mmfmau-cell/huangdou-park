@@ -201,6 +201,18 @@ if (call) {
       original: htmlSnippets(originalResponse.body || '', ['cover', 'thumbnail', 'poster', 'videoId', 'totalEpisode']),
       detail: htmlSnippets(detailRaw, ['cover', 'thumbnail', 'videoId', 'totalEpisode', 'sourceURL', 'episode', 'locked'])
     };
+    const apiBase = 'https://dqsibjrdsxx5r.cloudfront.net';
+    const apiHeaders = { Accept: 'application/json', Origin: 'https://huangguo.com', Referer: 'https://huangguo.com/' };
+    const [siteConfigResponse, searchApiResponse] = await Promise.all([
+      fetch(apiBase + '/api/app/officialWebsite?path=%2Foriginal', { headers: apiHeaders }),
+      fetch(apiBase + '/api/app/officialWebsite/search?keyword=' + encodeURIComponent('赛博朋克') + '&page=1', { headers: apiHeaders })
+    ]);
+    const siteConfigText = await siteConfigResponse.text();
+    const searchApiText = await searchApiResponse.text();
+    const apiFindings = {
+      siteConfig: { status: siteConfigResponse.status, body: siteConfigText.slice(0, 2500) },
+      search: { status: searchApiResponse.status, body: searchApiText.slice(0, 3500) }
+    };
     const originalRaw = String(originalResponse.body || '');
     const thumbStart = originalRaw.indexOf('cf230705/image/');
     const thumbEnd = thumbStart >= 0 ? originalRaw.indexOf('.webp', thumbStart) + 5 : -1;
@@ -230,6 +242,7 @@ if (call) {
       detailDom,
       scriptFindings,
       htmlFindings,
+      apiFindings,
       thumbnailPath,
       videoIds,
       coverCandidate,
