@@ -147,13 +147,13 @@ if (call) {
     const searchScriptUrls = [...searchDoc.querySelectorAll('script[src]')].map(el => el.getAttribute('src')).filter(Boolean);
     async function inspectScripts(urls) {
       const output = [];
-      for (const raw of urls.slice(0, 16)) {
+      for (const raw of urls.slice(0, 40)) {
         if (!raw.startsWith('/')) continue;
         const url = 'https://huangguo.com' + raw;
         try {
           const response = await sourceDef.http.request({ url, timeout: 12000 });
           const js = String(response.body || '');
-          const patterns = [/URLSearchParams/ig, /searchParams/ig, /keyword/ig, /episode/ig, /playback/ig, /m3u8/ig, /mp4/ig, /api/ig];
+          const patterns = [/URLSearchParams/i, /searchParams/i, /keyword/i, /officialWebsite/i, /totalEpisode/i, /videoId/i, /episode/i, /playback/i, /m3u8/i, /token/i, /cover/i, /api/i];
           const snippets = [];
           for (const pattern of patterns) {
             const match = pattern.exec(js);
@@ -170,6 +170,16 @@ if (call) {
       search: await inspectScripts(searchScriptUrls),
       detail: await inspectScripts(detailDom.scripts || [])
     };
+    function htmlSnippets(source, terms) {
+      return terms.map(term => {
+        const index = source.toLowerCase().indexOf(term.toLowerCase());
+        return index < 0 ? null : { term, snippet: source.slice(Math.max(0, index - 120), Math.min(source.length, index + 260)).replace(/\\s+/g, ' ') };
+      }).filter(Boolean);
+    }
+    const htmlFindings = {
+      search: htmlSnippets(searchResponse.body || '', ['keyword', 'searchParams', 'officialWebsite', 'search']),
+      original: htmlSnippets(originalResponse.body || '', ['cover', 'thumbnail', 'poster', 'videoId', 'totalEpisode'])
+    };
     return {
       searchStatus: searchResponse.status,
       searchUrl: searchResponse.url,
@@ -180,7 +190,8 @@ if (call) {
       firstWorkParentHtml,
       images,
       detailDom,
-      scriptFindings
+      scriptFindings,
+      htmlFindings
     };
   }, { optional: true });
 
