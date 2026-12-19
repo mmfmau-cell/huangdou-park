@@ -5,7 +5,7 @@ const UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, 
 const PAGE_SIZE = 20;
 const IMAGE_KEY = 'f5d965df75336270';
 const IMAGE_IV = '97b60394abc2fbe1';
-const IMAGE_HOSTS = ['pic.qnlycc.cn','new.qnlycc.cn','image.qnlycc.cn','pic.aluxvl.cn','new2.qnlycc.cn'];
+const IMAGE_HOSTS = ['pic.qnlycc.cn','new.qnlycc.cn','image.qnlycc.cn','pic.aluxvl.cn','new2.qnlycc.cn','pic.hfdqcn.cn','pic.drleao.cn','new2.drleao.cn','new.drleao.cn'];
 const P = 0xffffffff00000001000000000000000000000000ffffffffffffffffffffffffn;
 const A = P - 3n;
 const N = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n;
@@ -140,7 +140,7 @@ function aesGcmDecryptLarge(ciphertext,key,iv,aad) {
 function safeCover(value) {
   if(!value)return '';
   try {
-    const raw=String(value); const u=/^https?:\\/\\//i.test(raw)?new URL(raw):new URL(raw,'https://pic.hfdqcn.cn');
+    const raw=String(value); const u=(raw.startsWith('https://')||raw.startsWith('http://'))?new URL(raw):new URL(raw,'https://pic.hfdqcn.cn');
     if(u.protocol!=='https:'||!IMAGE_HOSTS.includes(u.hostname)||u.username||u.password||u.port)return '';
     return u.href;
   } catch(_){return '';}
