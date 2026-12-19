@@ -153,13 +153,20 @@ if (call) {
         try {
           const response = await sourceDef.http.request({ url, timeout: 12000 });
           const js = String(response.body || '');
-          const patterns = [/URLSearchParams/i, /searchParams/i, /keyword/i, /officialWebsite/i, /totalEpisode/i, /videoId/i, /episode/i, /playback/i, /m3u8/i, /token/i, /cover/i, /api/i];
           const snippets = [];
-          for (const pattern of patterns) {
-            const match = pattern.exec(js);
-            if (match) snippets.push(js.slice(Math.max(0, match.index - 100), Math.min(js.length, match.index + 180)).replace(/\\s+/g, ' '));
+          if (raw.includes('app/search/page') || raw.includes('app/videos/') || raw.includes('6132-') || raw.includes('3838-') || raw.includes('4606-')) {
+            const terms = ['function C(e)', 'officialWebsite/search', 'searchParams', 'keyword', 'categoryId', 'resultData', 'router.push', 'onSearch', 'PageNumber', 'totalEpisode', 'videoDetail', 'videoList', 'sourceURL', 'm3u8'];
+            for (const term of terms) {
+              let from = 0;
+              for (let count = 0; count < 2; count++) {
+                const index = js.indexOf(term, from);
+                if (index < 0) break;
+                snippets.push({ term, snippet: js.slice(Math.max(0, index - 180), Math.min(js.length, index + 420)).replace(/\\s+/g, ' ') });
+                from = index + term.length;
+              }
+            }
           }
-          if (snippets.length) output.push({ url: raw, status: response.status, snippets: snippets.slice(0, 5) });
+          if (snippets.length) output.push({ url: raw, status: response.status, snippets: snippets.slice(0, 24) });
         } catch (error) {
           output.push({ url: raw, error: error?.code || error?.message || String(error) });
         }
