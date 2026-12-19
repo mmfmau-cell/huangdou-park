@@ -1,3 +1,4 @@
+// adapter update
 // 野果短剧独立适配器；基于原站公开发布页与公开只读 API。
 // 线路只接受发布页公布的 HTTPS 主机，媒体地址仅使用本次播放接口返回值。
 // 每次运行先验证发布页线路，再初始化 Hentai-Park 域名解析器。
@@ -231,7 +232,7 @@ async function api(path, params = {}) {
     if (value !== undefined && value !== null) form[key] = String(value);
   }
   if (!resolver) resolver = await createResolver(this);
-  const result = await resolver.request(this, path, {
+  const result = await resolver.request(this, '/api.php' + path, {
     method: 'POST',
     form,
     headers: {Accept:'application/json'},
