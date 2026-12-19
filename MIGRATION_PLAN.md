@@ -145,3 +145,13 @@
 - 独立链路检查也确认 HLS 密钥端点返回 HTTP 200、16 字节 AES-128 key；清单引用的分片位于官方播放器返回的动态 CDN 地址。未请求或构造任何锁定集的媒体地址。
 - 封面路径仍未解决：官网数据给出相对 cover 路径，但尝试直接拼接当前 CloudFront base 返回 404；站点配置 API 的 data 字段经过加密，仍需查明官方 IMAGE sourceList 的解析方式。
 - 尚未完成：Android 原生播放器实机播放、分片下载验证、封面 CDN 解析。状态继续为 **DRAFT / NOT PUBLISHED**，不写入 index.json。
+
+
+## 黄果短剧封面与媒体分段验证补充（2026-12-19）
+
+- 插件当前版本：`0.4.1`；代码提交 `5757006`。冒烟测试脚本提交 `06bbf0e`，GitHub Actions run #37 成功。
+- HLS 链路进一步确认：播放清单 HTTP 200；清单密钥端点返回 16 字节；清单中的第一个 TS 分段支持 Range 请求并返回 HTTP 206（`video/mp2t`）。这证明媒体清单、密钥和分段 URL 均可访问，但不是 Android 原生播放器完整解码/连续播放测试。
+- 封面来源已确认：官方配置的 IMAGE source 指向 `https://zzzznnn.lkkwip.cn`。封面请求 HTTP 200，返回约 381 KB 的 `application/octet-stream`；按官网前端公开逻辑进行 XOR 解码后，文件签名为 JPEG（`FFD8FFE0...JFIF`）。
+- Hentai-Park v0.17.0 插件协议仅提供 AES-CBC `imageDecrypt`，不支持黄果官网的 XOR 图片解码。因此插件暂时留空 cover，避免显示损坏图片；需要框架新增可配置 XOR 图片解码能力或上游官方改为明文图片，才能恢复封面。
+- 最新自动测试：运行时加载、原创列表两页、搜索、详情、公开单集 HLS URL、清单 HTTP 200、密钥 16 字节、TS 分段 Range 206 均通过。封面显示仍未实现；Android 实机完整播放仍未验证。
+- 状态继续为 **DRAFT / NOT PUBLISHED**；不加入 `index.json`，直到 Android 实机播放验收完成。
