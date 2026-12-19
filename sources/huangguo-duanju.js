@@ -16,8 +16,8 @@ const abs = (value, base) => {
   if (!value) return '';
   try {
     const u = new URL(value, base);
-    if (u.protocol !== 'https:' || !isAllowedHost(u.hostname.toLowerCase())) return '';
-    return u.href;
+    if (u.protocol !== 'https:' || u.username || u.password || (u.port && u.port !== '443')) return '';
+    return Park.url.parse(u.href, base, [u.hostname])?.href || '';
   } catch (_) { return ''; }
 };
 const pagePath = (path, page) => path + (page > 1 ? (path.endsWith('/') ? '' : '/') + page + '/' : '');
@@ -96,7 +96,11 @@ Park.register({
   linkPatterns: ['huangguo[^/]+/video/(\\d+)'],
   idPattern: '^\\d+$',
   network: { mode: 'auto' },
-  media: { mode: 'native', origin: INITIAL },
+  media: {
+    mode: 'native',
+    origin: INITIAL,
+    requestHeaders: { 'x-cdn-auth': { scope: 'playback-origin' } }
+  },
   imageDecrypt: {
     type: 'aes-cbc',
     key: 'f5d965df75336270',
@@ -238,7 +242,7 @@ Park.register({
     const headers = {};
     if (d.cdn && d.cdn.authKey && d.cdn.authValue) {
       const key = String(d.cdn.authKey);
-      if (/^x-[a-z0-9-]{1,60}$/i.test(key)) headers[key] = String(d.cdn.authValue);
+      if (key.toLowerCase() === 'x-cdn-auth') headers['x-cdn-auth'] = String(d.cdn.authValue);
     }
     const format = /\.mp4(?:\?|$)/i.test(media) ? 'video/mp4' : 'application/x-mpegURL';
     return [{ url: media, format, headers }];
