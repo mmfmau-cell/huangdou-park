@@ -1,0 +1,89 @@
+import { loadSource, probeImage } from '../Hentai-Park/tools/source-runner/host.mjs';
+
+const failures = [];
+const results = [];
+let call;
+let firstItem;
+let detail;
+
+async function test(name, fn, { optional = false } = {}) {
+  try {
+    const value = await fn();
+    results.push({ name, status: 'PASS', detail: value });
+    console.log(`PASS ${name}: ${typeof value === 'string' ? value : JSON.stringify(value)}`);
+    return value;
+  } catch (error) {
+    const message = `${error?.code || error?.name || 'ERROR'}: ${error?.message || error}`;
+    results.push({ name, status: optional ? 'NOT_VERIFIED' : 'FAIL', detail: message });
+    console.log(`${optional ? 'NOT VERIFIED' : 'FAIL'} ${name}: ${message}`);
+    if (!optional) failures.push(name);
+    return null;
+  }
+}
+
+const loaded = await test('v0.17.0 runtime load + manifest', async () => {
+  const result = await loadSource('huangguo-duanju.js');
+  call = result.call;
+  const m = result.manifest;
+  if (m.key !== 'huangguo_official' || m.type !== 'video') {
+    throw new Error('manifest key/type mismatch');
+  }
+  return { key: m.key, version: m.version, type: m.type, domains: m.domains };
+});
+
+if (call) {
+  const latest = await test('原创最新 feed page 1', async () => {
+    const page = await call('feed', 'original_latest', { page: 1 });
+    if (!Array.isArray(page.items) || !page.items.length) throw new Error('列表为空或结构不正确');
+    firstItem = page.items[0];
+    return { count: page.items.length, firstId: firstItem.id, firstTitle: firstItem.title, hasNext: page.hasNext };
+  });
+
+  await test('原创最新 feed page 2', async () => {
+    const page = await call('feed', 'original_latest', { page: 2 });
+    if (!Array.isArray(page.items)) throw new Error('第二页缺少 items 数组');
+    return { count: page.items.length, hasNext: page.hasNext };
+  }, { optional: true });
+
+  if (firstItem?.cover) {
+    await test('cover image HTTP probe', async () => {
+      const image = await probeImage(firstItem.cover);
+      if (!image.status || image.status < 200 || image.status >= 300 || !image.bytes) {
+        throw new Error(`图片不可用: HTTP ${image.status}, bytes=${image.bytes}`);
+      }
+      return image;
+    }, { optional: true });
+  } else {
+    console.log('NOT VERIFIED cover image: feed item has no accepted cover URL');
+  }
+
+  if (firstItem?.id) {
+    detail = await test('work detail', async () => {
+      const value = await call('detail', firstItem.id);
+      if (!value?.title) throw new Error('详情标题为空');
+      return { id: value.id, title: value.title, chapterCount: value.chapters?.length || 0 };
+    }, { optional: true });
+
+    if (detail) {
+      await test('first public episode video resolve', async () => {
+        const episodeId = detail.chapters?.[0]?.id || '_';
+        const videos = await call('videos', firstItem.id, episodeId);
+        if (!Array.isArray(videos) || !videos.length) throw new Error('没有返回媒体列表');
+        return { episodeId, count: videos.length, firstUrl: videos[0].url, format: videos[0].format };
+      }, { optional: true });
+    }
+  }
+
+  await test('site search', async () => {
+    const keyword = String(firstItem?.title || '短剧').slice(0, 6);
+    const page = await call('search', { keyword, page: 1 });
+    if (!Array.isArray(page.items)) throw new Error('搜索结果缺少 items 数组');
+    return { keyword, count: page.items.length, hasNext: page.hasNext };
+  }, { optional: true });
+}
+
+console.log('\nTest summary:', JSON.stringify(results, null, 2));
+if (failures.length) {
+  console.error('\nRequired smoke tests failed:', failures.join(', '));
+  process.exitCode = 1;
+}
