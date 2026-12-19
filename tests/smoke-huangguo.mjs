@@ -63,16 +63,24 @@ if (call) {
     detail = await test('work detail', async () => {
       const value = await call('detail', firstItem.id);
       if (!value?.title) throw new Error('详情标题为空');
-      return { id: value.id, title: value.title, chapterCount: value.chapters?.length || 0 };
-    }, { optional: true });
+      return { id: value.id, title: value.title, chapterCount: value.chapters?.length || 0, singleChapterId: value.singleChapterId || null };
+    });
 
     if (detail) {
       await test('first public episode video resolve', async () => {
         const episodeId = detail.chapters?.[0]?.id || '_';
         const videos = await call('videos', firstItem.id, episodeId);
         if (!Array.isArray(videos) || !videos.length) throw new Error('没有返回媒体列表');
-        return { episodeId, count: videos.length, firstUrl: videos[0].url, format: videos[0].format };
-      }, { optional: true });
+        const response = await fetch(videos[0].url, {
+          headers: videos[0].headers || {},
+          signal: AbortSignal.timeout(15000)
+        });
+        const playlist = await response.text();
+        if (!response.ok || !playlist.startsWith('#EXTM3U')) {
+          throw new Error('HLS 清单不可用: HTTP ' + response.status + ' ' + playlist.slice(0, 120));
+        }
+        return { episodeId, count: videos.length, status: response.status, format: videos[0].format, playlistStart: playlist.slice(0, 120) };
+      });
     }
   }
 
