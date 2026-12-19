@@ -109,10 +109,12 @@ if (call) {
     }));
     const firstLink = originalDoc.querySelector('a[href^="/videos/"]');
     const card = firstLink && (firstLink.closest('article') || firstLink.closest('li') || firstLink.parentElement?.parentElement || firstLink);
-    const images = [...originalDoc.querySelectorAll('img')].slice(0, 12).map(img => ({
+    const images = [...originalDoc.querySelectorAll('a[href^="/videos/"] img')].slice(0, 12).map(img => ({
       attributes: [...img.attributes].map(attr => ({ name: attr.name, value: attr.value })).slice(0, 12),
       parentClass: img.parentElement?.getAttribute('class') || ''
     }));
+    const firstWorkHtml = firstLink?.outerHTML?.slice(0, 1200) || '';
+    const firstWorkParentHtml = firstLink?.parentElement?.parentElement?.outerHTML?.slice(0, 1800) || '';
     let detailDom = {};
     if (firstItem?.id) {
       const detailResponse = await sourceDef.http.request({
@@ -151,7 +153,7 @@ if (call) {
         try {
           const response = await sourceDef.http.request({ url, timeout: 12000 });
           const js = String(response.body || '');
-          const patterns = [/URLSearchParams/ig, /searchParams/ig, /keyword/ig, /episode/ig, /playback/ig, /m3u8/ig, /mp4/ig, /api\\//ig];
+          const patterns = [/URLSearchParams/ig, /searchParams/ig, /keyword/ig, /episode/ig, /playback/ig, /m3u8/ig, /mp4/ig, /api/ig];
           const snippets = [];
           for (const pattern of patterns) {
             const match = pattern.exec(js);
@@ -174,6 +176,8 @@ if (call) {
       forms,
       allInputs,
       firstWorkHref: firstLink?.getAttribute('href') || '',
+      firstWorkHtml,
+      firstWorkParentHtml,
       images,
       detailDom,
       scriptFindings
