@@ -164,3 +164,11 @@
 - Hentai-Park v0.17.0 官方 source-runner 集成测试通过（GitHub Actions run # 见 `yeguo-plugin-test`）：manifest 加载；原创第 1/2 页各 20 条；探索、排行榜、催更榜各 20 条；搜索 20 条；详情 10 集；HLS 播放地址解析；媒体端点 HTTP 200。
 - 当前限制：封面暂时留空，需进一步确认原站图片 AES-CBC 解密所用 key/iv 与图片主机；HLS 端点可访问不等于 Android 原生播放器实机连续播放已验收。
 - 当前状态为 **DRAFT / NOT PUBLISHED**，不加入 `index.json`，不计算发布 SHA-256。完成封面和 Android 播放验收后再发布安装索引。
+
+
+## 野果短剧 0.1.3（2026-12-19）
+
+- 根因：Hentai-Park v0.17.0 协议规定 HLS 使用 `media.mode: 'browser'`；旧版误设为 `native`，触发 Android 播放页“站点没有声明有效的媒体权限”。
+- 已发布 0.1.3：`media: { mode: 'browser', origin: 'https://ygdj35.com' }`。
+- Actions #50504847876 全部通过：manifest 媒体权限、Raw 下载与索引 SHA-256、列表封面 URL、原创分页、分类、排行、搜索、详情、HLS 解析及媒体端点 HTTP 200。
+- Android 实机连续播放仍待用户复测。封面 URL 已成功提取，实际图片解码和界面显示尚未完成验收。
