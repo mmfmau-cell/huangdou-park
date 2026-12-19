@@ -24,5 +24,7 @@ jobs:
           git clone --depth 1 --branch v0.17.0 https://github.com/twobirdsfly/Hentai-Park.git /tmp/Hentai-Park
           cp sources/yeguo-duanju.js /tmp/Hentai-Park/assets/sources/yeguo-duanju.js
           npm ci --prefix /tmp/Hentai-Park/tools/source-runner
+      - name: Calculate install index SHA-256
+        run: sha256sum sources/yeguo-duanju.js
       - name: Test plugin against live 野果 APIs
         run: node tests/smoke-yeguo-plugin.mjs
