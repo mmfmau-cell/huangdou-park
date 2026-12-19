@@ -34,7 +34,7 @@
 | [ ] | `py_mitaozb` | 蜜桃ZB | python | 待检查 |
 | [ ] | `bf_hdou` | 🔞 黄桃短剧 | tvbox-api | 待检查 |
 | [ ] | `bf_dj91` | 🔞 91短剧 | tvbox-api | 待检查 |
-| [ ] | `bf_yg` | 🔞 野果短剧（FongMi专用） | javascript | 待检查 |
+| [~] | `bf_yg` | 🔞 野果短剧（FongMi专用） | javascript | 0.1.0 插件集成通过；封面与 Android 实机待验 |
 | [ ] | `bf_e18` | 🔞 18J | tvbox-api | 待检查 |
 | [ ] | `bf_bh` | 🔞 笔盒 | tvbox-api | 待检查 |
 | [ ] | `bf_uu` | 🔞 uu视频 | tvbox-api | 待检查 |
@@ -155,3 +155,12 @@
 - Hentai-Park v0.17.0 插件协议仅提供 AES-CBC `imageDecrypt`，不支持黄果官网的 XOR 图片解码。因此插件暂时留空 cover，避免显示损坏图片；需要框架新增可配置 XOR 图片解码能力或上游官方改为明文图片，才能恢复封面。
 - 最新自动测试：运行时加载、原创列表两页、搜索、详情、公开单集 HLS URL、清单 HTTP 200、密钥 16 字节、TS 分段 Range 206 均通过。封面显示仍未实现；Android 实机完整播放仍未验证。
 - 状态继续为 **DRAFT / NOT PUBLISHED**；不加入 `index.json`，直到 Android 实机播放验收完成。
+
+
+## 野果短剧插件开发进度（2026-12-19）
+
+- 已新增独立插件 `sources/yeguo-duanju.js`，版本 `0.1.0`，key 为 `yeguo_duanju`。按原始 FongMi 爬虫确认的公开 API 实现 AES-128-CBC 响应解密、官方发布页线路发现、线路健康探测与 Hentai-Park 动态域名解析器。
+- 已实现栏目：野果原创、探索分类、排行榜、催更榜；并实现搜索、作品详情、剧集列表与单集播放地址解析。
+- Hentai-Park v0.17.0 官方 source-runner 集成测试通过（GitHub Actions run # 见 `yeguo-plugin-test`）：manifest 加载；原创第 1/2 页各 20 条；探索、排行榜、催更榜各 20 条；搜索 20 条；详情 10 集；HLS 播放地址解析；媒体端点 HTTP 200。
+- 当前限制：封面暂时留空，需进一步确认原站图片 AES-CBC 解密所用 key/iv 与图片主机；HLS 端点可访问不等于 Android 原生播放器实机连续播放已验收。
+- 当前状态为 **DRAFT / NOT PUBLISHED**，不加入 `index.json`，不计算发布 SHA-256。完成封面和 Android 播放验收后再发布安装索引。
