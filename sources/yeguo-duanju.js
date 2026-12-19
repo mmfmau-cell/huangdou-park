@@ -1,4 +1,5 @@
 // 野果短剧独立适配器；基于原站公开发布页与公开只读 API。
+// 线路只接受发布页公布的 HTTPS 主机，媒体地址仅使用本次播放接口返回值。
 const PORTAL = 'https://ygdj35.com/';
 const FALLBACK_ORIGIN = 'https://www.yeguodj.com';
 const UA = 'Mozilla/5.0 (Linux; Android 12; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Mobile Safari/537.36';
