@@ -125,7 +125,7 @@ async function encryptedCall(plugin,scope,path,method='GET',body='') {
     const aad=utf8(''+new TextDecoder().decode(concat(s.info,utf8('\nreq\n'+seq+'\n'+ts))));
     let encrypted; try { encrypted=await Park.crypto.aesGcmEncrypt(hex(plaintext),s.reqKey,hex(ivFor(seq)),hex(aad)); } catch(e) { throw Park.error('PARSE','请求 AES-GCM 失败：'+String(e?.message||e)); }
     const envelope={v:1,type:'call',kid:s.kid,sid:s.sid,seq,ts,ciphertext:b64url(encrypted)};
-    const response=await requestJson(plugin,ORIGIN+'/api/'+scope+'/request',{method:'POST',json:envelope});
+    let response; try { response=await requestJson(plugin,ORIGIN+'/api/'+scope+'/request',{method:'POST',json:envelope}); } catch(e) { throw Park.error('HTTP','黄果加密请求提交失败：'+String(e?.message||e)); }
     if(response.type!=='result'||response.kid!==s.kid||response.sid!==s.sid||Number(response.seq)!==seq||Number(response.ts)!==ts)
       throw Park.error('PARSE','黄果加密响应校验失败');
     const resAad=utf8(new TextDecoder().decode(concat(s.info,utf8('\nres\n'+seq+'\n'+ts))));
