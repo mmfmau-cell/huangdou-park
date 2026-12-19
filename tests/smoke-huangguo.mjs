@@ -342,7 +342,7 @@ if (call) {
       const keyBytes = await keyResponse.arrayBuffer();
       keyFindings = { url: keyUrl, status: keyResponse.status, contentType: keyResponse.headers.get('content-type') || '', bytes: keyBytes.byteLength };
     }
-    const segmentMatch = publicHlsText.match(/https?:[^\\s]+\\.ts[^\\s]*/);
+    const segmentMatch = publicHlsText.match(/https?:\\/\\/[^\\r\\n]+?\\.ts[^\\r\\n]*/);
     let segmentFindings = null;
     if (segmentMatch) {
       const segmentResponse = await fetch(segmentMatch[0], {
@@ -351,6 +351,15 @@ if (call) {
       });
       const segmentBytes = await segmentResponse.arrayBuffer();
       segmentFindings = { status: segmentResponse.status, contentType: segmentResponse.headers.get('content-type') || '', bytes: segmentBytes.byteLength };
+    }
+    let coverDecode = null;
+    if (imageCandidate) {
+      const coverResponse = await fetch(imageCandidate, { headers: { Referer: 'https://huangguo.com/' }, signal: AbortSignal.timeout(15000) });
+      const encrypted = new Uint8Array(await coverResponse.arrayBuffer());
+      const xorKey = new TextEncoder().encode('2019ysapp7527');
+      const decoded = new Uint8Array(Math.min(16, encrypted.length));
+      for (let i = 0; i < decoded.length; i++) decoded[i] = encrypted[i] ^ xorKey[i % xorKey.length];
+      coverDecode = { status: coverResponse.status, encryptedBytes: encrypted.length, decodedSignatureHex: Buffer.from(decoded).toString('hex'), pngSignature: Buffer.from(decoded.subarray(0,8)).equals(Buffer.from([137,80,78,71,13,10,26,10])) };
     }
     const coverCandidates = [];
     if (initialVideo?.cover) {
@@ -410,6 +419,7 @@ if (call) {
       imageBase,
       imageCandidate,
       imageProbe,
+      coverDecode,
       thumbnailPath,
       videoIds,
       coverCandidate,
