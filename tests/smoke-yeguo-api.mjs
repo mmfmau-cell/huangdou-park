@@ -16,7 +16,7 @@ function check(name, ok, detail='') {
   console.log((ok ? 'PASS ' : 'FAIL ') + name + (detail ? ': '+detail : ''));
 }
 function decodePortal(html) {
-  const m = /Base64\\.decode\\(\\s*["']([^"']+)["']\\s*\\)/.exec(html || '');
+  const m = /Base64\.decode\(\s*["']([^"']+)["']\\s*\\)/.exec(html || '');
   return m ? Buffer.from(m[1], 'base64').toString('utf8') : '';
 }
 function discover(html) {
@@ -26,8 +26,8 @@ function discover(html) {
     const m = new RegExp('var\\s+'+name+'\\s*=\\s*\\[([\\s\\S]*?)\\]').exec(decoded);
     if (!m) continue;
     for (const x of m[1].matchAll(/["']([^"']+)["']/g)) {
-      const u=x[1].replace(/\\\\\\//g,'/').replace(/\\/+$/,'');
-      if (/^https:\\/\\//.test(u) && !out.includes(u)) out.push(u);
+      const u=x[1].replace(/\\\//g,'/').replace(/\/+$/,'');
+      if (/^https:\/\//.test(u) && !out.includes(u)) out.push(u);
     }
   }
   return out;
