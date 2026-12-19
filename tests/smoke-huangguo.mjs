@@ -293,6 +293,34 @@ if (call) {
       contentType: publicHlsResponse?.headers.get('content-type') || '',
       bodyStart: publicHlsText.slice(0, 600)
     };
+    const keyUriMatch = publicHlsText.match(/URI="([^"]+)"/);
+    const keyUrl = keyUriMatch ? new URL(keyUriMatch[1], publicHlsUrl).href : '';
+    let keyFindings = null;
+    if (keyUrl) {
+      const keyResponse = await fetch(keyUrl, { headers: { Referer: 'https://huangguo.com/' }, signal: AbortSignal.timeout(12000) });
+      const keyBytes = await keyResponse.arrayBuffer();
+      keyFindings = { url: keyUrl, status: keyResponse.status, contentType: keyResponse.headers.get('content-type') || '', bytes: keyBytes.byteLength };
+    }
+    const segmentMatch = publicHlsText.match(/https?:[^\\s]+\\.ts[^\\s]*/);
+    let segmentFindings = null;
+    if (segmentMatch) {
+      const segmentResponse = await fetch(segmentMatch[0], {
+        headers: { Range: 'bytes=0-0', Referer: 'https://huangguo.com/' },
+        signal: AbortSignal.timeout(12000)
+      });
+      const segmentBytes = await segmentResponse.arrayBuffer();
+      segmentFindings = { status: segmentResponse.status, contentType: segmentResponse.headers.get('content-type') || '', bytes: segmentBytes.byteLength };
+    }
+    const coverCandidates = [];
+    if (initialVideo?.cover) {
+      for (const baseUrl of ['https://d3dudlbdo347kk.cloudfront.net/?dc=hgwebcom', 'https://d3dudlbdo347kk.cloudfront.net/']) {
+        const candidate = new URL(initialVideo.cover, baseUrl).href;
+        try {
+          const probe = await probeImage(candidate);
+          coverCandidates.push({ url: candidate, status: probe.status, type: probe.type, bytes: probe.bytes });
+        } catch (error) { coverCandidates.push({ url: candidate, error: error?.code || error?.message || String(error) }); }
+      }
+    }
     const initialVideoSummary = initialVideo ? { id: initialVideo.id, title: initialVideo.title, cover: initialVideo.cover, episodeCount: initialVideo.episodes?.length || 0, freeEpisodeCount: initialVideo.freeEpisodeCount, firstChapterId: initialVideo.firstChapterId, firstEpisode: publicEpisode } : null;
     const originalRaw = String(originalResponse.body || '');
     const thumbStart = originalRaw.indexOf('cf230705/image/');
@@ -327,6 +355,9 @@ if (call) {
       initialVideoSummary,
       apiFindings,
       hlsFindings,
+      keyFindings,
+      segmentFindings,
+      coverCandidates,
       thumbnailPath,
       videoIds,
       coverCandidate,
