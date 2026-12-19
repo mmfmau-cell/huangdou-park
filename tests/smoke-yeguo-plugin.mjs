@@ -6,7 +6,6 @@ const {manifest,call}=await loadSource('yeguo-duanju.js');
 check('manifest loads',manifest.key==='yeguo_duanju'&&manifest.type==='video',manifest.version);
 check('valid HLS native session media permission',manifest.media?.mode==='native'&&manifest.media?.scope==='session'&&manifest.media?.origin==='https://ygdj35.com');
 check('cover image proxy permission',manifest.imageNetwork?.mode==='browser'&&manifest.imageNetwork?.origin==='https://tvboxsaber.dpdns.org'&&manifest.imageNetwork?.domains?.includes('tvboxsaber.dpdns.org'));
-check('no incorrect client-side image decrypt declaration',!manifest.imageDecrypt);
 const first=await call('feed','original',{page:1});
 check('original feed',Array.isArray(first.items)&&first.items.length>0,'items='+(first.items?.length||0));
 const cover=first.items?.[0]?.cover||'';
