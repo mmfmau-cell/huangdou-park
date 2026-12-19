@@ -1,0 +1,72 @@
+import { loadSource, probeImage } from '../Hentai-Park/tools/source-runner/host.mjs';
+import { createDecipheriv } from 'node:crypto';
+
+const checks=[];
+function check(name,ok,detail=''){checks.push({name,ok,detail});console.log((ok?'PASS ':'FAIL ')+name+(detail?' '+detail:''));}
+function decryptCover(bytes){
+  const decipher=createDecipheriv('aes-128-cbc',Buffer.from('f5d965df75336270','utf8'),Buffer.from('97b60394abc2fbe1','utf8'));
+  return Buffer.concat([decipher.update(bytes),decipher.final()]);
+}
+const {manifest,call}=await loadSource('huangguoai-duanju-0.1.0.js');
+check('manifest loads',manifest.key==='huangguoai_duanju'&&manifest.type==='video',manifest.version);
+check('image AES-CBC config',manifest.imageDecrypt?.type==='aes-cbc'&&manifest.imageDecrypt.key==='f5d965df75336270');
+check('HLS session media permission',manifest.media?.mode==='browser'&&manifest.media?.scope==='session'&&manifest.media?.origin==='https://huangguoai.com');
+check('cover CDN permission',manifest.imageNetwork?.mode==='native'&&manifest.imageNetwork?.domains?.includes('pic.qnlycc.cn'));
+const latest=await call('feed','latest',{page:1});
+check('latest feed page 1',Array.isArray(latest.items)&&latest.items.length>0,'items='+(latest.items?.length||0));
+check('vertical cover ratio',latest.items?.every(x=>x.coverAspect===9/16),'ratio='+latest.items?.[0]?.coverAspect);
+const second=await call('feed','latest',{page:2});
+check('latest feed page 2',Array.isArray(second.items)&&second.items.length>0,'items='+(second.items?.length||0));
+const original=await call('feed','original',{page:1});
+check('original feed',Array.isArray(original.items)&&original.items.length>0,'items='+(original.items?.length||0));
+for(const key of ['ai_duanju','ai_manju','ai_huanlian','ai_mogai']){
+ const page=await call('feed',key,{page:1});
+ check('category '+key,Array.isArray(page.items)&&page.items.length>0,'items='+(page.items?.length||0));
+}
+for(const key of ['hot','recommend','potential']){
+ const page=await call('feed',key,{page:1});
+ check('rank '+key,Array.isArray(page.items)&&page.items.length>0,'items='+(page.items?.length||0));
+}
+const search=await call('search',{keyword:'短剧',page:1});
+check('search',Array.isArray(search.items)&&search.items.length>0,'items='+(search.items?.length||0));
+const item=latest.items[0];
+const detail=await call('detail',item.id);
+check('detail metadata',!!detail.title&&detail.id===item.id,'title='+detail.title);
+check('public chapters only',Array.isArray(detail.chapters)&&detail.chapters.length>0,'chapters='+(detail.chapters?.length||0));
+check('detail cover URL',!!detail.cover,'cover='+(detail.cover||''));
+if(detail.cover){
+ try{
+  const image=await probeImage(detail.cover,{Referer:'https://huangguoai.com/'});
+  check('cover encrypted image HTTP',image.status>=200&&image.status<300,'HTTP '+image.status+' bytes='+image.bytes);
+  const raw=await fetch(detail.cover,{headers:{Referer:'https://huangguoai.com/'},signal:AbortSignal.timeout(15000)});
+  const encrypted=Buffer.from(await raw.arrayBuffer());
+  const plain=decryptCover(encrypted);
+  const jpeg=plain[0]===0xff&&plain[1]===0xd8&&plain[2]===0xff;
+  check('cover AES decrypt and JPEG signature',jpeg,'signature='+plain.subarray(0,4).toString('hex')+' bytes='+plain.length);
+ }catch(e){check('cover decrypt',false,String(e));}
+}
+const publicChapter=detail.chapters[0];
+if(publicChapter){
+ const videos=await call('videos',item.id,publicChapter.id);
+ check('HLS playback resolver',Array.isArray(videos)&&!!videos[0]?.url&&videos[0]?.format==='hls',videos[0]?.url||'');
+ if(videos[0]?.url){
+  const response=await fetch(videos[0].url,{headers:videos[0].headers||{},signal:AbortSignal.timeout(15000)});
+  const text=await response.text();
+  check('HLS manifest',response.ok&&text.startsWith('#EXTM3U'),'HTTP '+response.status+' '+text.slice(0,24));
+  const keyMatch=/URI="([^"]+\.key[^"]*)"/i.exec(text);
+  const segment=text.split('\n').map(x=>x.trim()).find(x=>x&&!x.startsWith('#')&&/\.ts(?:\?|$)/i.test(x));
+  if(keyMatch){
+   const keyUrl=new URL(keyMatch[1],videos[0].url).href;
+   const kr=await fetch(keyUrl,{headers:videos[0].headers||{},signal:AbortSignal.timeout(15000)});
+   const kb=Buffer.from(await kr.arrayBuffer());
+   check('HLS AES-128 key',kr.ok&&kb.length===16,'HTTP '+kr.status+' bytes='+kb.length);
+  }else check('HLS AES-128 key',false,'key URI not found');
+  if(segment){
+   const segmentUrl=new URL(segment,videos[0].url).href;
+   const sr=await fetch(segmentUrl,{headers:{...(videos[0].headers||{}),Range:'bytes=0-1023'},signal:AbortSignal.timeout(15000)});
+   check('HLS segment endpoint',sr.status===200||sr.status===206,'HTTP '+sr.status);
+  }else check('HLS segment endpoint',false,'segment URL not found');
+ }
+}
+console.log('SUMMARY',JSON.stringify(checks));
+if(checks.some(x=>!x.ok))process.exitCode=1;
