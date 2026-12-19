@@ -372,7 +372,7 @@ if (call) {
       const xorKey = new TextEncoder().encode('2019ysapp7527');
       const decoded = new Uint8Array(Math.min(16, encrypted.length));
       for (let i = 0; i < decoded.length; i++) decoded[i] = encrypted[i] ^ xorKey[i % xorKey.length];
-      coverDecode = { status: coverResponse.status, encryptedBytes: encrypted.length, decodedSignatureHex: Buffer.from(decoded).toString('hex'), pngSignature: Buffer.from(decoded.subarray(0,8)).equals(Buffer.from([137,80,78,71,13,10,26,10])) };
+      coverDecode = { status: coverResponse.status, encryptedBytes: encrypted.length, decodedSignatureHex: Buffer.from(decoded).toString('hex'), jpegSignature: decoded[0] === 0xff && decoded[1] === 0xd8 && decoded[2] === 0xff, pngSignature: Buffer.from(decoded.subarray(0,8)).equals(Buffer.from([137,80,78,71,13,10,26,10])) };
     }
 
     let imageProbe = null;
