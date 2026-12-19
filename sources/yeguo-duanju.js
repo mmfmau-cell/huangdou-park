@@ -161,10 +161,10 @@ function decodePortal(html) {
 function parseLines(text) {
   const out = [];
   for (const name of ['lineAry', 'backupLine']) {
-    const m = new RegExp('var\\\\s+' + name + '\\\\s*=\\\\s*\\\\[([\\\\s\\\\S]*?)\\\\]').exec(text || '');
+    const m = new RegExp('var\\s+' + name + '\\s*=\\s*\\[([\\s\\S]*?)\\]').exec(text || '');
     if (!m) continue;
     for (const match of m[1].matchAll(/["']([^"']+)["']/g)) {
-      const value = match[1].replace(/\\\\\\//g, '/').replace(/\\/+$/, '');
+      const value = match[1].replace(/\\\//g, '/').replace(/\\/+$/, '');
       try {
         const u = new URL(value);
         if (u.protocol === 'https:' && !u.username && !u.password && !u.port && u.pathname === '/' && !u.search && !u.hash && !out.includes(u.origin)) out.push(u.origin);
@@ -233,7 +233,7 @@ function pageOf(data, page) {
   return {items, page, total, totalPages:Math.max(1,Math.ceil(total/limit)), hasNext:page < Math.ceil(total/limit)};
 }
 function cleanText(value) {
-  return String(value || '').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
+  return String(value || '').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 }
 
 Park.register({
@@ -280,7 +280,7 @@ Park.register({
   },
   async detail(id) {
     const workId=String(id||'');
-    if(!/^\\d+$/.test(workId)) throw Park.error('INVALID_ID','无效作品编号');
+    if(!/^\d+$/.test(workId)) throw Park.error('INVALID_ID','无效作品编号');
     const d=await api.call(this,'/api/playlet/detail',{video_id:workId});
     const episodes=Array.isArray(d?.episodes)?d.episodes:[];
     const chapters=episodes.filter(ep=>ep&&ep.id!==undefined&&ep.id!==null).map((ep,index)=>({
@@ -311,7 +311,7 @@ Park.register({
     let parsed;
     try { parsed=new URL(url); } catch (_) { throw Park.error('PARSE','播放地址格式错误'); }
     if(!['https:','http:'].includes(parsed.protocol)||parsed.username||parsed.password) throw Park.error('BLOCKED','播放地址不安全');
-    const format=/\\.mp4(?:$|\\?)/i.test(parsed.href)?'mp4':'hls';
+    const format=/\.mp4(?:$|\?)/i.test(parsed.href)?'mp4':'hls';
     return [{label:'原站线路',url:parsed.href,format,preferred:true,
       headers:{Referer:FALLBACK_ORIGIN+'/',Origin:FALLBACK_ORIGIN}}];
   }
