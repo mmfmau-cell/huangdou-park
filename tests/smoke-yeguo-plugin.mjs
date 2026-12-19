@@ -1,5 +1,6 @@
 import { loadSource } from '/tmp/Hentai-Park/tools/source-runner/host.mjs';
 
+// Verify the current versioned install artifact in CI.
 const checks=[];
 function check(name,ok,detail=''){checks.push({name,ok,detail});console.log((ok?'PASS ':'FAIL ')+name+(detail?' '+detail:''));}
 const {manifest,call}=await loadSource('yeguo-duanju.js');
