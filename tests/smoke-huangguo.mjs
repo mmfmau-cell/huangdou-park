@@ -215,6 +215,27 @@ if (call) {
       detail: htmlSnippets(detailRaw, ['cover', 'thumbnail', 'videoId', 'totalEpisode', 'sourceURL', 'episode', 'locked']),
       detailRepeated: repeatedSnippets(detailRaw, ['episodes', 'sourceURL', 'videoId', 'locked', 'episodeList'])
     };
+    const rscFindings = [];
+    const rscMarker = 'self.__next_f.push([1,';
+    let rscPos = 0;
+    while ((rscPos = detailRaw.indexOf(rscMarker, rscPos)) >= 0) {
+      const quoteStart = rscPos + rscMarker.length;
+      let quoteEnd = quoteStart + 1;
+      let escaped = false;
+      for (; quoteEnd < detailRaw.length; quoteEnd++) {
+        const ch = detailRaw[quoteEnd];
+        if (escaped) { escaped = false; continue; }
+        if (ch === '\\') { escaped = true; continue; }
+        if (ch === '"') break;
+      }
+      if (quoteEnd >= detailRaw.length) break;
+      try {
+        const decoded = JSON.parse(detailRaw.slice(quoteStart, quoteEnd + 1));
+        const episodeIndex = decoded.indexOf('"episodes":[');
+        if (episodeIndex >= 0) rscFindings.push(decoded.slice(Math.max(0, episodeIndex - 1200), episodeIndex + 1600));
+      } catch (_) {}
+      rscPos = quoteEnd + 1;
+    }
     const apiBase = 'https://dqsibjrdsxx5r.cloudfront.net';
     const apiHeaders = { Accept: 'application/json', Origin: 'https://huangguo.com', Referer: 'https://huangguo.com/' };
     const [siteConfigResponse, searchApiResponse] = await Promise.all([
@@ -269,6 +290,7 @@ if (call) {
       detailDom,
       scriptFindings,
       htmlFindings,
+      rscFindings,
       apiFindings,
       hlsFindings,
       thumbnailPath,
