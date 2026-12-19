@@ -16,7 +16,7 @@ function check(name, ok, detail='') {
   console.log((ok ? 'PASS ' : 'FAIL ') + name + (detail ? ': '+detail : ''));
 }
 function decodePortal(html) {
-  const m = /Base64\.decode\(\s*["']([^"']+)["']\\s*\\)/.exec(html || '');
+  const m = /Base64\.decode\(\s*["']([^"']+)["']\s*\)/.exec(html || '');
   return m ? Buffer.from(m[1], 'base64').toString('utf8') : '';
 }
 function discover(html) {
