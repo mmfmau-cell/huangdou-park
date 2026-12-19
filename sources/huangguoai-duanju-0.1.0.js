@@ -52,7 +52,7 @@ function hkdf(ikm,salt,info) {
   const prk=hmacSha256(salt,ikm);
   return hmacSha256(prk,concat(info,[1]));
 }
-function ivFor(seq) { return [0,0,0,0,(seq>>>24)&255,(seq>>>16)&255,(seq>>>8)&255,seq&255,0,0,0,0]; }
+function ivFor(seq) { return [0,0,0,0,0,0,0,0,(seq>>>24)&255,(seq>>>16)&255,(seq>>>8)&255,seq&255]; }
 function safeCover(value) {
   if(!value)return '';
   try {
@@ -206,7 +206,7 @@ Park.register({
     return parsePage(data,p);
   },
   async detail(id) {
-    const work=String(id||'');if(!/^\\d+$/.test(work))throw Park.error('INVALID_ID','黄果作品编号无效');
+    const work=String(id||'');if(!/^[0-9]+$/.test(work))throw Park.error('INVALID_ID','黄果作品编号无效');
     const d=await dynamicGet(this,'/api/videos/'+work);
     const episodes=Array.isArray(d?.episodes)?d.episodes:[];
     const chapters=episodes.filter(ep=>Number(ep?.status)===1&&Number(ep?.ep_num)>0).map(ep=>({
