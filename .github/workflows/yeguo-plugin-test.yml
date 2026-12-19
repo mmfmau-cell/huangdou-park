@@ -1,0 +1,28 @@
+name: 野果短剧 plugin integration test
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sources/yeguo-duanju.js"
+      - "tests/smoke-yeguo-plugin.mjs"
+      - ".github/workflows/yeguo-plugin-test.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check plugin syntax
+        run: node --check sources/yeguo-duanju.js
+      - name: Get Hentai-Park v0.17.0 source runner
+        run: |
+          git clone --depth 1 --branch v0.17.0 https://github.com/twobirdsfly/Hentai-Park.git /tmp/Hentai-Park
+          cp sources/yeguo-duanju.js /tmp/Hentai-Park/assets/sources/yeguo-duanju.js
+          npm ci --prefix /tmp/Hentai-Park/tools/source-runner
+      - name: Test plugin against live 野果 APIs
+        run: node tests/smoke-yeguo-plugin.mjs
