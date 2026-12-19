@@ -32,5 +32,7 @@ jobs:
         run: npm ci --prefix Hentai-Park/tools/source-runner
       - name: Install adapter into runtime
         run: cp sources/huangguoai-duanju-0.1.0.js Hentai-Park/assets/sources/huangguoai-duanju-0.1.0.js
+      - name: Compute plugin SHA-256
+        run: sha256sum sources/huangguoai-duanju-0.1.0.js
       - name: Run live-site integration tests
         run: node tests/smoke-huangguoai-plugin.mjs
