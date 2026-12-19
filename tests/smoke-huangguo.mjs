@@ -87,10 +87,19 @@ if (call) {
     const forms = [...searchDoc.querySelectorAll('form')].map(form => ({
       action: form.getAttribute('action') || '',
       method: form.getAttribute('method') || 'get',
+      id: form.getAttribute('id') || '',
+      className: form.getAttribute('class') || '',
+      onsubmit: form.getAttribute('onsubmit') || '',
       inputs: [...form.querySelectorAll('input')].map(input => ({
         name: input.getAttribute('name') || '',
         type: input.getAttribute('type') || 'text',
-        placeholder: input.getAttribute('placeholder') || ''
+        placeholder: input.getAttribute('placeholder') || '',
+        id: input.getAttribute('id') || '',
+        className: input.getAttribute('class') || ''
+      })),
+      buttons: [...form.querySelectorAll('button')].map(button => ({
+        text: Park.html.text(button).trim().slice(0, 60),
+        className: button.getAttribute('class') || ''
       }))
     }));
     const allInputs = [...searchDoc.querySelectorAll('input')].map(input => ({
@@ -100,9 +109,10 @@ if (call) {
     }));
     const firstLink = originalDoc.querySelector('a[href^="/videos/"]');
     const card = firstLink && (firstLink.closest('article') || firstLink.closest('li') || firstLink.parentElement?.parentElement || firstLink);
-    const images = card ? [...card.querySelectorAll('img')].map(img => ({
-      attributes: [...img.attributes].map(attr => ({ name: attr.name, value: attr.value })).slice(0, 12)
-    })) : [];
+    const images = [...originalDoc.querySelectorAll('img')].slice(0, 12).map(img => ({
+      attributes: [...img.attributes].map(attr => ({ name: attr.name, value: attr.value })).slice(0, 12),
+      parentClass: img.parentElement?.getAttribute('class') || ''
+    }));
     let detailDom = {};
     if (firstItem?.id) {
       const detailResponse = await sourceDef.http.request({
@@ -129,9 +139,35 @@ if (call) {
           src: el.getAttribute('src') || '',
           type: el.getAttribute('type') || ''
         })),
-        scripts: [...detailDoc.querySelectorAll('script[src]')].map(el => el.getAttribute('src')).slice(0, 20)
+        scripts: [...detailDoc.querySelectorAll('script[src]')].map(el => el.getAttribute('src')).slice(0, 30)
       };
     }
+    const searchScriptUrls = [...searchDoc.querySelectorAll('script[src]')].map(el => el.getAttribute('src')).filter(Boolean);
+    async function inspectScripts(urls) {
+      const output = [];
+      for (const raw of urls.slice(0, 16)) {
+        if (!raw.startsWith('/')) continue;
+        const url = 'https://huangguo.com' + raw;
+        try {
+          const response = await sourceDef.http.request({ url, timeout: 12000 });
+          const js = String(response.body || '');
+          const patterns = [/URLSearchParams/ig, /searchParams/ig, /keyword/ig, /episode/ig, /playback/ig, /m3u8/ig, /mp4/ig, /api\\//ig];
+          const snippets = [];
+          for (const pattern of patterns) {
+            const match = pattern.exec(js);
+            if (match) snippets.push(js.slice(Math.max(0, match.index - 100), Math.min(js.length, match.index + 180)).replace(/\\s+/g, ' '));
+          }
+          if (snippets.length) output.push({ url: raw, status: response.status, snippets: snippets.slice(0, 5) });
+        } catch (error) {
+          output.push({ url: raw, error: error?.code || error?.message || String(error) });
+        }
+      }
+      return output;
+    }
+    const scriptFindings = {
+      search: await inspectScripts(searchScriptUrls),
+      detail: await inspectScripts(detailDom.scripts || [])
+    };
     return {
       searchStatus: searchResponse.status,
       searchUrl: searchResponse.url,
@@ -139,7 +175,8 @@ if (call) {
       allInputs,
       firstWorkHref: firstLink?.getAttribute('href') || '',
       images,
-      detailDom
+      detailDom,
+      scriptFindings
     };
   }, { optional: true });
 
