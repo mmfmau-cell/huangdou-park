@@ -15,11 +15,11 @@
     {
       "key": "yeguo_duanju",
       "name": "野果短剧（测试版）",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "minAppVersion": "0.9.2",
-      "description": "0.1.1 测试版：更换独立文件地址以避开旧缓存；功能测试已通过，封面与 Android 实机连续播放仍待验收。",
-      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/yeguo-duanju-0.1.1.js",
-      "sha256": "5f4d0f78642a8b355306d2d7245d9550e521830110e4d9a5313f86511ce676f7",
+      "description": "0.1.2：修复媒体权限声明并启用 AES-CBC 封面解密；自动接口测试通过，Android 实机播放待用户复测。",
+      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/yeguo-duanju-0.1.2.js",
+      "sha256": "2c5838c400ab6b4fbff046578346c5a179ca6037bb56c6dfb6daee353752fa7f",
       "apiVersion": 2
     }
   ]
