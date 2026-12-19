@@ -31,3 +31,8 @@ as user configuration rather than embedding private credentials.
 ## 当前进度（2026-12-19）
 
 黄果短剧官方站插件已推进到 0.4.0。使用 Hentai-Park v0.17.0 官方 Node source-runner 验证了插件加载、原创列表分页、搜索、详情和公开单集 HLS 清单请求。Android 原生播放器实机播放和封面 CDN 解析仍未完成，因此插件暂不加入正式 index.json；请勿将当前 sources 文件视为已发布的稳定安装版本。
+
+
+### 黄果短剧最新验证
+
+插件 `0.4.1` 已通过 GitHub Actions #37 的 Hentai-Park v0.17.0 运行时测试：原创列表分页、搜索、详情、公开 HLS 清单（200）、16 字节密钥和 TS 分段 Range（206）均通过。封面源可取回，但官网图片需 XOR 解码，而当前 Hentai-Park 插件协议只支持 AES-CBC 图片解密，因此暂时不显示封面。Android 实机完整播放仍未验收，插件尚未发布到 `index.json`。
