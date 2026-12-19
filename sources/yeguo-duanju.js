@@ -12,7 +12,7 @@ const COMMON = {
 };
 
 function b64ToBytes(s) {
-  const value = String(s || '').replace(/\\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+  const value = String(s || '').replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
   const bin = atob(value);
   const out = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
