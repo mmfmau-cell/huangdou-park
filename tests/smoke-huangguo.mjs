@@ -168,7 +168,18 @@ if (call) {
               }
             }
           }
-          if (snippets.length) output.push({ url: raw, status: response.status, snippets: snippets.slice(0, 24) });
+          const apiRoutes = [];
+          let routeIndex = 0;
+          while ((routeIndex = js.indexOf('/api/app/officialWebsite', routeIndex)) >= 0 && apiRoutes.length < 20) {
+            apiRoutes.push(js.slice(routeIndex, Math.min(js.length, routeIndex + 120)));
+            routeIndex += 12;
+          }
+          const configValues = [];
+          for (const key of ['apiBaseUrl', 'mediaBaseUrl', 'imageCdnBase']) {
+            const index = js.indexOf(key);
+            if (index >= 0) configValues.push(js.slice(Math.max(0, index - 40), Math.min(js.length, index + 160)).replace(/\\s+/g, ' '));
+          }
+          if (snippets.length || apiRoutes.length || configValues.length) output.push({ url: raw, status: response.status, snippets: snippets.slice(0, 24), apiRoutes, configValues });
         } catch (error) {
           output.push({ url: raw, error: error?.code || error?.message || String(error) });
         }
