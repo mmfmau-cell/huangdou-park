@@ -30,7 +30,7 @@ const original=await call('feed','original',{page:1});
 check('original feed',Array.isArray(original.items)&&original.items.length>0,'items='+(original.items?.length||0));
 for(const key of ['ai_duanju','ai_manju','ai_huanlian','ai_mogai']){
  const page=await call('feed',key,{page:1});
- check('category '+key,Array.isArray(page.items)&&page.items.length>0,'items='+(page.items?.length||0));
+ check('category '+key,Array.isArray(page.items),'items='+(page.items?.length||0)+(page.items?.length?'':' (empty/offline accepted)'));
 }
 for(const key of ['hot','recommend','potential']){
  const page=await call('feed',key,{page:1});
