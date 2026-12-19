@@ -135,6 +135,7 @@ if (call) {
         )).slice(0, 40);
       detailDom = {
         status: detailResponse.status,
+        raw: String(detailResponse.body || ''),
         episodeCandidates,
         videoElements: [...detailDoc.querySelectorAll('video,video source,source')].map(el => ({
           tag: el.tagName,
@@ -155,7 +156,7 @@ if (call) {
           const js = String(response.body || '');
           const snippets = [];
           if (raw.includes('app/search/page') || raw.includes('app/videos/') || raw.includes('6132-') || raw.includes('3838-') || raw.includes('4606-')) {
-            const terms = ['function C(e)', 'officialWebsite/search', 'searchParams', 'keyword', 'categoryId', 'resultData', 'router.push', 'onSearch', 'PageNumber', 'totalEpisode', 'videoDetail', 'videoList', 'sourceURL', 'm3u8'];
+            const terms = ['function C(e)', 'officialWebsite/search', 'officialWebsite/video', 'searchParams', 'keyword', 'categoryId', 'resultData', 'router.push', 'onSearch', 'PageNumber', 'totalEpisode', 'videoDetail', 'getVideoDetail', 'videoList', 'episodeList', 'episodes', 'sourceURL', 'videoId', 'mediaBaseUrl', '58299:', 'ZC:', 'm3u8'];
             for (const term of terms) {
               let from = 0;
               for (let count = 0; count < 2; count++) {
@@ -185,7 +186,8 @@ if (call) {
     }
     const htmlFindings = {
       search: htmlSnippets(searchResponse.body || '', ['keyword', 'searchParams', 'officialWebsite', 'search']),
-      original: htmlSnippets(originalResponse.body || '', ['cover', 'thumbnail', 'poster', 'videoId', 'totalEpisode'])
+      original: htmlSnippets(originalResponse.body || '', ['cover', 'thumbnail', 'poster', 'videoId', 'totalEpisode']),
+      detail: htmlSnippets(detailDom.raw || '', ['cover', 'thumbnail', 'videoId', 'totalEpisode', 'sourceURL', 'episode', 'locked'])
     };
     const originalRaw = String(originalResponse.body || '');
     const thumbStart = originalRaw.indexOf('cf230705/image/');
