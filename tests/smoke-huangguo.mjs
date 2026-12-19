@@ -216,6 +216,7 @@ if (call) {
       detailRepeated: repeatedSnippets(detailRaw, ['episodes', 'sourceURL', 'videoId', 'locked', 'episodeList'])
     };
     const rscFindings = [];
+    const rscTexts = [];
     const rscMarker = 'self.__next_f.push([1,';
     let rscPos = 0;
     while ((rscPos = detailRaw.indexOf(rscMarker, rscPos)) >= 0) {
@@ -231,10 +232,38 @@ if (call) {
       if (quoteEnd >= detailRaw.length) break;
       try {
         const decoded = JSON.parse(detailRaw.slice(quoteStart, quoteEnd + 1));
+        rscTexts.push(decoded);
         const episodeIndex = decoded.indexOf('"episodes":[');
         if (episodeIndex >= 0) rscFindings.push(decoded.slice(Math.max(0, episodeIndex - 1200), episodeIndex + 1600));
       } catch (_) {}
       rscPos = quoteEnd + 1;
+    }
+    function extractObjectAfterKey(source, key) {
+      const marker = '"' + key + '":{';
+      const index = source.indexOf(marker);
+      if (index < 0) return null;
+      const start = index + marker.length - 1;
+      let depth = 0, inString = false, escapedChar = false;
+      for (let i = start; i < source.length; i++) {
+        const ch = source[i];
+        if (inString) {
+          if (escapedChar) escapedChar = false;
+          else if (ch === '\\') escapedChar = true;
+          else if (ch === '"') inString = false;
+          continue;
+        }
+        if (ch === '"') inString = true;
+        else if (ch === '{') depth++;
+        else if (ch === '}' && --depth === 0) {
+          try { return JSON.parse(source.slice(start, i + 1)); } catch (_) { return null; }
+        }
+      }
+      return null;
+    }
+    let initialVideo = null;
+    for (const decoded of rscTexts) {
+      initialVideo = extractObjectAfterKey(decoded, 'initialVideo');
+      if (initialVideo?.episodes?.length) break;
     }
     const apiBase = 'https://dqsibjrdsxx5r.cloudfront.net';
     const apiHeaders = { Accept: 'application/json', Origin: 'https://huangguo.com', Referer: 'https://huangguo.com/' };
@@ -248,19 +277,23 @@ if (call) {
       siteConfig: { status: siteConfigResponse.status, body: siteConfigText.slice(0, 2500) },
       search: { status: searchApiResponse.status, body: searchApiText.slice(0, 3500) }
     };
-    const publicEpisodePath = 'bktadminup/sp/m5/92/k2/mq/5ee49afd1d334f49aaefc04fc0a67268.m3u8';
-    const publicHlsUrl = apiBase + '/api/app/vid/h5/m3u8/' + publicEpisodePath;
-    const publicHlsResponse = await fetch(publicHlsUrl, {
+    const publicEpisode = initialVideo?.episodes?.find(item => item.chapterId === initialVideo.firstChapterId) || initialVideo?.episodes?.[0];
+    const publicEpisodePath = publicEpisode?.url || '';
+    const publicHlsUrl = initialVideo?.id && publicEpisodePath
+      ? apiBase + '/officialWebsite/video/' + encodeURIComponent(initialVideo.id) + '/m3u8/' + publicEpisodePath
+      : '';
+    const publicHlsResponse = publicHlsUrl ? await fetch(publicHlsUrl, {
       headers: { Accept: '*/*', Origin: 'https://huangguo.com', Referer: 'https://huangguo.com/' },
       signal: AbortSignal.timeout(15000)
-    });
-    const publicHlsText = await publicHlsResponse.text();
+    }) : null;
+    const publicHlsText = publicHlsResponse ? await publicHlsResponse.text() : '';
     const hlsFindings = {
       url: publicHlsUrl,
-      status: publicHlsResponse.status,
-      contentType: publicHlsResponse.headers.get('content-type') || '',
+      status: publicHlsResponse?.status || 0,
+      contentType: publicHlsResponse?.headers.get('content-type') || '',
       bodyStart: publicHlsText.slice(0, 600)
     };
+    const initialVideoSummary = initialVideo ? { id: initialVideo.id, title: initialVideo.title, cover: initialVideo.cover, episodeCount: initialVideo.episodes?.length || 0, freeEpisodeCount: initialVideo.freeEpisodeCount, firstChapterId: initialVideo.firstChapterId, firstEpisode: publicEpisode } : null;
     const originalRaw = String(originalResponse.body || '');
     const thumbStart = originalRaw.indexOf('cf230705/image/');
     const thumbEnd = thumbStart >= 0 ? originalRaw.indexOf('.webp', thumbStart) + 5 : -1;
@@ -291,6 +324,7 @@ if (call) {
       scriptFindings,
       htmlFindings,
       rscFindings,
+      initialVideoSummary,
       apiFindings,
       hlsFindings,
       thumbnailPath,
