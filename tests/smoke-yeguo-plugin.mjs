@@ -8,6 +8,7 @@ check('valid HLS native session media permission',manifest.media?.mode==='native
 check('cover image proxy permission',manifest.imageNetwork?.mode==='browser'&&manifest.imageNetwork?.origin==='https://tvboxsaber.dpdns.org'&&manifest.imageNetwork?.domains?.includes('tvboxsaber.dpdns.org'));
 const first=await call('feed','original',{page:1});
 check('original feed',Array.isArray(first.items)&&first.items.length>0,'items='+(first.items?.length||0));
+check('vertical poster ratio on feed',first.items?.every(x=>x.coverAspect===9/16),'coverAspect='+first.items?.[0]?.coverAspect);
 const cover=first.items?.[0]?.cover||'';
 check('original cover URL',!!cover,'cover='+cover);
 if(cover){
@@ -31,6 +32,7 @@ const urge=await call('feed','urge',{page:1,options:{period:'week'}});
 check('urge feed',Array.isArray(urge.items)&&urge.items.length>0,'items='+(urge.items?.length||0));
 const search=await call('search',{keyword:'短剧',page:1});
 check('search',Array.isArray(search.items)&&search.items.length>0,'items='+(search.items?.length||0));
+check('vertical poster ratio on search',search.items?.every(x=>x.coverAspect===9/16),'coverAspect='+search.items?.[0]?.coverAspect);
 const item=first.items?.[0];
 if(item){
  const detail=await call('detail',item.id);
