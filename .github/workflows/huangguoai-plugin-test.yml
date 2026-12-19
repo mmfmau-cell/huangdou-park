@@ -1,0 +1,36 @@
+name: 黄果短剧新站插件测试
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sources/huangguoai-duanju-0.1.0.js"
+      - "tests/smoke-huangguoai-plugin.mjs"
+      - ".github/workflows/huangguoai-plugin-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout adapter
+        uses: actions/checkout@v4
+      - name: Checkout Hentai-Park v0.17.0 runtime
+        uses: actions/checkout@v4
+        with:
+          repository: twobirdsfly/Hentai-Park
+          ref: v0.17.0
+          path: Hentai-Park
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install official source runner dependencies
+        run: npm ci --prefix Hentai-Park/tools/source-runner
+      - name: Install adapter into runtime
+        run: cp sources/huangguoai-duanju-0.1.0.js Hentai-Park/assets/sources/huangguoai-duanju-0.1.0.js
+      - name: Run live-site integration tests
+        run: node tests/smoke-huangguoai-plugin.mjs
