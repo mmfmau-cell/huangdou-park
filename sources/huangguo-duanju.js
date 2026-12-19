@@ -81,17 +81,17 @@ function parseDetail(html, pageUrl, id) {
   const cover = safeImageUrl(getMeta(doc, 'meta[property="og:image"]'), pageUrl);
   const chapters = [];
   const seen = new Set();
-  for (const el of doc.querySelectorAll('[data-episode],a,button')) {
+  // Only explicit episode metadata is trusted. Generic links include related works
+  // whose titles contain phrases such as “全10集”; those are not episode buttons.
+  for (const el of doc.querySelectorAll('[data-episode], [data-episode-id]')) {
     const label = clean(el) || el.getAttribute('aria-label') || '';
     if (/锁|前往\s*App|App查看|VIP|解锁/i.test(label)) continue;
-    const raw = el.getAttribute('data-episode') || el.getAttribute('data-episode-id') || '';
-    const match = label.match(/(?:第\s*)?(\d+)\s*(?:集|期)/) ||
-      label.match(/EP\s*(\d+)/i) || raw.match(/\d+/);
-    if (!match) continue;
-    const n = String(match[1] || match[0]);
-    if (seen.has(n)) continue;
-    seen.add(n);
-    chapters.push({ id: n, title: '第' + n + '集' });
+    const raw = el.getAttribute('data-episode-id') || el.getAttribute('data-episode') || '';
+    const match = label.match(/(?:第\s*)?(\d+)\s*(?:集|期)/) || label.match(/EP\s*(\d+)/i);
+    const episodeId = String(raw || (match && match[1]) || '').trim();
+    if (!episodeId || seen.has(episodeId)) continue;
+    seen.add(episodeId);
+    chapters.push({ id: episodeId, title: label || ('第' + episodeId + '集') });
   }
   return { id: String(id), title, cover, subtitle: description, chapters };
 }
@@ -111,7 +111,7 @@ function buildSearchFields(form, fieldName, keyword, page) {
 Park.register({
   key: 'huangguo_official',
   name: '黄果短剧（官方）',
-  version: '0.3.1',
+  version: '0.3.2',
   minAppVersion: '0.9.2',
   type: 'video',
   category: 'aiDrama',
