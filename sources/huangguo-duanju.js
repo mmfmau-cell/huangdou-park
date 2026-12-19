@@ -133,6 +133,7 @@ function parseDetail(html, pageUrl, id) {
   const chapters = publicEpisodes
     .filter(ep => ep && ep.chapterId && ep.url && Number(ep.episode) > 0)
     .map(ep => ({ id: String(ep.chapterId), title: ep.title || ('第' + ep.episode + '集') }));
+  // The official image CDN returns XOR-obfuscated PNG bytes. Hentai-Park v0.17.0 only supports AES-CBC imageDecrypt, so do not expose an undecodable cover URL.
   const result = { id: String(id), title, cover: '', subtitle: description, chapters: chapters.length > 1 ? chapters : [] };
   if (chapters.length === 1) result.singleChapterId = chapters[0].id;
   return result;
@@ -153,7 +154,7 @@ function buildSearchFields(form, fieldName, keyword, page) {
 Park.register({
   key: 'huangguo_official',
   name: '黄果短剧（官方）',
-  version: '0.4.0',
+  version: '0.4.1',
   minAppVersion: '0.9.2',
   type: 'video',
   category: 'aiDrama',
