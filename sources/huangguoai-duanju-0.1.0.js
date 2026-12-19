@@ -196,7 +196,7 @@ Park.register({
     if(key==='latest')return parsePage(await publicGet(this,'/api/home/latest?page='+p),p);
     if(key==='original')return parsePage(await publicGet(this,'/api/videos?is_original=1&sort=new&page='+p+'&size='+PAGE_SIZE),p);
     const categories={ai_duanju:'ai-duanju',ai_manju:'ai-manju',ai_huanlian:'ai-huanlian',ai_mogai:'ai-mogai'};
-    if(categories[key])return parsePage(await publicGet(this,'/api/videos/category/'+categories[key]+'?page='+p+'&size='+PAGE_SIZE),p);
+    if(categories[key]){try{return parsePage(await publicGet(this,'/api/videos/category/'+categories[key]+'?page='+p+'&size='+PAGE_SIZE),p);}catch(e){if(/内容已下线/.test(String(e?.message||e)))return {items:[],page:p,total:0,totalPages:1,hasNext:false};throw e;}}
     if(['hot','recommend','potential'].includes(key)) {
       const data=await publicGet(this,'/api/ranks/'+key);
       const items=(Array.isArray(data?.items)?data.items:[]).map(x=>({
