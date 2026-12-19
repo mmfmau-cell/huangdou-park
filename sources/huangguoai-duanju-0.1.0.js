@@ -219,7 +219,7 @@ Park.register({
       description:clean(d.description),tags:Array.isArray(d.tags)?d.tags.map(String):[],chapters};
   },
   async videos(id,episodeId='_') {
-    const work=String(id||'');if(!/^\\d+$/.test(work))throw Park.error('INVALID_ID','黄果作品编号无效');
+    const work=String(id||'');if(!/^[0-9]+$/.test(work))throw Park.error('INVALID_ID','黄果作品编号无效');
     const d=await dynamicGet(this,'/api/videos/'+work);
     const episodes=Array.isArray(d?.episodes)?d.episodes:[];
     const chosen=episodeId==='_'||!episodeId?episodes.find(ep=>Number(ep?.status)===1):episodes.find(ep=>String(ep.ep_num)===String(episodeId)&&Number(ep?.status)===1);
