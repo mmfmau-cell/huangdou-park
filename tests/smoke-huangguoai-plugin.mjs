@@ -19,11 +19,14 @@ check('native crypto AES-GCM decrypt',Array.isArray(testPlain)&&testPlain.join('
 const {manifest,call}=await loadSource('huangguoai-duanju-0.1.0.js');
 check('manifest loads',manifest.key==='huangguoai_duanju'&&manifest.type==='video',manifest.version);
 check('image AES-CBC config',manifest.imageDecrypt?.type==='aes-cbc'&&manifest.imageDecrypt.key==='f5d965df75336270');
-check('HLS session media permission',manifest.media?.mode==='browser'&&manifest.media?.scope==='session'&&manifest.media?.origin==='https://huangguoai.com');
-check('cover CDN permission',manifest.imageNetwork?.mode==='native'&&manifest.imageNetwork?.domains?.includes('pic.qnlycc.cn'));
+check('HLS native session media permission',manifest.media?.mode==='native'&&manifest.media?.scope==='session'&&manifest.media?.origin==='https://huangguoai.com');
+check('HLS CDN headers declared',!!manifest.media?.requestHeaders?.['x-cdn-auth']&&!!manifest.media?.requestHeaders?.['x-cdn-app']);
+check('cover native image transport',!manifest.imageNetwork||manifest.imageNetwork.mode==='native');
+check('cover Referer and AES decrypt configured',manifest.imageHeaders?.Referer==='https://huangguoai.com/'&&manifest.imageDecrypt?.type==='aes-cbc');
 const latest=await call('feed','latest',{page:1});
 check('latest feed page 1',Array.isArray(latest.items)&&latest.items.length>0,'items='+(latest.items?.length||0));
 check('vertical cover ratio',latest.items?.every(x=>x.coverAspect===9/16),'ratio='+latest.items?.[0]?.coverAspect);
+check('cover URLs are public HTTPS',latest.items?.every(x=>!x.cover||String(x.cover).startsWith('https://')),'covers='+(latest.items?.filter(x=>x.cover).length||0));
 const second=await call('feed','latest',{page:2});
 check('latest feed page 2',Array.isArray(second.items)&&second.items.length>0,'items='+(second.items?.length||0));
 const original=await call('feed','original',{page:1});
@@ -58,6 +61,7 @@ const publicChapter=detail.chapters[0];
 if(publicChapter){
  const videos=await call('videos',item.id,publicChapter.id);
  check('HLS playback resolver',Array.isArray(videos)&&!!videos[0]?.url&&videos[0]?.format==='hls',videos[0]?.url||'');
+  check('HLS headers use only declared media headers',!!videos[0]?.headers?.Referer&&Object.keys(videos[0]?.headers||{}).every(k=>['Referer','x-cdn-auth','x-cdn-app'].includes(k)),Object.keys(videos[0]?.headers||{}).join(','));
  if(videos[0]?.url){
   const response=await fetch(videos[0].url,{headers:videos[0].headers||{},signal:AbortSignal.timeout(15000)});
   const text=await response.text();
