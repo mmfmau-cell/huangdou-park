@@ -1,6 +1,5 @@
 // 黄果短剧官方站（huangguo.com）
 // Hentai-Park v0.17.0 adapter. Only the official origin is queried.
-// The public HTML is parsed; no legacy TVBox API endpoints or lookalike domains are used.
 const ORIGIN = 'https://huangguo.com';
 const UA = 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36';
 
@@ -8,8 +7,16 @@ function safeUrl(value, base = ORIGIN) {
   if (!value) return '';
   try {
     const u = new URL(value, base);
-    if (u.protocol !== 'https:' || u.hostname !== 'huangguo.com' || u.username || u.password) return '';
+    if (u.protocol !== 'https:' || u.hostname !== 'huangguo.com' || u.username || u.password || u.port) return '';
     return u.href;
+  } catch (_) { return ''; }
+}
+function safeImageUrl(value, base = ORIGIN) {
+  if (!value) return '';
+  try {
+    const u = new URL(value, base);
+    const parsed = Park.url.parse(u.href, base, [u.hostname]);
+    return parsed ? parsed.href : '';
   } catch (_) { return ''; }
 }
 function clean(node) {
@@ -23,7 +30,20 @@ async function getPage(plugin, path) {
     headers: { 'User-Agent': UA, 'Accept': 'text/html,application/xhtml+xml', 'Referer': ORIGIN + '/' },
     timeout: 18000
   });
-  return { html: await response.text(), url };
+  return { html: await response.text(), url: response.url || url };
+}
+function hasNextPage(html, pageUrl, currentPage) {
+  const doc = Park.html.parse(html);
+  const current = new URL(pageUrl);
+  for (const a of doc.querySelectorAll('a[href]')) {
+    const href = safeUrl(a.getAttribute('href'), pageUrl);
+    if (!href) continue;
+    const target = new URL(href);
+    if (target.pathname === current.pathname &&
+        Number(target.searchParams.get('page') || 1) > currentPage) return true;
+    if (/下一页|下页|next|›|»/i.test(clean(a))) return true;
+  }
+  return false;
 }
 function extractCards(html, pageUrl) {
   const doc = Park.html.parse(html);
@@ -39,10 +59,12 @@ function extractCards(html, pageUrl) {
     const title = clean(a) || clean(card.querySelector('h2,h3,h4,[class*="title"]')) ||
       (img && (img.getAttribute('alt') || img.getAttribute('title'))) || '';
     if (!title) continue;
-    const cover = img && safeUrl(img.getAttribute('data-src') || img.getAttribute('data-lazy-src') || img.getAttribute('src'), pageUrl);
+    const cover = img && safeImageUrl(
+      img.getAttribute('data-src') || img.getAttribute('data-lazy-src') || img.getAttribute('src'), pageUrl
+    );
     const subtitle = clean(card.querySelector('[class*="desc"],[class*="episode"],[class*="meta"]'));
     seen.add(href);
-    items.push({ id: slug, title, cover, subtitle: subtitle || undefined });
+    items.push({ id: slug, title, cover: cover || '', subtitle: subtitle || undefined });
   }
   return items;
 }
@@ -56,13 +78,15 @@ function parseDetail(html, pageUrl, id) {
     (doc.querySelector('title') && clean(doc.querySelector('title'))) || String(id);
   const description = getMeta(doc, 'meta[name="description"]') ||
     getMeta(doc, 'meta[property="og:description"]') || clean(doc.querySelector('main p'));
-  const cover = safeUrl(getMeta(doc, 'meta[property="og:image"]'), pageUrl);
+  const cover = safeImageUrl(getMeta(doc, 'meta[property="og:image"]'), pageUrl);
   const chapters = [];
   const seen = new Set();
-  for (const el of doc.querySelectorAll('a,button,[data-episode]')) {
+  for (const el of doc.querySelectorAll('[data-episode],a,button')) {
     const label = clean(el) || el.getAttribute('aria-label') || '';
+    if (/锁|前往\s*App|App查看|VIP|解锁/i.test(label)) continue;
     const raw = el.getAttribute('data-episode') || el.getAttribute('data-episode-id') || '';
-    const match = label.match(/(?:第\s*)?(\d+)\s*(?:集|期)/) || raw.match(/\d+/);
+    const match = label.match(/(?:第\s*)?(\d+)\s*(?:集|期)/) ||
+      label.match(/EP\s*(\d+)/i) || raw.match(/\d+/);
     if (!match) continue;
     const n = String(match[1] || match[0]);
     if (seen.has(n)) continue;
@@ -71,11 +95,23 @@ function parseDetail(html, pageUrl, id) {
   }
   return { id: String(id), title, cover, subtitle: description, chapters };
 }
+function buildSearchFields(form, fieldName, keyword, page) {
+  const fields = {};
+  for (const input of form.querySelectorAll('input[name]')) {
+    const name = input.getAttribute('name');
+    const type = String(input.getAttribute('type') || 'text').toLowerCase();
+    if (!name || ['submit', 'button', 'image', 'file'].includes(type)) continue;
+    fields[name] = input.getAttribute('value') || '';
+  }
+  fields[fieldName] = keyword;
+  if (page > 1) fields.page = String(page);
+  return fields;
+}
 
 Park.register({
   key: 'huangguo_official',
   name: '黄果短剧（官方）',
-  version: '0.2.0',
+  version: '0.3.0',
   minAppVersion: '0.9.2',
   type: 'video',
   category: 'aiDrama',
@@ -105,27 +141,44 @@ Park.register({
     if (p > 1) path += (path.includes('?') ? '&' : '?') + 'page=' + p;
     const result = await getPage(this, path);
     const items = extractCards(result.html, result.url);
-    return { items, page: p, hasNext: items.length > 0 && /(?:下一页|下页|rel=["']next["'])/.test(result.html) };
+    return { items, page: p, hasNext: hasNextPage(result.html, result.url, p) };
   },
 
   async search({ keyword, page = 1 } = {}) {
     const q = String(keyword || '').trim();
     if (!q) return { items: [], page: 1, hasNext: false };
-    const home = await getPage(this, '/');
-    const doc = Park.html.parse(home.html);
+    const p = Math.max(1, Number(page) || 1);
+    const searchPage = await getPage(this, '/search');
+    const doc = Park.html.parse(searchPage.html);
     const form = doc.querySelector('form');
-    if (!form) throw Park.error('UNSUPPORTED', '官网搜索表单暂未能从公开页面解析');
-    const action = safeUrl(form.getAttribute('action') || '/search', home.url);
+    if (!form) throw Park.error('UNSUPPORTED', '官网搜索页未提供可识别的搜索表单');
+    const action = safeUrl(form.getAttribute('action') || '/search', searchPage.url);
     if (!action) throw Park.error('BLOCKED', '搜索表单目标不是官方主站');
-    const field = form.querySelector('input[type="search"],input[name*="keyword"],input[name*="q"],input[name*="search"]');
+    const field = form.querySelector('input[type="search"],input[name*="keyword"],input[name*="q"],input[name*="search"]') ||
+      form.querySelector('input:not([type="hidden"]):not([type="submit"])');
     const fieldName = field && field.getAttribute('name');
     if (!fieldName) throw Park.error('UNSUPPORTED', '官网搜索参数尚未识别');
-    const sep = action.includes('?') ? '&' : '?';
-    const url = action + sep + encodeURIComponent(fieldName) + '=' + encodeURIComponent(q) +
-      (Number(page) > 1 ? '&page=' + Math.max(1, Number(page)) : '');
-    const result = await getPage(this, url);
+    const fields = buildSearchFields(form, fieldName, q, p);
+    const method = String(form.getAttribute('method') || 'get').toLowerCase();
+    let result;
+    if (method === 'get') {
+      const target = new URL(action);
+      for (const [name, value] of Object.entries(fields)) target.searchParams.set(name, value);
+      result = await getPage(this, target.href);
+    } else if (method === 'post') {
+      const response = await this.http.request({
+        url: action,
+        method: 'POST',
+        form: fields,
+        headers: { 'User-Agent': UA, 'Accept': 'text/html,application/xhtml+xml', 'Referer': searchPage.url },
+        timeout: 18000
+      });
+      result = { html: await response.text(), url: response.url || action };
+    } else {
+      throw Park.error('UNSUPPORTED', '官网搜索表单使用暂不支持的提交方式');
+    }
     const items = extractCards(result.html, result.url);
-    return { items, page: Math.max(1, Number(page) || 1), hasNext: items.length > 0 && /(?:下一页|下页|rel=["']next["'])/.test(result.html) };
+    return { items, page: p, hasNext: hasNextPage(result.html, result.url, p) };
   },
 
   async detail(id) {
@@ -139,15 +192,22 @@ Park.register({
     const slug = String(id || '');
     if (!/^[a-z0-9-]+$/i.test(slug)) throw Park.error('INVALID_ID', '无效作品编号');
     const result = await getPage(this, '/videos/' + encodeURIComponent(slug));
+    const detail = parseDetail(result.html, result.url, slug);
+    if (episodeId !== '_' && !detail.chapters.some(chapter => chapter.id === String(episodeId))) {
+      throw Park.error('NOT_FOUND', '该集数未在官网公开选集列表中找到');
+    }
+    if (detail.chapters.length > 1 && episodeId !== '_') {
+      throw Park.error('UNSUPPORTED', '官网多集播放器的选集切换方式尚未验证，暂不返回可能错误的媒体地址');
+    }
     const doc = Park.html.parse(result.html);
     const sources = [];
     for (const el of doc.querySelectorAll('video source[src], video[src]')) {
       const raw = el.getAttribute('src');
       const url = safeUrl(raw, result.url);
-      if (url) sources.push({ url, format: /\\.mp4(?:\\?|$)/i.test(url) ? 'video/mp4' : 'application/x-mpegURL' });
+      if (url) sources.push({ url, format: /\.mp4(?:\?|$)/i.test(url) ? 'video/mp4' : 'application/x-mpegURL' });
     }
     if (!sources.length) {
-      throw Park.error('UNSUPPORTED', '官网播放地址由页面脚本动态加载；当前公开 HTML 未暴露可直接播放的媒体地址，暂不猜测或绕过其播放器。');
+      throw Park.error('UNSUPPORTED', '官网播放地址由页面脚本动态加载；当前公开 HTML 未暴露可直接播放的媒体地址，暂不猜测或绕过播放器。');
     }
     return sources;
   }
