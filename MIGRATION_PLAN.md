@@ -20,7 +20,7 @@
 
 | 状态 | Key | 站点 | 原始类型 | 当前阶段 |
 |---|---|---|---|---|
-| [~] | `bf_hg` | 🔞 黄果短剧 | tvbox-api | 运行时已加载；列表/分页/详情通过；搜索/封面/播放待解决 |
+| [~] | `bf_hg` | 🔞 黄果短剧 | tvbox-api | 运行时、列表/分页、搜索、详情、公开单集 HLS 清单通过；封面与 Android 实机待验 |
 | [ ] | `bf_avdb` | 🔞 AVDB（FongMi专用） | javascript | 待检查 |
 | [ ] | `bf_getav` | 🔞 GetAV（免代理） | javascript | 待检查 |
 | [ ] | `adapter_missav_media` | 🔞 MissAV官方 | tvbox-api | 待检查 |
@@ -135,3 +135,13 @@
 - 公开 JS 同时显示官网搜索 API 路由 /api/app/officialWebsite/search；播放器代码包含 HLS 地址构造路径，但目前没有确认当前作品的公开 videoId/token/选集状态，不调用猜测的媒体接口。
 - run #13 仅因测试诊断脚本的 CDN URL 正则写错而失败，并非插件运行时失败；诊断代码已修正（提交 0507233），run #14 重新验证封面候选。
 - 当前确认通过：运行时加载、原创列表分页、详情标题、搜索。仍未通过：封面图片、真实公开章节列表、媒体播放；因此不发布索引。
+
+
+## 黄果短剧 HLS 实际链路验证（2026-12-19）
+
+- 插件升级到 0.4.0（提交 95dbf93）：从 Next.js Flight/RSC 页面数据解析 initialVideo，使用官网明确提供的 episodes、chapterId、freeEpisodeCount、firstChapterId 与内部 video id；单集使用 singleChapterId，多集仅暴露官网公开 episodes 数组中的章节。
+- 根据官网公开播放器 JS 的 URL 构造规则，使用 /officialWebsite/video/{video.id}/m3u8/{episode.url} 生成 HLS 清单地址。没有使用需要登录 token 的 /api/app/vid/h5/m3u8 通用路径。
+- GitHub Actions run #28（提交 890ccde）通过：Hentai-Park v0.17.0 运行时加载；原创列表第 1/2 页各 24 条；搜索返回 8 条；详情解析出单集 singleChapterId；插件 videos() 返回的 HLS URL 请求 HTTP 200，响应以 #EXTM3U 开头。
+- 独立链路检查也确认 HLS 密钥端点返回 HTTP 200、16 字节 AES-128 key；清单引用的分片位于官方播放器返回的动态 CDN 地址。未请求或构造任何锁定集的媒体地址。
+- 封面路径仍未解决：官网数据给出相对 cover 路径，但尝试直接拼接当前 CloudFront base 返回 404；站点配置 API 的 data 字段经过加密，仍需查明官方 IMAGE sourceList 的解析方式。
+- 尚未完成：Android 原生播放器实机播放、分片下载验证、封面 CDN 解析。状态继续为 **DRAFT / NOT PUBLISHED**，不写入 index.json。
