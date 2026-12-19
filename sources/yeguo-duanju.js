@@ -283,7 +283,7 @@ function cleanText(value) {
 Park.register({
   key:'yeguo_duanju',
   name:'野果短剧',
-  version:'0.1.5',
+  version:'0.1.6',
   minAppVersion:'0.9.2',
   type:'video',
   category:'aiDrama',
@@ -294,6 +294,7 @@ Park.register({
   idPattern:'^[0-9]+$',
   network:{mode:'native'},
   media:{mode:'native',scope:'session',origin:'https://ygdj35.com'},
+  imageNetwork:{mode:'browser',origin:'https://ygdj35.com',domains:['pic.biacea.cn']},
   imageDecrypt:{type:'aes-cbc',key:AES_KEY,iv:AES_IV},
   browseLayout:'grid',
   defaultFeed:'original',
