@@ -140,7 +140,7 @@ function aesGcmDecryptLarge(ciphertext,key,iv,aad) {
 function safeCover(value) {
   if(!value)return '';
   try {
-    const u=new URL(String(value),ORIGIN);
+    const raw=String(value); const u=/^https?:\\/\\//i.test(raw)?new URL(raw):new URL(raw,'https://pic.hfdqcn.cn');
     if(u.protocol!=='https:'||!IMAGE_HOSTS.includes(u.hostname)||u.username||u.password||u.port)return '';
     return u.href;
   } catch(_){return '';}
@@ -317,7 +317,7 @@ Park.register({
     const url=String(data?.streams?.main||data?.streams?.preview||'');
     if(!url)throw Park.error('UNSUPPORTED','黄果没有返回可播放的 HLS 地址');
     const parsed=Park.url.parse(url,ORIGIN,['yd-lphu-hls.tjyyjk.cn','tp2.qnlycc.cn','yd-lphu-hls.tjyyjk.cn']);
-    if(!parsed)throw Park.error('BLOCKED','黄果播放地址不在允许的 HTTPS 媒体范围内');
+    if(!parsed){let host='invalid';try{host=new URL(url).hostname;}catch(_){}throw Park.error('BLOCKED','黄果播放地址不在允许的 HTTPS 媒体范围内（CDN：'+host+'）');}
     const headers={Referer:ORIGIN+'/'};
     if(data?.cdn?.authKey&&data?.cdn?.authValue)headers[String(data.cdn.authKey).toLowerCase()]=String(data.cdn.authValue);
     return [{label:'H.264 原画',url:parsed.href,format:'hls',preferred:true,headers}];
