@@ -4,8 +4,11 @@ const checks=[];
 function check(name,ok,detail=''){checks.push({name,ok,detail});console.log((ok?'PASS ':'FAIL ')+name+(detail?' '+detail:''));}
 const {manifest,call}=await loadSource('yeguo-duanju.js');
 check('manifest loads',manifest.key==='yeguo_duanju'&&manifest.type==='video',manifest.version);
+check('valid media permission',manifest.media?.mode==='native'&&manifest.media?.origin==='https://ygdj35.com');
+check('AES-CBC cover decrypt declared',manifest.imageDecrypt?.type==='aes-cbc');
 const first=await call('feed','original',{page:1});
 check('original feed',Array.isArray(first.items)&&first.items.length>0,'items='+(first.items?.length||0));
+check('original cover URL',!!first.items?.[0]?.cover,'cover='+(first.items?.[0]?.cover||'none'));
 const second=await call('feed','original',{page:2});
 check('original page 2',Array.isArray(second.items)&&second.items.length>0,'items='+(second.items?.length||0));
 const explore=await call('feed','explore',{page:1});
