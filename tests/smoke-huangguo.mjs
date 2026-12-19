@@ -157,7 +157,7 @@ if (call) {
           const js = String(response.body || '');
           const snippets = [];
           if (raw.includes('app/search/page') || raw.includes('app/videos/') || raw.includes('6132-') || raw.includes('3838-') || raw.includes('4606-')) {
-            const terms = ['function C(e)', 'officialWebsite/search', 'officialWebsite/video', 'searchParams', 'keyword', 'categoryId', 'resultData', 'router.push', 'onSearch', 'PageNumber', 'totalEpisode', 'videoDetail', 'getVideoDetail', 'videoList', 'episodeList', 'episodes', 'sourceURL', 'videoId', 'mediaBaseUrl', '58299:', 'ZC:', 'm3u8'];
+            const terms = ['function C(e)', 'officialWebsite/search', 'officialWebsite/video', 'searchParams', 'keyword', 'categoryId', 'resultData', 'router.push', 'onSearch', 'PageNumber', 'totalEpisode', 'videoDetail', 'getVideoDetail', 'videoList', 'episodeList', 'episodes', 'sourceURL', 'videoId', 'mediaBaseUrl', 'imageBaseUrl', 'imageCdnBase', 'YQ:', 'imageUrl', 'thumbnail', 'cover', 'video/detail', 'episodes', '58299:', 'ZC:', 'm3u8'];
             for (const term of terms) {
               let from = 0;
               for (let count = 0; count < 2; count++) {
@@ -194,6 +194,7 @@ if (call) {
     const thumbStart = originalRaw.indexOf('cf230705/image/');
     const thumbEnd = thumbStart >= 0 ? originalRaw.indexOf('.webp', thumbStart) + 5 : -1;
     const thumbnailPath = thumbStart >= 0 && thumbEnd > thumbStart ? originalRaw.slice(thumbStart, thumbEnd) : '';
+    const videoIds = [...originalRaw.matchAll(/videoId.{0,8}/g)].slice(0, 20).map(match => originalRaw.slice(match.index, match.index + 80));
     const mediaBase = 'https://d3dudlbdo347kk.cloudfront.net/?dc=hgwebcom';
     let coverCandidate = '';
     let coverProbe = null;
@@ -219,6 +220,7 @@ if (call) {
       scriptFindings,
       htmlFindings,
       thumbnailPath,
+      videoIds,
       coverCandidate,
       coverProbe,
       firstIdInHtml: originalRaw.indexOf(firstItem?.id || '___'),
