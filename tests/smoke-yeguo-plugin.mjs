@@ -26,6 +26,7 @@ if(item){
  check('detail and chapters',!!detail.title&&Array.isArray(detail.chapters)&&detail.chapters.length>0,'chapters='+(detail.chapters?.length||0));
  const stream=await call('videos',item.id,detail.chapters[0].id);
  check('video resolver',Array.isArray(stream)&&!!stream[0]?.url,stream[0]?.format||'');
+  if(stream[0]?.url){try{console.log('MEDIA_ORIGIN',new URL(stream[0].url).origin,'MEDIA_FORMAT',stream[0].format);}catch{}}
  if(stream[0]?.url){
   const response=await fetch(stream[0].url,{headers:{Range:'bytes=0-0'},signal:AbortSignal.timeout(15000)});
   check('media endpoint',response.status===200||response.status===206,'HTTP '+response.status);
