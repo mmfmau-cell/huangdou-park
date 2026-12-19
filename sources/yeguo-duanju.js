@@ -137,7 +137,7 @@ function aesDecrypt(dataB64) {
   try {
     const key = Uint8Array.from(AES_KEY, ch => ch.charCodeAt(0));
     const iv = Uint8Array.from(AES_IV, ch => ch.charCodeAt(0));
-    return u8ToText(pkcs7Unpad(ygAesCbcDec(key, iv, b64ToBytes(dataB64))));
+    return bytesToText(pkcs7Unpad(ygAesCbcDec(key, iv, b64ToBytes(dataB64))));
   } catch (e) {
     return '';
   }
