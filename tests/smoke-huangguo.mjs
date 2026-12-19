@@ -156,8 +156,8 @@ if (call) {
           const response = await sourceDef.http.request({ url, timeout: 12000 });
           const js = String(response.body || '');
           const snippets = [];
-          if (raw.includes('app/search/page') || raw.includes('app/videos/') || raw.includes('6132-') || raw.includes('3838-') || raw.includes('4606-')) {
-            const terms = ['function C(e)', 'officialWebsite/search', 'officialWebsite/video', 'searchParams', 'keyword', 'categoryId', 'resultData', 'router.push', 'onSearch', 'PageNumber', 'totalEpisode', 'videoDetail', 'getVideoDetail', 'videoList', 'episodeList', 'episodes', 'sourceURL', 'videoId', 'mediaBaseUrl', 'imageBaseUrl', 'imageCdnBase', 'YQ:', 'imageUrl', 'thumbnail', 'cover', 'video/detail', 'episodes', '58299:', 'ZC:', 'm3u8'];
+          if (raw.includes('app/search/page') || raw.includes('app/videos/') || raw.includes('6132-') || raw.includes('3838-') || raw.includes('4606-') || raw.includes('688-')) {
+            const terms = ['function C(e)', 'officialWebsite/search', 'officialWebsite/video', 'getVideoDetail', 'getVideoList', 'sourceList', 'decrypt', 'AES', 'hash', 'searchParams', 'keyword', 'categoryId', 'resultData', 'router.push', 'onSearch', 'PageNumber', 'totalEpisode', 'videoDetail', 'getVideoDetail', 'videoList', 'episodeList', 'episodes', 'sourceURL', 'videoId', 'mediaBaseUrl', 'imageBaseUrl', 'imageCdnBase', 'YQ:', 'imageUrl', 'thumbnail', 'cover', 'video/detail', 'episodes', '58299:', 'ZC:', 'm3u8'];
             for (const term of terms) {
               let from = 0;
               for (let count = 0; count < 2; count++) {
@@ -196,10 +196,24 @@ if (call) {
         return index < 0 ? null : { term, snippet: source.slice(Math.max(0, index - 120), Math.min(source.length, index + 260)).replace(/\\s+/g, ' ') };
       }).filter(Boolean);
     }
+    function repeatedSnippets(source, terms) {
+      const output = [];
+      for (const term of terms) {
+        let from = 0;
+        for (let count = 0; count < 8; count++) {
+          const index = source.toLowerCase().indexOf(term.toLowerCase(), from);
+          if (index < 0) break;
+          output.push({ term, snippet: source.slice(Math.max(0, index - 100), Math.min(source.length, index + 240)).replace(/\\s+/g, ' ') });
+          from = index + term.length;
+        }
+      }
+      return output;
+    }
     const htmlFindings = {
       search: htmlSnippets(searchResponse.body || '', ['keyword', 'searchParams', 'officialWebsite', 'search']),
       original: htmlSnippets(originalResponse.body || '', ['cover', 'thumbnail', 'poster', 'videoId', 'totalEpisode']),
-      detail: htmlSnippets(detailRaw, ['cover', 'thumbnail', 'videoId', 'totalEpisode', 'sourceURL', 'episode', 'locked'])
+      detail: htmlSnippets(detailRaw, ['cover', 'thumbnail', 'videoId', 'totalEpisode', 'sourceURL', 'episode', 'locked']),
+      detailRepeated: repeatedSnippets(detailRaw, ['episodes', 'sourceURL', 'videoId', 'locked', 'episodeList'])
     };
     const apiBase = 'https://dqsibjrdsxx5r.cloudfront.net';
     const apiHeaders = { Accept: 'application/json', Origin: 'https://huangguo.com', Referer: 'https://huangguo.com/' };
