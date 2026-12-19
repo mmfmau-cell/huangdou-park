@@ -342,10 +342,10 @@ if (call) {
       const keyBytes = await keyResponse.arrayBuffer();
       keyFindings = { url: keyUrl, status: keyResponse.status, contentType: keyResponse.headers.get('content-type') || '', bytes: keyBytes.byteLength };
     }
-    const segmentMatch = publicHlsText.match(/https?:\\/\\/[^\\r\\n]+?\\.ts[^\\r\\n]*/);
+    const segmentUrl = publicHlsText.split(/\\r?\\n/).find(line => line.startsWith('https://') && line.includes('.ts'));
     let segmentFindings = null;
-    if (segmentMatch) {
-      const segmentResponse = await fetch(segmentMatch[0], {
+    if (segmentUrl) {
+      const segmentResponse = await fetch(segmentUrl, {
         headers: { Range: 'bytes=0-0', Referer: 'https://huangguo.com/' },
         signal: AbortSignal.timeout(12000)
       });
