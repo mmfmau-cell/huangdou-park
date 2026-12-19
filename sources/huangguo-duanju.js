@@ -133,7 +133,7 @@ function parseDetail(html, pageUrl, id) {
   const chapters = publicEpisodes
     .filter(ep => ep && ep.chapterId && ep.url && Number(ep.episode) > 0)
     .map(ep => ({ id: String(ep.chapterId), title: ep.title || ('第' + ep.episode + '集') }));
-  // The official image CDN returns XOR-obfuscated PNG bytes. Hentai-Park v0.17.0 only supports AES-CBC imageDecrypt, so do not expose an undecodable cover URL.
+  // The official image CDN returns XOR-obfuscated image bytes. Hentai-Park v0.17.0 only supports AES-CBC imageDecrypt, so do not expose an undecodable cover URL.
   const result = { id: String(id), title, cover: '', subtitle: description, chapters: chapters.length > 1 ? chapters : [] };
   if (chapters.length === 1) result.singleChapterId = chapters[0].id;
   return result;
