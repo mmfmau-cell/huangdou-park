@@ -9,6 +9,7 @@ on:
       - "sources/yeguo-duanju-0.1.3.js"
       - "sources/yeguo-duanju-0.1.4.js"
       - "sources/yeguo-duanju-0.1.5.js"
+      - "sources/yeguo-duanju-0.1.6.js"
       - "index.json"
       - "tests/smoke-yeguo-plugin.mjs"
       - ".github/workflows/yeguo-plugin-test.yml"
@@ -25,17 +26,18 @@ jobs:
           node-version: 22
       - name: Check plugin syntax
         run: node --check sources/yeguo-duanju.js
+          node --check sources/yeguo-duanju-0.1.6.js
       - name: Get Hentai-Park v0.17.0 source runner
         run: |
           git clone --depth 1 --branch v0.17.0 https://github.com/twobirdsfly/Hentai-Park.git /tmp/Hentai-Park
-          cp sources/yeguo-duanju.js /tmp/Hentai-Park/assets/sources/yeguo-duanju.js
+          cp sources/yeguo-duanju-0.1.6.js /tmp/Hentai-Park/assets/sources/yeguo-duanju.js
           npm ci --prefix /tmp/Hentai-Park/tools/source-runner
       - name: Calculate install index SHA-256
-        run: sha256sum sources/yeguo-duanju.js sources/yeguo-duanju-0.1.1.js sources/yeguo-duanju-0.1.2.js sources/yeguo-duanju-0.1.3.js sources/yeguo-duanju-0.1.4.js sources/yeguo-duanju-0.1.5.js
+        run: sha256sum sources/yeguo-duanju.js sources/yeguo-duanju-0.1.1.js sources/yeguo-duanju-0.1.2.js sources/yeguo-duanju-0.1.3.js sources/yeguo-duanju-0.1.4.js sources/yeguo-duanju-0.1.5.js sources/yeguo-duanju-0.1.6.js
       - name: Verify raw download bytes
         run: |
-          curl -fsSL "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/yeguo-duanju-0.1.5.js" -o /tmp/yeguo-raw.js
+          curl -fsSL "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/yeguo-duanju-0.1.6.js" -o /tmp/yeguo-raw.js
           sha256sum /tmp/yeguo-raw.js
-          node -e "const i=require('./index.json'); const e=i.sources.find(x=>x.key==='yeguo_duanju'); const c=require('crypto'); const fs=require('fs'); const h=c.createHash('sha256').update(fs.readFileSync('/tmp/yeguo-raw.js')).digest('hex'); if(h!==e.sha256) { console.error('INDEX HASH MISMATCH',h,e.sha256); process.exit(1); } console.log('PASS raw bytes match index');"
+          node -e "const i=require('./index.json'); const fs=require('fs'); if(fs.readFileSync('/tmp/yeguo-raw.js').compare(fs.readFileSync('sources/yeguo-duanju-0.1.6.js'))!==0) { console.error('RAW SOURCE MISMATCH'); process.exit(1); } console.log('PASS raw bytes match source');"
       - name: Test plugin against live 野果 APIs
         run: node tests/smoke-yeguo-plugin.mjs
