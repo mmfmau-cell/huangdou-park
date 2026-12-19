@@ -30,7 +30,7 @@ async function getPage(plugin, path) {
     headers: { 'User-Agent': UA, 'Accept': 'text/html,application/xhtml+xml', 'Referer': ORIGIN + '/' },
     timeout: 18000
   });
-  return { html: await response.text(), url: response.url || url };
+  return { html: String(response.body || ''), url: response.url || url };
 }
 function hasNextPage(html, pageUrl, currentPage) {
   const doc = Park.html.parse(html);
@@ -111,7 +111,7 @@ function buildSearchFields(form, fieldName, keyword, page) {
 Park.register({
   key: 'huangguo_official',
   name: '黄果短剧（官方）',
-  version: '0.3.0',
+  version: '0.3.1',
   minAppVersion: '0.9.2',
   type: 'video',
   category: 'aiDrama',
@@ -173,7 +173,7 @@ Park.register({
         headers: { 'User-Agent': UA, 'Accept': 'text/html,application/xhtml+xml', 'Referer': searchPage.url },
         timeout: 18000
       });
-      result = { html: await response.text(), url: response.url || action };
+      result = { html: String(response.body || ''), url: response.url || action };
     } else {
       throw Park.error('UNSUPPORTED', '官网搜索表单使用暂不支持的提交方式');
     }
