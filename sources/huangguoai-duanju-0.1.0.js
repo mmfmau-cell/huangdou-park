@@ -94,10 +94,10 @@ async function requestJson(plugin,url,options={}) {
   try{return JSON.parse(String(r.body||''));}catch(_){throw Park.error('PARSE','黄果接口返回无效 JSON');}
 }
 async function handshake(plugin,scope) {
-  const scalar=await randomScalar();
+  let scalar; try { scalar=await randomScalar(); } catch(e) { throw Park.error('PARSE','握手随机数失败：'+String(e?.message||e)); }
   const pub=pointMul(scalar,{x:GX,y:GY});
   const clientPub=[4,...to32(pub.x),...to32(pub.y)];
-  const hello=await requestJson(plugin,ORIGIN+'/api/'+scope+'/request',{method:'POST',json:{v:1,type:'hello',client_pub:b64url(clientPub)}});
+  let hello; try { hello=await requestJson(plugin,ORIGIN+'/api/'+scope+'/request',{method:'POST',json:{v:1,type:'hello',client_pub:b64url(clientPub)}}); } catch(e) { throw Park.error('HTTP','握手请求失败：'+String(e?.message||e)); }
   if(hello.type!=='hello'||!hello.kid||!hello.sid||!hello.server_pub||!hello.salt||hello.site!=='huangguoai.com')
     throw Park.error('PARSE','黄果加密握手响应不完整');
   const expires=Number(hello.expires_at),serverTime=Number(hello.server_time);
@@ -111,8 +111,7 @@ async function handshake(plugin,scope) {
   if(!shared)throw Park.error('PARSE','黄果 ECDH 密钥协商失败');
   const info=utf8('dx150-edge-v1\n'+scope+'\n'+hello.site+'\n'+hello.kid+'\n'+hello.sid);
   const salt=fromB64url(hello.salt);
-  const reqKey=await hkdf(to32(shared.x),salt,concat(info,utf8('\nreq')));
-  const resKey=await hkdf(to32(shared.x),salt,concat(info,utf8('\nres')));
+  let reqKey,resKey; try { reqKey=await hkdf(to32(shared.x),salt,concat(info,utf8('\nreq'))); resKey=await hkdf(to32(shared.x),salt,concat(info,utf8('\nres'))); } catch(e) { throw Park.error('PARSE','HKDF 派生失败：'+String(e?.message||e)); }
   return {scope,kid:hello.kid,sid:hello.sid,info,reqKey:hex(reqKey),resKey:hex(resKey),
     expiresAt:expires,clockOffset:serverTime-Math.floor(Date.now()/1000),seq:0};
 }
@@ -124,13 +123,13 @@ async function encryptedCall(plugin,scope,path,method='GET',body='') {
     const request={request:{method,path,body:body?b64(utf8(body)):'',content_type:body?'application/json':'',visitor_id:await visitorId(),channel_code:''}};
     const plaintext=utf8(JSON.stringify(request));
     const aad=utf8(''+new TextDecoder().decode(concat(s.info,utf8('\nreq\n'+seq+'\n'+ts))));
-    const encrypted=await Park.crypto.aesGcmEncrypt(hex(plaintext),s.reqKey,hex(ivFor(seq)),hex(aad));
+    let encrypted; try { encrypted=await Park.crypto.aesGcmEncrypt(hex(plaintext),s.reqKey,hex(ivFor(seq)),hex(aad)); } catch(e) { throw Park.error('PARSE','请求 AES-GCM 失败：'+String(e?.message||e)); }
     const envelope={v:1,type:'call',kid:s.kid,sid:s.sid,seq,ts,ciphertext:b64url(encrypted)};
     const response=await requestJson(plugin,ORIGIN+'/api/'+scope+'/request',{method:'POST',json:envelope});
     if(response.type!=='result'||response.kid!==s.kid||response.sid!==s.sid||Number(response.seq)!==seq||Number(response.ts)!==ts)
       throw Park.error('PARSE','黄果加密响应校验失败');
     const resAad=utf8(new TextDecoder().decode(concat(s.info,utf8('\nres\n'+seq+'\n'+ts))));
-    const plain=await Park.crypto.aesGcmDecrypt(hex(fromB64url(response.ciphertext)),s.resKey,hex(ivFor(seq)),hex(resAad));
+    let plain; try { plain=await Park.crypto.aesGcmDecrypt(hex(fromB64url(response.ciphertext)),s.resKey,hex(ivFor(seq)),hex(resAad)); } catch(e) { throw Park.error('PARSE','响应 AES-GCM 失败：'+String(e?.message||e)); }
     const wrapped=JSON.parse(new TextDecoder().decode(new Uint8Array(plain)));
     if(!wrapped||Number(wrapped.status)<200||Number(wrapped.status)>=300)throw Park.error('HTTP','黄果内部接口请求失败');
     const raw=JSON.parse(new TextDecoder().decode(new Uint8Array(unb64(wrapped.body))));
