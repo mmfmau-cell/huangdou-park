@@ -20,7 +20,7 @@
 
 | 状态 | Key | 站点 | 原始类型 | 当前阶段 |
 |---|---|---|---|---|
-| [ ] | `bf_hg` | 🔞 黄果短剧 | tvbox-api | 待检查 |
+| [~] | `bf_hg` | 🔞 黄果短剧 | tvbox-api | 运行时已加载；列表/分页/详情通过；搜索/封面/播放待解决 |
 | [ ] | `bf_avdb` | 🔞 AVDB（FongMi专用） | javascript | 待检查 |
 | [ ] | `bf_getav` | 🔞 GetAV（免代理） | javascript | 待检查 |
 | [ ] | `adapter_missav_media` | 🔞 MissAV官方 | tvbox-api | 待检查 |
@@ -106,3 +106,14 @@
 - 当前测试状态：未取得 GitHub Actions 运行结果；因此不能声称运行时加载或站点流程已通过。当前容器无法直接访问 GitHub 克隆仓库，需以工作流实际日志为准。
 - 尚未验证：官网搜索表单字段、真实详情 DOM、封面 CDN 实际响应、公开集数与播放器对应关系、Android 实机播放。
 - 仍为 DRAFT / NOT PUBLISHED，不写入 index.json，不计算发布用 SHA-256。
+
+
+## 黄果短剧真实运行测试结果更新（2026-12-19）
+
+- GitHub Actions run #4（提交 40e0e21）使用 Hentai-Park v0.17.0 官方 source-runner 执行成功：插件运行时加载通过；原创最新第 1 页返回 24 条，第 2 页返回 24 条，两页 hasNext 均为 true；首个作品详情请求成功并取得标题。
+- 第一次运行发现 HTTP 响应对象没有 response.text() 方法，已按 v0.17.0 运行时实现改为读取 response.body，修复提交 40e0e21。
+- 后续 DOM 检查发现原章节解析器把相关作品标题中的“全N集/EP数字”误识别为章节；已在 0.3.2（提交 350744c）改为只接受明确的 data-episode / data-episode-id 元数据，避免伪造章节。
+- run #6 的官网 DOM 检查确认：/search 返回 HTTP 200，但搜索表单输入框没有 name，现有通用表单解析无法识别查询字段；详情页初始 HTML 没有 video/source 元素，播放器媒体地址由页面脚本动态加载。封面候选也尚未从当前卡片 DOM 中提取出来。
+- 目前列表与分页的真实流程已通过；详情页可取标题，但章节数据已收紧，需继续确认官方选集 DOM/数据结构。搜索、封面和播放仍未通过，未进行绕过锁集或猜测播放地址的操作。
+- run #8（提交 7a4d0cc）正在排队，计划进一步检查官方搜索/详情公开 JS chunk；待其结果后继续修正。
+- 状态保持 **DRAFT / NOT PUBLISHED**，尚未加入 index.json，也未生成发布 SHA-256。
