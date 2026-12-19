@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - "sources/yeguo-duanju.js"
+      - "sources/yeguo-duanju-0.1.1.js"
       - "tests/smoke-yeguo-plugin.mjs"
       - ".github/workflows/yeguo-plugin-test.yml"
   workflow_dispatch:
@@ -25,6 +26,6 @@ jobs:
           cp sources/yeguo-duanju.js /tmp/Hentai-Park/assets/sources/yeguo-duanju.js
           npm ci --prefix /tmp/Hentai-Park/tools/source-runner
       - name: Calculate install index SHA-256
-        run: sha256sum sources/yeguo-duanju.js
+        run: sha256sum sources/yeguo-duanju.js sources/yeguo-duanju-0.1.1.js
       - name: Test plugin against live 野果 APIs
         run: node tests/smoke-yeguo-plugin.mjs
