@@ -316,7 +316,7 @@ Park.register({
     const data=await playbackPost(this,'/api/videos/'+work+'/episodes/'+ep+'/playback');
     const url=String(data?.streams?.main||data?.streams?.preview||'');
     if(!url)throw Park.error('UNSUPPORTED','黄果没有返回可播放的 HLS 地址');
-    const parsed=Park.url.parse(url,ORIGIN,['yd-lphu-hls.tjyyjk.cn','tp2.qnlycc.cn','yd-lphu-hls.tjyyjk.cn']);
+    const parsed=Park.url.parse(url,ORIGIN,['yd-lphu-hls.bustvg.cn','yd-lphu-hls.tjyyjk.cn','yd-lphu-long.hzjvlo.cn','yd-lphu-hls.hzjvlo.cn','yd-hls.hzjvlo.cn','tp2.qnlycc.cn','tp2.drleao.cn','tp3.drleao.cn','tp4.drleao.cn','tp8.drleao.cn']);
     if(!parsed){let host='invalid';try{host=new URL(url).hostname;}catch(_){}throw Park.error('BLOCKED','黄果播放地址不在允许的 HTTPS 媒体范围内（CDN：'+host+'）');}
     const headers={Referer:ORIGIN+'/'};
     if(data?.cdn?.authKey&&data?.cdn?.authValue)headers[String(data.cdn.authKey).toLowerCase()]=String(data.cdn.authValue);
