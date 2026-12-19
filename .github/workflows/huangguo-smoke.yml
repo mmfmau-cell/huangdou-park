@@ -1,0 +1,36 @@
+name: 黄果短剧运行时冒烟测试
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sources/huangguo-duanju.js"
+      - "tests/smoke-huangguo.mjs"
+      - ".github/workflows/huangguo-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout plugin repository
+        uses: actions/checkout@v4
+      - name: Checkout Hentai-Park v0.17.0 runtime
+        uses: actions/checkout@v4
+        with:
+          repository: twobirdsfly/Hentai-Park
+          ref: v0.17.0
+          path: Hentai-Park
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install official source runner dependencies
+        run: npm ci --prefix Hentai-Park/tools/source-runner
+      - name: Place plugin in runtime source directory
+        run: cp sources/huangguo-duanju.js Hentai-Park/assets/sources/huangguo-duanju.js
+      - name: Run live-site smoke tests
+        run: node tests/smoke-huangguo.mjs
