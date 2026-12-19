@@ -258,7 +258,7 @@ function itemOf(raw) {
   if (id === undefined || id === null || !title) return null;
   const badge = raw?.badge?.text || raw?.serialize_status_text || raw?.play_count_text || '';
   const cover = safeCover(raw?.cover || raw?.cover_img);
-  return {id:String(id), title, cover, subtitle:String(badge || '').trim() || undefined,
+  return {id:String(id), title, cover, coverAspect:9/16, subtitle:String(badge || '').trim() || undefined,
     tags:Array.isArray(raw?.tags) ? raw.tags.map(String).slice(0,20) : undefined};
 }
 function safeCover(value) {
@@ -284,7 +284,7 @@ function cleanText(value) {
 Park.register({
   key:'yeguo_duanju',
   name:'野果短剧',
-  version:'0.1.7',
+  version:'0.1.8',
   minAppVersion:'0.9.2',
   type:'video',
   category:'aiDrama',
