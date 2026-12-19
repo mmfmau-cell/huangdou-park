@@ -24,7 +24,7 @@ if(first.items?.[0]?.cover){
  check('cover image HTTP response',cr.ok,'HTTP '+cr.status+' bytes='+raw.length+' type='+(cr.headers.get('content-type')||''));
  check('cover image decodes',isImage(decoded),'signature='+decoded.subarray(0,12).toString('hex'));
 
- const enc=Buffer.from(first.items[0].cover,'utf8').toString('base64').replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');
+ const enc=Buffer.from(first.items[0].cover,'utf8').toString('base64url');
  const proxyUrl='https://tvboxsaber.dpdns.org/ygpic?u='+enc;
  try {
   const pr=await fetch(proxyUrl,{signal:AbortSignal.timeout(20000)});
