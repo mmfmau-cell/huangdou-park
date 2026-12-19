@@ -174,31 +174,62 @@ function parseLines(text) {
   }
   return out;
 }
-const resolver = Park.createDomainResolver({
-  initialOrigin: FALLBACK_ORIGIN,
-  accept(origin) {
+let resolver = null;
+async function rawApiAt(source, origin, path, params = {}) {
+  const form = {...COMMON};
+  for (const [key, value] of Object.entries(params)) if (value !== undefined && value !== null) form[key] = String(value);
+  const response = await source.http.request({
+    url: origin + '/api.php' + path,
+    method: 'POST',
+    form,
+    headers: {Accept:'application/json'},
+    timeout:15000,
+    mode:'native'
+  });
+  if (!response.ok) throw Park.error('HTTP','野果线路探测失败');
+  let outer;
+  try { outer=JSON.parse(String(response.body||'')); } catch (_) { throw Park.error('PARSE','野果线路响应格式错误'); }
+  if (!outer || Number(outer.errcode)!==0 || !outer.data) throw Park.error('PARSE','野果线路响应缺少数据');
+  return decryptPayload(String(outer.data));
+}
+async function createResolver(source) {
+  const portal = await source.http.request({url:PORTAL,headers:{'User-Agent':UA,'Accept':'text/html'},timeout:15000});
+  if (!portal.ok) throw Park.error('NETWORK','无法读取野果官方线路发布页');
+  const candidates = parseLines(decodePortal(portal.body));
+  if (FALLBACK_ORIGIN && !candidates.includes(FALLBACK_ORIGIN)) candidates.push(FALLBACK_ORIGIN);
+  for (const candidate of candidates) {
     try {
-      const host = new URL(origin).hostname;
-      return host === 'yeguodj.com' || host.endsWith('.yeguodj.com') ||
-        host === 'twsqcgml.cc' || host.endsWith('.twsqcgml.cc');
-    } catch (_) { return false; }
-  },
-  async discover(http) {
-    const response = await http.request({url: PORTAL, headers:{'User-Agent':UA,'Accept':'text/html'}, timeout:15000});
-    if (!response.ok) return [];
-    return parseLines(decodePortal(response.body));
-  },
-  verify(body) {
-    const html = String(body || '');
-    return html.length > 100 && /野果|playlet|theater|api\\.php/i.test(html);
+      const ping = await rawApiAt(source,candidate,'/api/theater/exploreList',{page:1,limit:1});
+      if (!Array.isArray(ping?.list)) continue;
+      return Park.createDomainResolver({
+        initialOrigin:candidate,
+        accept(origin) {
+          try {
+            const host=new URL(origin).hostname;
+            return host==='yeguodj.com'||host.endsWith('.yeguodj.com')||
+              host==='twsqcgml.cc'||host.endsWith('.twsqcgml.cc');
+          } catch (_) { return false; }
+        },
+        async discover(http) {
+          const response=await http.request({url:PORTAL,headers:{'User-Agent':UA,'Accept':'text/html'},timeout:15000});
+          return response.ok?parseLines(decodePortal(response.body)):[];
+        },
+        verify(body) {
+          const html=String(body||'');
+          return html.length>100 && /野果|playlet|theater|api\.php/i.test(html);
+        }
+      });
+    } catch (_) {}
   }
-});
+  throw Park.error('NETWORK','没有找到可用的野果官方线路');
+}
 
 async function api(path, params = {}) {
   const form = {...COMMON};
   for (const [key, value] of Object.entries(params)) {
     if (value !== undefined && value !== null) form[key] = String(value);
   }
+  if (!resolver) resolver = await createResolver(this);
   const result = await resolver.request(this, path, {
     method: 'POST',
     form,
