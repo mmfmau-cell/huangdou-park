@@ -266,9 +266,8 @@ function safeCover(value) {
   try {
     const u = new URL(String(value));
     if (u.protocol !== 'https:' || u.username || u.password || u.port) return '';
-    const encoded = btoa(u.href).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/g, '');
-    const proxy = 'https://tvboxsaber.dpdns.org/ygpic?u=' + encoded;
-    return Park.url.parse(proxy, PORTAL, ['tvboxsaber.dpdns.org'])?.href || '';
+    const encoded = btoa(u.href).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/g, '');
+    return 'https://tvboxsaber.dpdns.org/ygpic?u=' + encoded;
   } catch (_) { return ''; }
 }
 function pageOf(data, page) {
