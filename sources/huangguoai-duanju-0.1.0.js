@@ -103,7 +103,7 @@ async function handshake(plugin,scope) {
   const peer=fromB64url(hello.server_pub);
   if(peer.length!==65||peer[0]!==4)throw Park.error('PARSE','黄果服务端公钥格式错误');
   const q={x:toBig(peer.slice(1,33)),y:toBig(peer.slice(33,65))};
-  if(q.x>=P||q.y>=P||mod(q.y*q.y-(q.x*q.x*q.x+A*q.x+0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604bn)!==0n)
+  if(q.x>=P||q.y>=P||mod(q.y*q.y-(q.x*q.x*q.x+A*q.x+0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604bn))!==0n)
     throw Park.error('PARSE','黄果服务端公钥曲线校验失败');
   const shared=pointMul(scalar,q);
   if(!shared)throw Park.error('PARSE','黄果 ECDH 密钥协商失败');
