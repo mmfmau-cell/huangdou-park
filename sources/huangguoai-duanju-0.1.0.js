@@ -137,7 +137,7 @@ async function encryptedCall(plugin,scope,path,method='GET',body='') {
     let plain; try { plain=await Park.crypto.aesGcmDecrypt(hex(fromB64url(response.ciphertext)),s.resKey,hex(ivFor(seq)),hex(resAad)); } catch(e) { throw Park.error('PARSE','响应 AES-GCM 失败：'+String(e?.message||e)); }
     stage='parse-response';
     const wrapped=JSON.parse(new TextDecoder().decode(new Uint8Array(plain)));
-    if(!wrapped||Number(wrapped.status)<200||Number(wrapped.status)>=300)throw Park.error('HTTP','黄果内部接口请求失败');
+    if(!wrapped||Number(wrapped.status)<200||Number(wrapped.status)>=300){let detail='';try{detail=new TextDecoder().decode(new Uint8Array(unb64(wrapped?.body||''))).slice(0,400);}catch(_){}throw Park.error('HTTP','黄果内部接口请求失败（HTTP '+String(wrapped?.status)+'）：'+detail);}
     const raw=JSON.parse(new TextDecoder().decode(new Uint8Array(unb64(wrapped.body))));
     return assertBiz(raw);
     } catch(e) { throw Park.error('PARSE','黄果加密通道阶段 '+stage+' 失败：'+String(e?.message||e)); }
