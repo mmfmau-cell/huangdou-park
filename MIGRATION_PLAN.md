@@ -95,3 +95,14 @@
 - 已通过 JavaScript 语法检查并回读 GitHub 核验。
 - **尚未完成**：Hentai-Park 运行时加载测试、官网真实搜索结果验证、分页验证、详情 DOM 结构验证、播放器动态资源解析及 Android 实机播放。
 - 当前仍为 **DRAFT / NOT PUBLISHED**，不加入 `index.json`；只有上述关键链路通过实际测试后才发布。
+
+
+## 黄果短剧运行时验证准备（2026-12-19）
+
+- 已核对 Hentai-Park v0.17.0 tag 的 docs/SOURCE_API.md、assets/runtime/park_runtime.js 与 tools/source-runner/host.mjs。确认官方运行器可在 Node 中加载同一套插件运行时；http.request() 返回对象支持 text()，HTML 解析基于标准 DOMParser。
+- 官方站当前页面进一步确认：搜索入口为 /search；原创页第 2 页为 /original?page=2；分页页码可用链接 URL 判断；官网明确说明带锁集数不能在网页播放。
+- 插件升级到 0.3.0（提交 8e931c5）：搜索改为从 /search 解析表单；分页改为识别真实页码链接；封面允许通过 Hentai-Park 公共 HTTPS URL 校验的外部 CDN；锁定集从章节列表排除；多集播放器切换方式未验证时拒绝返回可能错误的播放地址。
+- 已增加官方 v0.17.0 Node source-runner 冒烟测试工作流 .github/workflows/huangguo-smoke.yml 和测试脚本 tests/smoke-huangguo.mjs（提交分别为 0078fc0、d0fbc4b）。工作流将拉取 Hentai-Park v0.17.0 运行时并请求官网首页列表、分页、封面、详情、搜索及播放。
+- 当前测试状态：未取得 GitHub Actions 运行结果；因此不能声称运行时加载或站点流程已通过。当前容器无法直接访问 GitHub 克隆仓库，需以工作流实际日志为准。
+- 尚未验证：官网搜索表单字段、真实详情 DOM、封面 CDN 实际响应、公开集数与播放器对应关系、Android 实机播放。
+- 仍为 DRAFT / NOT PUBLISHED，不写入 index.json，不计算发布用 SHA-256。
