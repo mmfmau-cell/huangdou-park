@@ -157,7 +157,7 @@ if (call) {
           const js = String(response.body || '');
           const snippets = [];
           if (raw.includes('app/search/page') || raw.includes('app/videos/') || raw.includes('6132-') || raw.includes('3838-') || raw.includes('4606-') || raw.includes('688-')) {
-            const terms = ['function C(e)', 'officialWebsite/search', 'officialWebsite/video', 'getVideoDetail', 'getVideoList', 'sourceList', 'decrypt', 'AES', 'hash', 'searchParams', 'keyword', 'categoryId', 'resultData', 'router.push', 'onSearch', 'PageNumber', 'totalEpisode', 'videoDetail', 'getVideoDetail', 'videoList', 'episodeList', 'episodes', 'sourceURL', 'videoId', 'mediaBaseUrl', 'imageBaseUrl', 'imageCdnBase', 'YQ:', 'imageUrl', 'thumbnail', 'cover', 'video/detail', 'episodes', '58299:', 'ZC:', 'm3u8'];
+            const terms = ['function C(e)', 'officialWebsite/search', 'officialWebsite/video', 'getVideoDetail', 'getVideoList', 'sourceList', 'decrypt', 'AES', 'hash', 'searchParams', 'token', 'deviceId', 'visitor', 'anonymous', 'guest', 'login', 'refreshToken', 'auth/', 'keyword', 'categoryId', 'resultData', 'router.push', 'onSearch', 'PageNumber', 'totalEpisode', 'videoDetail', 'getVideoDetail', 'videoList', 'episodeList', 'episodes', 'sourceURL', 'videoId', 'mediaBaseUrl', 'imageBaseUrl', 'imageCdnBase', 'YQ:', 'imageUrl', 'thumbnail', 'cover', 'video/detail', 'episodes', '58299:', 'ZC:', 'm3u8'];
             for (const term of terms) {
               let from = 0;
               for (let count = 0; count < 2; count++) {
