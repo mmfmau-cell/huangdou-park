@@ -8,8 +8,8 @@ This repository tracks the migration of the 41 site entries declared by
 
 - [x] Inventory all 41 configured sites.
 - [x] Classify source entries by their declared API/script format.
-- [ ] Implement Hentai-Park v0.17.0 adapters.
-- [ ] Validate each site's feed, search, detail and playback flows.
+- [~] Implement Hentai-Park v0.17.0 adapters (野果短剧 0.1.0 draft implemented).
+- [~] Validate each site's feed, search, detail and playback flows (野果 short-flow integration passed; covers and Android playback pending).
 - [ ] Publish an installable plugin index.
 
 The inventory is in `source-catalog.json`. It is a migration worklist,
@@ -36,3 +36,10 @@ as user configuration rather than embedding private credentials.
 ### 黄果短剧最新验证
 
 插件 `0.4.1` 已通过 GitHub Actions #37 的 Hentai-Park v0.17.0 运行时测试：原创列表分页、搜索、详情、公开 HLS 清单（200）、16 字节密钥和 TS 分段 Range（206）均通过。封面源可取回，但官网图片需 XOR 解码，而当前 Hentai-Park 插件协议只支持 AES-CBC 图片解密，因此暂时不显示封面。Android 实机完整播放仍未验收，插件尚未发布到 `index.json`。
+
+
+### 野果短剧首版进度（2026-12-19）
+
+已新增独立适配器 `sources/yeguo-duanju.js`（0.1.0），并使用 Hentai-Park v0.17.0 官方 Node source-runner 做真实接口集成测试。GitHub Actions run #（见 yeguo-plugin-test）通过：manifest 加载、原创列表第 1/2 页、探索分类、排行榜、催更榜、搜索、详情 10 集、HLS 播放地址解析和媒体端点 HTTP 200 均通过。插件自动读取官方线路发布页并验证动态线路，再创建域名解析器。
+
+当前限制：列表/详情封面暂留空，原始图片需要进一步确认 AES-CBC 图片解密参数和图片域权限；测试只证明播放 URL 可访问，不代表 Android 原生播放器已完成实机连续播放。野果插件尚未加入 `index.json`，不作为正式安装版本发布。
