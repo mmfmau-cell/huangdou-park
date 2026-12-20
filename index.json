@@ -9,7 +9,7 @@
       "minAppVersion": "0.9.2",
       "description": "0.4.8：详情页显示完整剧集列表，未开放剧集明确标注；播放仍仅支持官网公开集。",
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/huangguo-duanju.js",
-      "sha256": "3ec4c70c499c51c33c091a2b843f55b04fac9ca5966468b7c99f1f84165da7db",
+      "sha256": "4266292bddb8cdc97a42a57631bb44ae0069b4e5a9b8a9426e4eab795c22a016",
       "apiVersion": 2
     },
     {
