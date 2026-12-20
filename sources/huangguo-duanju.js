@@ -154,7 +154,7 @@ function buildSearchFields(form, fieldName, keyword, page) {
 Park.register({
   key: 'huangguo_official',
   name: '黄果短剧（官方）',
-  version: '0.4.2',
+  version: '0.4.3',
   minAppVersion: '0.9.2',
   type: 'video',
   category: 'aiDrama',
@@ -168,7 +168,7 @@ Park.register({
     mode: 'native',
     scope: 'session',
     origin: ORIGIN,
-    domains: ['dqsibjrdsxx5r.cloudfront.net'],
+    domains: ['dqsibjrdsxx5r.cloudfront.net', 'andhsja.kuqawj.cn'],
     referrerDomains: ['huangguo.com'],
     requestHeaders: {
       Origin: { scope: 'playback-origin' },
