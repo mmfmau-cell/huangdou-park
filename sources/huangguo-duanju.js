@@ -154,7 +154,7 @@ function buildSearchFields(form, fieldName, keyword, page) {
 Park.register({
   key: 'huangguo_official',
   name: '黄果短剧（官方）',
-  version: '0.4.4',
+  version: '0.4.5',
   minAppVersion: '0.9.2',
   type: 'video',
   category: 'aiDrama',
@@ -231,15 +231,24 @@ Park.register({
       ? publicEpisodes.find(ep => ep.chapterId === video.firstChapterId) || publicEpisodes[0]
       : publicEpisodes.find(ep => String(ep.chapterId) === String(episodeId));
     if (!chosen) throw Park.error('NOT_FOUND', '该集不在官网公开剧集列表中');
-    const mediaPath = String(chosen.url || '');
-    if (!/^bktadminup\/[a-z0-9/_-]+\.m3u8$/i.test(mediaPath) || mediaPath.includes('..')) {
-      throw Park.error('UNSUPPORTED', '官网返回的公开剧集媒体路径格式不受支持');
-    }
     if (!/^[a-f0-9]{24}$/i.test(String(video.id))) {
       throw Park.error('UNSUPPORTED', '官网作品媒体编号格式未验证');
     }
+    // Official episode paths may be returned URL-encoded or with a leading slash.
+    // Normalize only the path portion; never accept an arbitrary external media URL.
+    let mediaPath = String(chosen.url || '').trim();
+    try { mediaPath = decodeURIComponent(mediaPath); } catch (_) {
+      throw Park.error('UNSUPPORTED', '官网返回的公开剧集媒体路径编码无效');
+    }
+    if (mediaPath.startsWith('/')) mediaPath = mediaPath.slice(1);
+    if (!/^bktadminup\/(?:[a-z0-9._-]+\/)*[a-z0-9._-]+\.m3u8(?:\?[^#\\s]*)?$/i.test(mediaPath) ||
+        mediaPath.split('?')[0].split('/').some(part => !part || part === '.' || part === '..')) {
+      throw Park.error('UNSUPPORTED', '官网返回的公开剧集媒体路径格式不受支持');
+    }
+    const pathOnly = mediaPath.split('?')[0];
+    const query = mediaPath.includes('?') ? '?' + mediaPath.split('?').slice(1).join('?') : '';
     const mediaUrl = API_ORIGIN + '/officialWebsite/video/' + encodeURIComponent(video.id) +
-      '/m3u8/' + mediaPath.split('/').map(encodeURIComponent).join('/');
+      '/m3u8/' + pathOnly.split('/').map(encodeURIComponent).join('/') + query;
     return [{
       label: '原画',
       url: mediaUrl,
