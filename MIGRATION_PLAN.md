@@ -186,3 +186,12 @@
 
 - 列表与搜索作品条目返回 `coverAspect: 9/16`，适配手机竖屏短剧海报。
 - 修改仅作用于野果短剧源，尚需 Android 实机确认实际裁切与卡片高度。
+
+
+## 橙果短剧移植进度（2026-12-20）
+
+- 已从 `lionlee0724/hghub-plugin/plugins/chengguo.source.js` 提取橙果业务协议：AES-CBC 请求/响应加解密、SHA256+MD5 签名、首页、五个频道、搜索、详情和播放地址。
+- 已新增初版 Hentai-Park 适配器：`sources/chengguo-duanju.js`（0.1.0），入口改为 `Park.register`，最低版本设为 0.15.6。
+- 已新增冒烟测试 `tests/smoke-chengguo-plugin.mjs` 和手动/推送工作流 `.github/workflows/chengguo-plugin-test.yml`。
+- 已配置图片 AES-CBC 解密参数，并将封面比例设为 9:16；HLS 使用 session 媒体权限。
+- **当前状态：DRAFT / NOT PUBLISHED。** 代码尚未通过 Hentai-Park 官方 source-runner 的真实站点测试；未写入 `index.json`，未计算发布 SHA-256。必须先验证 AES 签名请求、列表、搜索、详情、封面实际解码和播放地址，再决定是否发布。
