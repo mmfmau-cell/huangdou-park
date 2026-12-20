@@ -55,6 +55,17 @@ if (call) {
   await test('指定作品：疯批千金与她的专属狂犬（官网公开第1集）', async () => {
     const slug = 'fengpiqianjinyutade';
     const work = await call('detail', slug);
+    if (!Array.isArray(work.chapters) || work.chapters.length !== 10) {
+      throw new Error('详情页应显示完整10集，实际=' + (work.chapters?.length || 0));
+    }
+    if (!String(work.chapters[0]?.title || '').includes('第1集') ||
+        !String(work.chapters[9]?.title || '').includes('未开放')) {
+      throw new Error('剧集开放状态标注不正确：' + JSON.stringify(work.chapters.map(ep => ep.title)));
+    }
+    let lockedEpisodeBlocked = false;
+    try { await call('videos', slug, work.chapters[9].id); }
+    catch (error) { lockedEpisodeBlocked = error?.code === 'NOT_FOUND'; }
+    if (!lockedEpisodeBlocked) throw new Error('未开放剧集不应返回播放地址');
     const videos = await call('videos', slug, '_');
     if (!Array.isArray(videos) || !videos[0]?.url) throw new Error('目标作品没有返回媒体地址');
     const response = await fetch(videos[0].url, {
