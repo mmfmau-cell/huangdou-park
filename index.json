@@ -5,11 +5,11 @@
     {
       "key": "huangguo_official",
       "name": "黄果短剧（官方测试版）",
-      "version": "0.4.4",
+      "version": "0.4.5",
       "minAppVersion": "0.9.2",
-      "description": "0.4.4：修正 v0.15.6 原生 HLS 会话媒体权限声明，并将短剧卡片与详情封面布局设为 9:16；封面 XOR 解码仍待兼容方案。",
+      "description": "0.4.5：兼容官网公开剧集路径的 URL 编码与前导斜杠格式，保留严格路径校验。",
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/huangguo-duanju.js",
-      "sha256": "c5ebdf3727c886e526a4bad5bfa1919efd203063cde30b487b02711634ad564a",
+      "sha256": "6eb1805343ab4133206790c394b5db2bc6890aac175ee49906a9d47a2ca3a502",
       "apiVersion": 2
     },
     {
