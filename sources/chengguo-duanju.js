@@ -284,7 +284,7 @@ function episodeRows(data) {
 Park.register({
   key: 'chengguo_duanju',
   name: '橙果短剧',
-  version: '0.1.0',
+  version: '0.1.1',
   minAppVersion: '0.15.6',
   type: 'video',
   category: 'aiDrama',
