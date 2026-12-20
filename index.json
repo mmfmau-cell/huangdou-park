@@ -39,7 +39,7 @@
       "minAppVersion": "0.17.5",
       "description": "2048AI短剧：推荐、追剧榜、更新日历、全部、搜索、详情与分集HLS播放；封面前100字节XOR解密。",
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju.js",
-      "sha256": "db27b0a65571a3883f5baaaa87f4b1237f3afc5f1e99121184bf8bb20a2f0d1e",
+      "sha256": "c15da8e45a777feeed422936305fbd4012d87b3cc681f179e8057c855efbdb39",
       "apiVersion": 2
     }
   ]
