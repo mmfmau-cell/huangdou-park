@@ -4,7 +4,9 @@ import { loadSource, probeImage } from '/tmp/Hentai-Park/tools/source-runner/hos
 const { manifest, call } = await loadSource('chengguo-duanju.js');
 assert.equal(manifest.key, 'chengguo_duanju');
 assert.equal(manifest.type, 'video');
-assert.equal(manifest.capabilities?.videos, true);
+assert.equal(manifest.media?.mode, 'browser');
+assert.equal(manifest.media?.scope, 'session');
+assert.equal(manifest.media?.origin, 'https://chengguodj.com');
 console.log('PASS manifest', manifest.key, manifest.version);
 
 const hot = await call('feed', 'hot', { page: 1 });
