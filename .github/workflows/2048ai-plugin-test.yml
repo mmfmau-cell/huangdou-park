@@ -1,0 +1,33 @@
+name: 2048AI short drama source validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sources/2048ai-duanju.js"
+      - "index.json"
+      - ".github/workflows/2048ai-plugin-test.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check plugin syntax
+        run: node --check sources/2048ai-duanju.js
+      - name: Verify install index SHA-256
+        run: |
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const crypto = require('node:crypto');
+          const index = JSON.parse(fs.readFileSync('index.json', 'utf8'));
+          const source = index.sources.find(item => item.key === '2048ai');
+          if (!source) throw new Error('2048AI source missing from index');
+          const actual = crypto.createHash('sha256').update(fs.readFileSync('sources/2048ai-duanju.js')).digest('hex');
+          if (actual !== source.sha256) throw new Error('SHA-256 mismatch: ' + actual + ' != ' + source.sha256);
+          console.log('PASS 2048AI install index SHA-256', actual);
+          NODE
