@@ -9,7 +9,7 @@
       "minAppVersion": "0.9.2",
       "description": "0.4.3：补充 CloudFront 与 HLS 分片 CDN 媒体权限；封面 XOR 解码仍待 0.15.6 兼容方案与实机验证。",
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/huangguo-duanju.js",
-      "sha256": "cc265adf44aff1d370a9556799b92f528cb3921597569400f986f944fb07b867",
+      "sha256": "68920fc6c1ede056f7077db21ccf596720071a8977eafdbf48c2c0e941651565",
       "apiVersion": 2
     },
     {
