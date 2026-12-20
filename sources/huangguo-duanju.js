@@ -1,5 +1,5 @@
 // 黄果短剧官方站（huangguo.com）
-// Hentai-Park v0.17.0 adapter. Only the official origin is queried.
+// Hentai-Park v0.15.6 adapter. Only the official origin is queried.
 const ORIGIN = 'https://huangguo.com';
 const API_ORIGIN = 'https://dqsibjrdsxx5r.cloudfront.net';
 const UA = 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36';
