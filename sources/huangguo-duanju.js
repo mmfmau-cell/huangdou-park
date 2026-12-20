@@ -133,7 +133,7 @@ function parseDetail(html, pageUrl, id) {
   const chapters = publicEpisodes
     .filter(ep => ep && ep.chapterId && ep.url && Number(ep.episode) > 0)
     .map(ep => ({ id: String(ep.chapterId), title: ep.title || ('第' + ep.episode + '集') }));
-  // The official image CDN returns XOR-obfuscated image bytes. Hentai-Park v0.17.0 only supports AES-CBC imageDecrypt, so do not expose an undecodable cover URL.
+  // Hentai-Park 0.15.6 only declares AES-CBC image decryption; keep the detail cover empty until a compatible XOR decoder is available.
   const result = { id: String(id), title, cover: '', subtitle: description, chapters: chapters.length > 1 ? chapters : [] };
   if (chapters.length === 1) result.singleChapterId = chapters[0].id;
   return result;
@@ -154,7 +154,7 @@ function buildSearchFields(form, fieldName, keyword, page) {
 Park.register({
   key: 'huangguo_official',
   name: '黄果短剧（官方）',
-  version: '0.4.1',
+  version: '0.4.2',
   minAppVersion: '0.9.2',
   type: 'video',
   category: 'aiDrama',
@@ -164,7 +164,17 @@ Park.register({
   linkPatterns: ['huangguo\\.com/videos/([a-z0-9-]+)'],
   idPattern: '^[a-z0-9-]+$',
   network: { mode: 'auto' },
-  media: { mode: 'native', origin: ORIGIN },
+  media: {
+    mode: 'native',
+    scope: 'session',
+    origin: ORIGIN,
+    domains: ['dqsibjrdsxx5r.cloudfront.net'],
+    referrerDomains: ['huangguo.com'],
+    requestHeaders: {
+      Origin: { scope: 'playback-origin' },
+      Referer: { scope: 'playback-origin' }
+    }
+  },
   browseLayout: 'grid',
   defaultFeed: 'original_latest',
   feeds: [
