@@ -164,12 +164,12 @@ function aesCbcDecryptB64(value, keyText, ivText) {
   for (let i = out.length - pad; i < out.length; i++) if (out[i] !== pad) throw Park.error('PARSE', '橙果接口解密填充无效');
   return textFromBytes(out.slice(0, out.length - pad));
 }
-function signature(fields) {
+async function signature(fields) {
   const parts = Object.keys(fields).filter(k =>
     k !== 'sign' && k !== '_ver' && fields[k] !== null && fields[k] !== undefined
   ).sort().map(k => k + '=' + (k === 'data' ? String(fields[k]).replace(/ /g, '+') : fields[k]));
-  const sha = Park.crypto.sha256Hex(parts.join('&') + SIGN_KEY);
-  return Park.crypto.md5Hex(sha);
+  const sha = await Park.crypto.sha256Hex(parts.join('&') + SIGN_KEY);
+  return await Park.crypto.md5Hex(sha);
 }
 function safeCover(input) {
   const raw = typeof input === 'object' && input ? input.url : input;
@@ -246,7 +246,7 @@ async function apiData(plugin, path, body, jsonBody) {
       timestamp: String(Math.floor(Date.now() / 1000)),
       client: 'ios'
     };
-    fields.sign = signature(fields);
+    fields.sign = await signature(fields);
     headers['Content-Type'] = 'application/x-www-form-urlencoded';
     payload = ['_ver', 'client', 'data', 'sign', 'timestamp'].map(k =>
       encodeURIComponent(k) + '=' + encodeURIComponent(fields[k])
