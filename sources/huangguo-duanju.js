@@ -127,14 +127,21 @@ function parseDetail(html, pageUrl, id) {
     getMeta(doc, 'meta[property="og:description"]') || clean(doc.querySelector('main p'));
   const rawEpisodes = Array.isArray(video?.episodes) ? video.episodes : [];
   const freeCount = Number(video?.freeEpisodeCount);
-  const publicEpisodes = Number.isFinite(freeCount)
-    ? rawEpisodes.slice(0, Math.max(0, freeCount))
-    : rawEpisodes;
-  const chapters = publicEpisodes
-    .filter(ep => ep && ep.chapterId && ep.url && Number(ep.episode) > 0)
-    .map(ep => ({ id: String(ep.chapterId), title: ep.title || ('第' + ep.episode + '集') }));
+  // Show the full episode catalogue on the detail page, but videos() still resolves
+  // only episodes within freeEpisodeCount. Locked entries are informational only.
+  const chapters = rawEpisodes
+    .filter(ep => ep && Number(ep.episode) > 0)
+    .map(ep => {
+      const episodeNumber = Number(ep.episode);
+      const isFree = !Number.isFinite(freeCount) || episodeNumber <= freeCount;
+      const episodeTitle = ep.title || ('第' + episodeNumber + '集');
+      return {
+        id: String(ep.chapterId || ('locked-' + episodeNumber)),
+        title: isFree ? episodeTitle : (episodeTitle + '（未开放）')
+      };
+    });
   // Hentai-Park 0.15.6 only declares AES-CBC image decryption; keep the detail cover empty until a compatible XOR decoder is available.
-  const result = { id: String(id), title, cover: '', coverAspect: 9 / 16, subtitle: description, chapters: chapters.length > 1 ? chapters : [] };
+  const result = { id: String(id), title, cover: '', coverAspect: 9 / 16, subtitle: description, chapters };
   if (chapters.length === 1) result.singleChapterId = chapters[0].id;
   return result;
 }
@@ -154,7 +161,7 @@ function buildSearchFields(form, fieldName, keyword, page) {
 Park.register({
   key: 'huangguo_official',
   name: '黄果短剧（官方）',
-  version: '0.4.7',
+  version: '0.4.8',
   minAppVersion: '0.9.2',
   type: 'video',
   category: 'aiDrama',
