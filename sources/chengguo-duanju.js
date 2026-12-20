@@ -392,7 +392,7 @@ Park.register({
     try { url = new URL(raw); } catch (_) { throw Park.error('PARSE', '橙果播放地址格式无效'); }
     if (url.protocol !== 'https:' || url.username || url.password || url.port ||
         !MEDIA_HOSTS.some(host => url.hostname === host || url.hostname.endsWith('.' + host))) {
-      throw Park.error('BLOCKED', '橙果播放地址不属于已验证的媒体域名');
+      throw Park.error('BLOCKED', '橙果播放地址主机未列入白名单：' + url.hostname);
     }
     const checked = Park.url.parse(url.href, SITE, [url.hostname]);
     if (!checked) throw Park.error('BLOCKED', '橙果播放地址未通过安全校验');
