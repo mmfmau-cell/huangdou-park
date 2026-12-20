@@ -52,6 +52,22 @@ const loaded = await test('v0.15.6 runtime load + manifest', async () => {
 });
 
 if (call) {
+  await test('指定作品：疯批千金与她的专属狂犬（官网公开第1集）', async () => {
+    const slug = 'fengpiqianjinyutade';
+    const work = await call('detail', slug);
+    const videos = await call('videos', slug, '_');
+    if (!Array.isArray(videos) || !videos[0]?.url) throw new Error('目标作品没有返回媒体地址');
+    const response = await fetch(videos[0].url, {
+      headers: videos[0].headers || {},
+      signal: AbortSignal.timeout(15000)
+    });
+    const playlist = await response.text();
+    if (!response.ok || !playlist.startsWith('#EXTM3U')) {
+      throw new Error('目标作品 HLS 清单不可用：HTTP ' + response.status + ' ' + playlist.slice(0, 160));
+    }
+    return { title: work.title, id: work.id, chapterCount: work.chapters?.length || 0, url: videos[0].url, status: response.status, playlistStart: playlist.slice(0, 80) };
+  });
+
   const latest = await test('原创最新 feed page 1', async () => {
     const page = await call('feed', 'original_latest', { page: 1 });
     if (!Array.isArray(page.items) || !page.items.length) throw new Error('列表为空或结构不正确');
