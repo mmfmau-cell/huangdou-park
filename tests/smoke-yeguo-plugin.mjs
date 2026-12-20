@@ -37,6 +37,9 @@ const item=first.items?.[0];
 if(item){
  const detail=await call('detail',item.id);
  check('detail and chapters',!!detail.title&&Array.isArray(detail.chapters)&&detail.chapters.length>0,'chapters='+(detail.chapters?.length||0));
+ check('detail cover URL',!!detail.cover&&/^https:\/\//.test(detail.cover),'cover='+(detail.cover||'missing'));
+ check('detail cover portrait ratio',detail.coverAspect===9/16,'coverAspect='+detail.coverAspect);
+ if(detail.cover){try{const response=await fetch(detail.cover,{signal:AbortSignal.timeout(20000)});const bytes=Buffer.from(await response.arrayBuffer());const valid=bytes.length>12&&((bytes[0]===0x89&&bytes.toString('ascii',1,4)==='PNG')||(bytes[0]===0xff&&bytes[1]===0xd8)||(bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WEBP')||(bytes.toString('ascii',0,3)==='GIF'));check('detail cover image response',response.ok&&valid,'HTTP '+response.status+' bytes='+bytes.length+' signature='+bytes.subarray(0,12).toString('hex'));}catch(e){check('detail cover image response',false,String(e));}}
  const stream=await call('videos',item.id,detail.chapters[0].id);
  check('video resolver',Array.isArray(stream)&&!!stream[0]?.url,stream[0]?.format||'');
  if(stream[0]?.url){
