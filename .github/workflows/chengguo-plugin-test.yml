@@ -1,0 +1,28 @@
+name: 橙果短剧移植测试
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sources/chengguo-duanju.js"
+      - "tests/smoke-chengguo-plugin.mjs"
+      - ".github/workflows/chengguo-plugin-test.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check plugin syntax
+        run: node --check sources/chengguo-duanju.js && node --check tests/smoke-chengguo-plugin.mjs
+      - name: Get Hentai-Park v0.17.0 source runner
+        run: |
+          git clone --depth 1 --branch v0.17.0 https://github.com/twobirdsfly/Hentai-Park.git /tmp/Hentai-Park
+          cp sources/chengguo-duanju.js /tmp/Hentai-Park/assets/sources/chengguo-duanju.js
+          npm ci --prefix /tmp/Hentai-Park/tools/source-runner
+      - name: Test plugin against live 橙果 APIs
+        run: node tests/smoke-chengguo-plugin.mjs
