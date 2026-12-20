@@ -154,7 +154,7 @@ function buildSearchFields(form, fieldName, keyword, page) {
 Park.register({
   key: 'huangguo_official',
   name: '黄果短剧（官方）',
-  version: '0.4.6',
+  version: '0.4.7',
   minAppVersion: '0.9.2',
   type: 'video',
   category: 'aiDrama',
@@ -236,12 +236,12 @@ Park.register({
     }
     // Official episode paths may be returned URL-encoded or with a leading slash.
     // Normalize only the path portion; never accept an arbitrary external media URL.
-    let mediaPath = String(chosen.url || '').trim();
-    try { mediaPath = decodeURIComponent(mediaPath); } catch (_) {
+    let mediaPath = String(chosen.url || '').replace(/\s+/g, '');
+    try { mediaPath = decodeURIComponent(mediaPath).replace(/\s+/g, ''); } catch (_) {
       throw Park.error('UNSUPPORTED', '官网返回的公开剧集媒体路径编码无效');
     }
     if (mediaPath.startsWith('/')) mediaPath = mediaPath.slice(1);
-    if (!/^bktadminup\/(?:[a-z0-9._-]+\/)*[a-z0-9._-]+\.m3u8(?:\?[^#\\s]*)?$/i.test(mediaPath) ||
+    if (!/^bkt(?:adminup|appupdata)\/(?:[a-z0-9._-]+\/)*[a-z0-9._-]+\.m3u8(?:\?[^#\\s]*)?$/i.test(mediaPath) ||
         mediaPath.split('?')[0].split('/').some(part => !part || part === '.' || part === '..')) {
       throw Park.error('UNSUPPORTED', '官网返回的公开剧集媒体路径格式不受支持：' + String(chosen.url || '').slice(0, 180));
     }
