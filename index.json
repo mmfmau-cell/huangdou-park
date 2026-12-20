@@ -15,11 +15,11 @@
     {
       "key": "yeguo_duanju",
       "name": "野果短剧（测试版）",
-      "version": "0.1.8",
+      "version": "0.1.9",
       "minAppVersion": "0.9.2",
-      "description": "0.1.8：野果短剧封面改为手机竖屏 9:16 比例；封面解码代理修复保留。",
-      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/yeguo-duanju-0.1.8.js",
-      "sha256": "8e053676c04cf6d16eb810bc73bc8d32b606865be0ea43c47625d2c29a3999a2",
+      "description": "0.1.9：修复详情页封面字段兼容，补充 cover_img、poster 等详情封面候选字段，并保持 9:16 竖屏比例和原封面解码代理。",
+      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/yeguo-duanju-0.1.9.js",
+      "sha256": "0eb24b3439f7520d6028430b96b93ae8d87af110a444a5ee35b5786ee21b3a20",
       "apiVersion": 2
     },
     {
