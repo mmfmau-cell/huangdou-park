@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { loadSource } from '/tmp/Hentai-Park/tools/source-runner/host.mjs';
+import { loadSource, probeImage } from '/tmp/Hentai-Park/tools/source-runner/host.mjs';
 
 const { manifest, call } = await loadSource('chengguo-duanju.js');
 assert.equal(manifest.key, 'chengguo_duanju');
@@ -35,13 +35,19 @@ assert.ok(detail.title, 'detail title required');
 assert.ok(Array.isArray(detail.chapters), 'detail chapters must be an array');
 assert.ok(detail.coverAspect === 9 / 16, 'portrait cover ratio should be 9:16');
 console.log('PASS detail', detail.title, 'episodes:', detail.chapters.length, 'cover:', !!detail.cover);
+if (detail.cover) {
+  const image = await probeImage(detail.cover);
+  assert.equal(image.status, 200, 'cover endpoint should return HTTP 200');
+  assert.ok(image.bytes > 0, 'cover response must not be empty');
+  console.log('PASS cover endpoint', image.type, image.bytes, image.head);
+}
 
 if (detail.chapters.length) {
   const streams = await call('videos', work.id, detail.chapters[0].id);
   assert.ok(Array.isArray(streams) && streams.length > 0, 'videos must return a stream');
   const stream = streams[0];
   assert.ok(/^https:\/\/[^/]+\/.+/i.test(stream.url), 'stream URL must be HTTPS');
-  assert.equal(stream.format, 'hls', 'expected HLS unless upstream explicitly returns MP4');
+  assert.ok(['hls', 'mp4'].includes(stream.format), 'stream format must be HLS or MP4');
   console.log('PASS playback resolver', stream.format, new URL(stream.url).hostname);
 } else {
   console.log('SKIP playback: first hot item has no episodes');
