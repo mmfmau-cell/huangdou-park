@@ -15,7 +15,7 @@ const CHANNELS = [
   { code: 'manju', name: 'AI漫剧' }
 ];
 const MEDIA_HOSTS = [
-  'hls.ohjzmm.cn', 'imgpublic.ycomesc.live',
+  'hls.ohjzmm.cn', 'hls.wobiuy.cn', 'imgpublic.ycomesc.live',
   'pic.gyezbp.cn', 'pic.mmgbaa.cn'
 ];
 const COVER_KEY = 'f5d965df75336270';
@@ -284,7 +284,7 @@ function episodeRows(data) {
 Park.register({
   key: 'chengguo_duanju',
   name: '橙果短剧',
-  version: '0.1.1',
+  version: '0.1.2',
   minAppVersion: '0.15.6',
   type: 'video',
   category: 'aiDrama',
