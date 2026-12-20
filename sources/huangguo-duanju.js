@@ -243,7 +243,7 @@ Park.register({
     if (mediaPath.startsWith('/')) mediaPath = mediaPath.slice(1);
     if (!/^bktadminup\/(?:[a-z0-9._-]+\/)*[a-z0-9._-]+\.m3u8(?:\?[^#\\s]*)?$/i.test(mediaPath) ||
         mediaPath.split('?')[0].split('/').some(part => !part || part === '.' || part === '..')) {
-      throw Park.error('UNSUPPORTED', '官网返回的公开剧集媒体路径格式不受支持');
+      throw Park.error('UNSUPPORTED', '官网返回的公开剧集媒体路径格式不受支持：' + String(chosen.url || '').slice(0, 180));
     }
     const pathOnly = mediaPath.split('?')[0];
     const query = mediaPath.includes('?') ? '?' + mediaPath.split('?').slice(1).join('?') : '';
