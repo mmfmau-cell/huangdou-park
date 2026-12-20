@@ -154,7 +154,7 @@ function buildSearchFields(form, fieldName, keyword, page) {
 Park.register({
   key: 'huangguo_official',
   name: '黄果短剧（官方）',
-  version: '0.4.5',
+  version: '0.4.6',
   minAppVersion: '0.9.2',
   type: 'video',
   category: 'aiDrama',
