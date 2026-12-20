@@ -1,0 +1,1685 @@
+{
+  "说明": "仅保留正常播放过程中有用的播放地址与播放清单；大量重复 TS/M4S 分片折叠为计数；不下载完整视频。",
+  "数据状态": "已获取",
+  "播放地址": [
+    {
+      "url": "https://hls.wobiuy.cn/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a7002.m3u8?auth_key=***REDACTED***&v=3&time=0&via=51duanju",
+      "格式": "HLS-M3U8",
+      "method": "GET",
+      "status": 200,
+      "content_type": "text/plain",
+      "referer": "",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "page_url": "https://chengguodj.com/play/web-1021754236/2",
+      "对应剧集": {
+        "状态": "未获取",
+        "原因": "播放地址与页面 URL 中无通用集数特征，无法可靠关联到具体集数（不做猜测）"
+      },
+      "播放清单内容": "#EXTM3U\n#EXT-X-WJ-T:-0\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-VERSION:3\n#EXT-X-KEY:METHOD=AES-128,URI=\"https://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/crypt.key?auth_key=***REDACTED***\",IV=0xf4412c3e3e0e8676f797fdc1c512d7fa\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-TARGETDURATION:10\n#EXTINF:9.467,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70020.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70021.ts?auth_key=***REDACTED***\n#EXTINF:5.667,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70022.ts?auth_key=***REDACTED***\n#EXTINF:7.500,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70023.ts?auth_key=***REDACTED***\n#EXTINF:3.833,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70024.ts?auth_key=***REDACTED***\n#EXTINF:3.000,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70025.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70026.ts?auth_key=***REDACTED***\n#EXTINF:4.300,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70027.ts?auth_key=***REDACTED***\n#EXTINF:5.733,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70028.ts?auth_key=***REDACTED***\n#EXTINF:7.333,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70029.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700210.ts?auth_key=***REDACTED***\n#EXTINF:2.133,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700211.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700212.ts?auth_key=***REDACTED***\n#EXTINF:3.933,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700213.ts?auth_key=***REDACTED***\n#EXTINF:6.633,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700214.ts?auth_key=***REDACTED***\n#EXTINF:3.933,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700215.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700216.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700217.ts?auth_key=***REDACTED***\n#EXTINF:3.400,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700218.ts?auth_key=***REDACTED***\n#EXTINF:3.967,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700219.ts?auth_key=***REDACTED***\n#EXTINF:8.033,\nhttps://",
+      "播放清单状态": "已获取",
+      "播放清单未获取原因": null
+    },
+    {
+      "url": "https://hls.wobiuy.cn/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de9.m3u8?auth_key=***REDACTED***&v=3&time=0&via=51duanju",
+      "格式": "HLS-M3U8",
+      "method": "GET",
+      "status": 200,
+      "content_type": "text/plain",
+      "referer": "",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "page_url": "https://chengguodj.com/play/web-1021754236/3",
+      "对应剧集": {
+        "状态": "未获取",
+        "原因": "播放地址与页面 URL 中无通用集数特征，无法可靠关联到具体集数（不做猜测）"
+      },
+      "播放清单内容": "#EXTM3U\n#EXT-X-WJ-T:-0\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-VERSION:3\n#EXT-X-KEY:METHOD=AES-128,URI=\"https://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/crypt.key?auth_key=***REDACTED***\",IV=0x5837da31b424c6f815eda2f9e54d45d3\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-TARGETDURATION:9\n#EXTINF:6.767,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de90.ts?auth_key=***REDACTED***\n#EXTINF:6.633,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de91.ts?auth_key=***REDACTED***\n#EXTINF:4.433,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de92.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de93.ts?auth_key=***REDACTED***\n#EXTINF:6.400,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de94.ts?auth_key=***REDACTED***\n#EXTINF:2.633,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de95.ts?auth_key=***REDACTED***\n#EXTINF:2.267,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de96.ts?auth_key=***REDACTED***\n#EXTINF:7.133,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de97.ts?auth_key=***REDACTED***\n#EXTINF:3.800,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de98.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de99.ts?auth_key=***REDACTED***\n#EXTINF:4.267,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de910.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de911.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de912.ts?auth_key=***REDACTED***\n#EXTINF:6.933,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de913.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de914.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de915.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de916.ts?auth_key=***REDACTED***\n#EXTINF:7.100,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de917.ts?auth_key=***REDACTED***\n#EXTINF:4.200,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de918.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de919.ts?auth_key=***REDACTED***\n#EXTINF:3.733,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de920.ts?auth_key=***REDACTED***\n#EXTINF:1.167,\nhttps://mts.hhjd.mobi/vi",
+      "播放清单状态": "已获取",
+      "播放清单未获取原因": null
+    },
+    {
+      "url": "https://hls.wobiuy.cn/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc.m3u8?auth_key=***REDACTED***&v=3&time=0&via=51duanju",
+      "格式": "HLS-M3U8",
+      "method": "GET",
+      "status": 200,
+      "content_type": "text/plain",
+      "referer": "",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "page_url": "https://chengguodj.com/play/web-1021754236/3",
+      "对应剧集": {
+        "状态": "未获取",
+        "原因": "播放地址与页面 URL 中无通用集数特征，无法可靠关联到具体集数（不做猜测）"
+      },
+      "播放清单内容": "#EXTM3U\n#EXT-X-WJ-T:-0\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-VERSION:3\n#EXT-X-KEY:METHOD=AES-128,URI=\"https://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/crypt.key?auth_key=***REDACTED***\",IV=0xd795ab25842f806582d8ca72631f2133\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-TARGETDURATION:10\n#EXTINF:9.933,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc0.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc1.ts?auth_key=***REDACTED***\n#EXTINF:6.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc2.ts?auth_key=***REDACTED***\n#EXTINF:7.800,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc3.ts?auth_key=***REDACTED***\n#EXTINF:4.933,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc4.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc5.ts?auth_key=***REDACTED***\n#EXTINF:5.467,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc6.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc7.ts?auth_key=***REDACTED***\n#EXTINF:8.167,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc8.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc9.ts?auth_key=***REDACTED***\n#EXTINF:6.833,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc10.ts?auth_key=***REDACTED***\n#EXTINF:2.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc11.ts?auth_key=***REDACTED***\n#EXTINF:2.400,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc12.ts?auth_key=***REDACTED***\n#EXTINF:7.367,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc13.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc14.ts?auth_key=***REDACTED***\n#EXTINF:7.633,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc15.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc16.ts?auth_key=***REDACTED***\n#EXTINF:2.233,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc17.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc18.ts?auth_key=***REDACTED***\n#EXTINF:2.467,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc19.ts?auth_key=***REDACTED***\n#EXTINF:1.167,\nhttps://",
+      "播放清单状态": "已获取",
+      "播放清单未获取原因": null
+    }
+  ],
+  "播放地址接口": {
+    "状态": "未获取",
+    "原因": "未发现命中通用播放地址特征的接口"
+  },
+  "媒体分片折叠": [
+    {
+      "分片目录特征": "ts.zhixunkeji.xyz/videos5/017804d1c4f3b6b361d170ba4c5a7002",
+      "分片数": 1,
+      "状态码分布": {
+        "200": 1
+      },
+      "样例": [
+        "https://ts.zhixunkeji.xyz/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70020.ts?auth_key=***REDACTED***"
+      ],
+      "说明": "重复媒体分片已折叠为计数，不逐条保存、不下载内容"
+    },
+    {
+      "分片目录特征": "ts.zhixunkeji.xyz/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9",
+      "分片数": 1,
+      "状态码分布": {
+        "200": 1
+      },
+      "样例": [
+        "https://ts.zhixunkeji.xyz/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de90.ts?auth_key=***REDACTED***"
+      ],
+      "说明": "重复媒体分片已折叠为计数，不逐条保存、不下载内容"
+    },
+    {
+      "分片目录特征": "mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9",
+      "分片数": 4,
+      "状态码分布": {
+        "200": 4
+      },
+      "样例": [
+        "https://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de90.ts?auth_key=***REDACTED***",
+        "https://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de91.ts?auth_key=***REDACTED***"
+      ],
+      "说明": "重复媒体分片已折叠为计数，不逐条保存、不下载内容"
+    },
+    {
+      "分片目录特征": "tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002",
+      "分片数": 1,
+      "状态码分布": {
+        "200": 1
+      },
+      "样例": [
+        "https://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70020.ts?auth_key=***REDACTED***"
+      ],
+      "说明": "重复媒体分片已折叠为计数，不逐条保存、不下载内容"
+    },
+    {
+      "分片目录特征": "tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc",
+      "分片数": 1,
+      "状态码分布": {
+        "200": 1
+      },
+      "样例": [
+        "https://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc0.ts?auth_key=***REDACTED***"
+      ],
+      "说明": "重复媒体分片已折叠为计数，不逐条保存、不下载内容"
+    }
+  ],
+  "未获取项": [
+    {
+      "项目": "媒体请求对应剧集",
+      "状态": "未获取",
+      "原因": "正常播放过程中未产生该数据"
+    }
+  ],
+  "播放链路": {
+    "播放页面": [
+      {
+        "URL": "https://chengguodj.com/play/web-1021754236/1",
+        "来源": "剧集项链接（实际操作目标）",
+        "集数": 1
+      },
+      {
+        "URL": "https://chengguodj.com/play/web-1021754236/2",
+        "来源": "剧集项链接（实际操作目标）",
+        "集数": 2
+      },
+      {
+        "URL": "https://chengguodj.com/play/web-1021754236/3",
+        "来源": "剧集项链接（实际操作目标）",
+        "集数": 3
+      }
+    ],
+    "播放地址获取请求": {
+      "状态": "未获取",
+      "原因": "未发现命中通用播放地址特征的接口"
+    },
+    "实际播放地址": [
+      {
+        "播放地址": "https://hls.wobiuy.cn/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a7002.m3u8?auth_key=***REDACTED***&v=3&time=0&via=51duanju",
+        "格式": "HLS-M3U8",
+        "method": "GET",
+        "status": 200,
+        "content_type": "text/plain",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "播放页_URL": "https://chengguodj.com/play/web-1021754236/2",
+        "对应剧集": {
+          "状态": "未获取",
+          "原因": "无实际操作关联与通用集数特征，不做猜测"
+        },
+        "必要请求头": {
+          "referer": "",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+        },
+        "播放清单内容样例": "#EXTM3U\n#EXT-X-WJ-T:-0\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-VERSION:3\n#EXT-X-KEY:METHOD=AES-128,URI=\"https://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/crypt.key?auth_key=***REDACTED***\",IV=0xf4412c3e3e0e8676f797fdc1c512d7fa\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-TARGETDURATION:10\n#EXTINF:9.467,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70020.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70021.ts?auth_key=***REDACTED***\n#EXTINF:5.667,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70022.ts?auth_key=***REDACTED***\n#EXTINF:7.500,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70023.ts?auth_key=***REDACTED***\n#EXTINF:3.833,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70024.ts?auth_key=***REDACTED***\n#EXTINF:3.000,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70025.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70026.ts?auth_key=***REDACTED***\n#EXTINF:4.300,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70027.ts?auth_key=***REDACTED***\n#EXTINF:5.733,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70028.ts?auth_key=***REDACTED***\n#EXTINF:7.333,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70029.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700210.ts?auth_key=***REDACTED***\n#EXTINF:2.133,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700211.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700212.ts?auth_key=***REDACTED***\n#EXTINF:3.933,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700213.ts?auth_key=***REDACTED***\n#EXTINF:6.633,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700214.ts?auth_key=***REDACTED***\n#EXTINF:3.933,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700215.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700216.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700217.ts?auth_key=***REDACTED***\n#EXTINF:3.400,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700218.ts?auth_key=***REDACTED***\n#EXTINF:3.967,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700219.ts?auth_key=***REDACTED***\n#EXTINF:8.033,\nhttps://",
+        "M3U8_解析": {
+          "是否为主播放列表": false,
+          "变体线路数": 0,
+          "变体样例": [],
+          "密钥数量": 1,
+          "密钥记录": [
+            {
+              "密钥URI": "https://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/crypt.key?auth_key=***REDACTED***",
+              "URI类型": "绝对 URL（HTTP 密钥接口或文件）",
+              "加密方式": "AES-128",
+              "说明": "密钥地址仅记录结构与类型，敏感值已脱敏；不下载密钥内容"
+            }
+          ],
+          "分片数": 71,
+          "分片_URL_样例": [
+            "https://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70020.ts?auth_key=***REDACTED***",
+            "https://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70021.ts?auth_key=***REDACTED***",
+            "https://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70022.ts?auth_key=***REDACTED***",
+            "https://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70023.ts?auth_key=***REDACTED***"
+          ],
+          "分片_URL_为绝对地址": true,
+          "清单标记": [
+            "#EXT-X-VERSION:3",
+            "#EXT-X-MEDIA-SEQUENCE:0",
+            "#EXT-X-TARGETDURATION:10",
+            "#EXTINF:9.467,",
+            "#EXTINF:8.333,",
+            "#EXTINF:5.667,",
+            "#EXTINF:7.500,",
+            "#EXTINF:3.833,",
+            "#EXTINF:3.000,",
+            "#EXTINF:4.300,",
+            "#EXTINF:5.733,",
+            "#EXTINF:7.333,"
+          ],
+          "是否需要密钥解密": true
+        },
+        "动态签名与有效期": {
+          "是否存在动态参数": true,
+          "参数": [
+            {
+              "参数": "auth_key",
+              "类别": "有效期参数",
+              "值状态": "已脱敏（保留参数名与结构，不作为长期资料）"
+            },
+            {
+              "参数": "time",
+              "类别": "有效期参数",
+              "值状态": "仅记录结构"
+            }
+          ],
+          "说明": "依据跨站点通用的签名/时效参数名特征；不保存敏感认证值"
+        },
+        "触发动作": "未获取"
+      },
+      {
+        "播放地址": "https://hls.wobiuy.cn/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de9.m3u8?auth_key=***REDACTED***&v=3&time=0&via=51duanju",
+        "格式": "HLS-M3U8",
+        "method": "GET",
+        "status": 200,
+        "content_type": "text/plain",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "播放页_URL": "https://chengguodj.com/play/web-1021754236/3",
+        "对应剧集": {
+          "状态": "未获取",
+          "原因": "无实际操作关联与通用集数特征，不做猜测"
+        },
+        "必要请求头": {
+          "referer": "",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+        },
+        "播放清单内容样例": "#EXTM3U\n#EXT-X-WJ-T:-0\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-VERSION:3\n#EXT-X-KEY:METHOD=AES-128,URI=\"https://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/crypt.key?auth_key=***REDACTED***\",IV=0x5837da31b424c6f815eda2f9e54d45d3\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-TARGETDURATION:9\n#EXTINF:6.767,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de90.ts?auth_key=***REDACTED***\n#EXTINF:6.633,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de91.ts?auth_key=***REDACTED***\n#EXTINF:4.433,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de92.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de93.ts?auth_key=***REDACTED***\n#EXTINF:6.400,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de94.ts?auth_key=***REDACTED***\n#EXTINF:2.633,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de95.ts?auth_key=***REDACTED***\n#EXTINF:2.267,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de96.ts?auth_key=***REDACTED***\n#EXTINF:7.133,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de97.ts?auth_key=***REDACTED***\n#EXTINF:3.800,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de98.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de99.ts?auth_key=***REDACTED***\n#EXTINF:4.267,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de910.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de911.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de912.ts?auth_key=***REDACTED***\n#EXTINF:6.933,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de913.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de914.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de915.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de916.ts?auth_key=***REDACTED***\n#EXTINF:7.100,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de917.ts?auth_key=***REDACTED***\n#EXTINF:4.200,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de918.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de919.ts?auth_key=***REDACTED***\n#EXTINF:3.733,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de920.ts?auth_key=***REDACTED***\n#EXTINF:1.167,\nhttps://mts.hhjd.mobi/vi",
+        "M3U8_解析": {
+          "是否为主播放列表": false,
+          "变体线路数": 0,
+          "变体样例": [],
+          "密钥数量": 1,
+          "密钥记录": [
+            {
+              "密钥URI": "https://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/crypt.key?auth_key=***REDACTED***",
+              "URI类型": "绝对 URL（HTTP 密钥接口或文件）",
+              "加密方式": "AES-128",
+              "说明": "密钥地址仅记录结构与类型，敏感值已脱敏；不下载密钥内容"
+            }
+          ],
+          "分片数": 38,
+          "分片_URL_样例": [
+            "https://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de90.ts?auth_key=***REDACTED***",
+            "https://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de91.ts?auth_key=***REDACTED***",
+            "https://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de92.ts?auth_key=***REDACTED***",
+            "https://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de93.ts?auth_key=***REDACTED***"
+          ],
+          "分片_URL_为绝对地址": true,
+          "清单标记": [
+            "#EXT-X-VERSION:3",
+            "#EXT-X-MEDIA-SEQUENCE:0",
+            "#EXT-X-TARGETDURATION:9",
+            "#EXTINF:6.767,",
+            "#EXTINF:6.633,",
+            "#EXTINF:4.433,",
+            "#EXTINF:8.333,",
+            "#EXTINF:6.400,",
+            "#EXTINF:2.633,",
+            "#EXTINF:2.267,",
+            "#EXTINF:7.133,",
+            "#EXTINF:3.800,"
+          ],
+          "是否需要密钥解密": true
+        },
+        "动态签名与有效期": {
+          "是否存在动态参数": true,
+          "参数": [
+            {
+              "参数": "auth_key",
+              "类别": "有效期参数",
+              "值状态": "已脱敏（保留参数名与结构，不作为长期资料）"
+            },
+            {
+              "参数": "time",
+              "类别": "有效期参数",
+              "值状态": "仅记录结构"
+            }
+          ],
+          "说明": "依据跨站点通用的签名/时效参数名特征；不保存敏感认证值"
+        },
+        "触发动作": "未获取"
+      },
+      {
+        "播放地址": "https://hls.wobiuy.cn/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc.m3u8?auth_key=***REDACTED***&v=3&time=0&via=51duanju",
+        "格式": "HLS-M3U8",
+        "method": "GET",
+        "status": 200,
+        "content_type": "text/plain",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "播放页_URL": "https://chengguodj.com/play/web-1021754236/3",
+        "对应剧集": {
+          "状态": "未获取",
+          "原因": "无实际操作关联与通用集数特征，不做猜测"
+        },
+        "必要请求头": {
+          "referer": "",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+        },
+        "播放清单内容样例": "#EXTM3U\n#EXT-X-WJ-T:-0\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-VERSION:3\n#EXT-X-KEY:METHOD=AES-128,URI=\"https://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/crypt.key?auth_key=***REDACTED***\",IV=0xd795ab25842f806582d8ca72631f2133\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-TARGETDURATION:10\n#EXTINF:9.933,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc0.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc1.ts?auth_key=***REDACTED***\n#EXTINF:6.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc2.ts?auth_key=***REDACTED***\n#EXTINF:7.800,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc3.ts?auth_key=***REDACTED***\n#EXTINF:4.933,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc4.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc5.ts?auth_key=***REDACTED***\n#EXTINF:5.467,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc6.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc7.ts?auth_key=***REDACTED***\n#EXTINF:8.167,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc8.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc9.ts?auth_key=***REDACTED***\n#EXTINF:6.833,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc10.ts?auth_key=***REDACTED***\n#EXTINF:2.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc11.ts?auth_key=***REDACTED***\n#EXTINF:2.400,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc12.ts?auth_key=***REDACTED***\n#EXTINF:7.367,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc13.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc14.ts?auth_key=***REDACTED***\n#EXTINF:7.633,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc15.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc16.ts?auth_key=***REDACTED***\n#EXTINF:2.233,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc17.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc18.ts?auth_key=***REDACTED***\n#EXTINF:2.467,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc19.ts?auth_key=***REDACTED***\n#EXTINF:1.167,\nhttps://",
+        "M3U8_解析": {
+          "是否为主播放列表": false,
+          "变体线路数": 0,
+          "变体样例": [],
+          "密钥数量": 1,
+          "密钥记录": [
+            {
+              "密钥URI": "https://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/crypt.key?auth_key=***REDACTED***",
+              "URI类型": "绝对 URL（HTTP 密钥接口或文件）",
+              "加密方式": "AES-128",
+              "说明": "密钥地址仅记录结构与类型，敏感值已脱敏；不下载密钥内容"
+            }
+          ],
+          "分片数": 48,
+          "分片_URL_样例": [
+            "https://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc0.ts?auth_key=***REDACTED***",
+            "https://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc1.ts?auth_key=***REDACTED***",
+            "https://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc2.ts?auth_key=***REDACTED***",
+            "https://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc3.ts?auth_key=***REDACTED***"
+          ],
+          "分片_URL_为绝对地址": true,
+          "清单标记": [
+            "#EXT-X-VERSION:3",
+            "#EXT-X-MEDIA-SEQUENCE:0",
+            "#EXT-X-TARGETDURATION:10",
+            "#EXTINF:9.933,",
+            "#EXTINF:8.333,",
+            "#EXTINF:6.333,",
+            "#EXTINF:7.800,",
+            "#EXTINF:4.933,",
+            "#EXTINF:5.467,",
+            "#EXTINF:8.167,",
+            "#EXTINF:6.833,",
+            "#EXTINF:2.333,"
+          ],
+          "是否需要密钥解密": true
+        },
+        "动态签名与有效期": {
+          "是否存在动态参数": true,
+          "参数": [
+            {
+              "参数": "auth_key",
+              "类别": "有效期参数",
+              "值状态": "已脱敏（保留参数名与结构，不作为长期资料）"
+            },
+            {
+              "参数": "time",
+              "类别": "有效期参数",
+              "值状态": "仅记录结构"
+            }
+          ],
+          "说明": "依据跨站点通用的签名/时效参数名特征；不保存敏感认证值"
+        },
+        "触发动作": "未获取"
+      }
+    ],
+    "M3U8_密钥_URI_类型": [
+      {
+        "播放地址": "https://hls.wobiuy.cn/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a7002.m3u8?auth_key=***REDACTED***&v=3&time=0&via=51duanju",
+        "密钥URI类型": "绝对 URL（HTTP 密钥接口或文件）",
+        "加密方式": "AES-128",
+        "说明": "密钥地址仅记录结构与类型，敏感值已脱敏；不下载密钥内容"
+      },
+      {
+        "播放地址": "https://hls.wobiuy.cn/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de9.m3u8?auth_key=***REDACTED***&v=3&time=0&via=51duanju",
+        "密钥URI类型": "绝对 URL（HTTP 密钥接口或文件）",
+        "加密方式": "AES-128",
+        "说明": "密钥地址仅记录结构与类型，敏感值已脱敏；不下载密钥内容"
+      },
+      {
+        "播放地址": "https://hls.wobiuy.cn/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc.m3u8?auth_key=***REDACTED***&v=3&time=0&via=51duanju",
+        "密钥URI类型": "绝对 URL（HTTP 密钥接口或文件）",
+        "加密方式": "AES-128",
+        "说明": "密钥地址仅记录结构与类型，敏感值已脱敏；不下载密钥内容"
+      }
+    ],
+    "分片_URL_结构": [
+      {
+        "分片_URL_结构": "https://ts.zhixunkeji.xyz/videos5/{n}d1c4f3b6b{n}d{n}ba4c5a{n}/{n}d1c4f3b6b{n}d{n}ba4c5a{n}.ts?auth_key=***REDACTED***",
+        "分片数": 1,
+        "状态码分布": {
+          "200": 1
+        },
+        "样例": [
+          "https://ts.zhixunkeji.xyz/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70020.ts?auth_key=***REDACTED***"
+        ],
+        "说明": "重复分片折叠为结构 + 计数，不逐条保存、不下载内容"
+      },
+      {
+        "分片_URL_结构": "https://ts.zhixunkeji.xyz/videos5/4c1bcc2e8b0aabd8bb{n}f7fd{n}de9/4c1bcc2e8b0aabd8bb{n}f7fd{n}de{n}.ts?auth_key=***REDACTED***",
+        "分片数": 1,
+        "状态码分布": {
+          "200": 1
+        },
+        "样例": [
+          "https://ts.zhixunkeji.xyz/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de90.ts?auth_key=***REDACTED***"
+        ],
+        "说明": "重复分片折叠为结构 + 计数，不逐条保存、不下载内容"
+      },
+      {
+        "分片_URL_结构": "https://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb{n}f7fd{n}de9/4c1bcc2e8b0aabd8bb{n}f7fd{n}de{n}.ts?auth_key=***REDACTED***",
+        "分片数": 4,
+        "状态码分布": {
+          "200": 4
+        },
+        "样例": [
+          "https://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de90.ts?auth_key=***REDACTED***",
+          "https://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de91.ts?auth_key=***REDACTED***"
+        ],
+        "说明": "重复分片折叠为结构 + 计数，不逐条保存、不下载内容"
+      },
+      {
+        "分片_URL_结构": "https://tx-vv.doudou520.online/videos5/{n}d1c4f3b6b{n}d{n}ba4c5a{n}/{n}d1c4f3b6b{n}d{n}ba4c5a{n}.ts?auth_key=***REDACTED***",
+        "分片数": 1,
+        "状态码分布": {
+          "200": 1
+        },
+        "样例": [
+          "https://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70020.ts?auth_key=***REDACTED***"
+        ],
+        "说明": "重复分片折叠为结构 + 计数，不逐条保存、不下载内容"
+      },
+      {
+        "分片_URL_结构": "https://tx-vv.doudou520.online/videos5/{n}f{n}ab3a3bc3d{n}e8d{n}eab8a9bc/{n}f{n}ab3a3bc3d{n}e8d{n}eab8a9bc0.ts?auth_key=***REDACTED***",
+        "分片数": 1,
+        "状态码分布": {
+          "200": 1
+        },
+        "样例": [
+          "https://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc0.ts?auth_key=***REDACTED***"
+        ],
+        "说明": "重复分片折叠为结构 + 计数，不逐条保存、不下载内容"
+      }
+    ],
+    "视频编码与播放格式": {
+      "播放格式分布": {
+        "HLS-M3U8": 3
+      },
+      "编码与清晰度线索": [
+        "Content-Type: text/plain"
+      ],
+      "说明": "仅记录可识别的格式与编码标记，不推测无法识别的编码"
+    },
+    "Referer_限制": {
+      "媒体请求携带_Referer": false,
+      "Referer_样例": "未获取",
+      "Origin_样例": "未获取",
+      "是否疑似_Referer_限制": false,
+      "依据": "无 Referer 记录"
+    },
+    "动态签名机制": {
+      "是否存在动态签名": true,
+      "签名参数名": [
+        {
+          "参数": "auth_key",
+          "类别": "有效期参数"
+        },
+        {
+          "参数": "time",
+          "类别": "有效期参数"
+        }
+      ],
+      "生成过程": {
+        "状态": "未获取",
+        "原因": "已发现签名参数但未能在采集到的脚本中还原生成算法，不猜测"
+      },
+      "说明": "签名值一律脱敏，仅保留参数名与结构；不把临时签名地址当作固定播放地址"
+    },
+    "有效期": {
+      "是否发现有效期参数": true,
+      "参数": [
+        {
+          "位置": "播放地址",
+          "参数": "auth_key",
+          "值状态": "已脱敏（保留参数名与结构，不作为长期资料）"
+        },
+        {
+          "位置": "播放地址",
+          "参数": "time",
+          "值状态": "仅记录结构"
+        },
+        {
+          "位置": "播放地址",
+          "参数": "auth_key",
+          "值状态": "已脱敏（保留参数名与结构，不作为长期资料）"
+        },
+        {
+          "位置": "播放地址",
+          "参数": "time",
+          "值状态": "仅记录结构"
+        },
+        {
+          "位置": "播放地址",
+          "参数": "auth_key",
+          "值状态": "已脱敏（保留参数名与结构，不作为长期资料）"
+        },
+        {
+          "位置": "播放地址",
+          "参数": "time",
+          "值状态": "仅记录结构"
+        }
+      ],
+      "有效期数值": "未获取",
+      "原因": "有效期值为敏感/动态值已脱敏，不保存具体时长；需在实际调用时按接口返回处理",
+      "长期资料建议": "把播放地址视为临时结果，插件应每次通过播放地址接口重新获取"
+    },
+    "多线路播放机制": {
+      "是否存在多线路": false,
+      "线路线索": "未获取",
+      "说明": "依据通用线路字段名与 HLS 主播放列表变体识别"
+    },
+    "是否需要解密或解析接口响应": {
+      "是否需要解密或解析": true,
+      "线索": [
+        {
+          "类型": "HLS 密钥",
+          "依据": "播放清单含 #EXT-X-KEY 且 METHOD≠NONE",
+          "详情": [
+            {
+              "密钥URI": "https://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/crypt.key?auth_key=***REDACTED***",
+              "URI类型": "绝对 URL（HTTP 密钥接口或文件）",
+              "加密方式": "AES-128",
+              "说明": "密钥地址仅记录结构与类型，敏感值已脱敏；不下载密钥内容"
+            }
+          ]
+        },
+        {
+          "类型": "HLS 密钥",
+          "依据": "播放清单含 #EXT-X-KEY 且 METHOD≠NONE",
+          "详情": [
+            {
+              "密钥URI": "https://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/crypt.key?auth_key=***REDACTED***",
+              "URI类型": "绝对 URL（HTTP 密钥接口或文件）",
+              "加密方式": "AES-128",
+              "说明": "密钥地址仅记录结构与类型，敏感值已脱敏；不下载密钥内容"
+            }
+          ]
+        },
+        {
+          "类型": "HLS 密钥",
+          "依据": "播放清单含 #EXT-X-KEY 且 METHOD≠NONE",
+          "详情": [
+            {
+              "密钥URI": "https://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/crypt.key?auth_key=***REDACTED***",
+              "URI类型": "绝对 URL（HTTP 密钥接口或文件）",
+              "加密方式": "AES-128",
+              "说明": "密钥地址仅记录结构与类型，敏感值已脱敏；不下载密钥内容"
+            }
+          ]
+        },
+        {
+          "类型": "接口响应疑似加密",
+          "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+          "接口": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/episodes/1",
+          "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+        },
+        {
+          "类型": "接口响应疑似加密",
+          "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+          "接口": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/episodes/2",
+          "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+        },
+        {
+          "类型": "接口响应疑似加密",
+          "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+          "接口": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/episodes/3",
+          "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+        },
+        {
+          "类型": "接口响应疑似加密",
+          "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+          "接口": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/episodes/2",
+          "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+        },
+        {
+          "类型": "接口响应疑似加密",
+          "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+          "接口": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/episodes/4",
+          "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+        },
+        {
+          "类型": "接口响应疑似加密",
+          "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+          "接口": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236",
+          "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+        },
+        {
+          "类型": "接口响应疑似加密",
+          "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+          "接口": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/comments?page=1&page_size=20&episode_number=1",
+          "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+        },
+        {
+          "类型": "接口响应疑似加密",
+          "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+          "接口": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/comments?page=1&page_size=20&episode_number=1",
+          "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+        },
+        {
+          "类型": "接口响应疑似加密",
+          "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+          "接口": "https://api2.chengguodj.com/api/v1/dramas?page=1&sort=hot",
+          "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+        }
+      ],
+      "相关脚本": "未获取",
+      "还原状态": "未还原完整算法，需结合 technical.json 的关键 JS 与函数分析；不猜测"
+    },
+    "每一集与播放地址对应关系": {
+      "状态": "未获取",
+      "原因": "未建立集数与播放地址的可靠关联"
+    },
+    "播放验证结果": {
+      "是否实际点击播放/切换剧集": true,
+      "已验证集数": [],
+      "不同集是否得到不同播放地址": false,
+      "1_2_3集分别验证": false,
+      "结论": "仅获取到播放地址，未验证不同剧集对应关系",
+      "说明": "仅按实际操作窗口内的浏览器原生请求判定，不因存在单个 M3U8 即判定完成"
+    },
+    "播放失败信息": {
+      "状态": "未获取",
+      "原因": "未观察到播放相关失败请求"
+    },
+    "操作触发的请求链": [
+      {
+        "动作ID": "act-0001",
+        "类型": "play",
+        "说明": "触发播放: 立即播放",
+        "期望": "播放地址接口、播放清单与媒体分片",
+        "产生请求": [
+          {
+            "id": "req-000050",
+            "url": "https://pic.utukdp.cn/upload_01/upload/20261217/2026121711323754274.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000051",
+            "url": "https://pic.utukdp.cn/upload_01/upload/20261208/2026120810295151792.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000052",
+            "url": "https://pic.utukdp.cn/upload_01/upload/20261217/2026121711345540705.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000053",
+            "url": "https://pic.utukdp.cn/upload_01/upload/20261217/2026121711323384751.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000054",
+            "url": "https://pic.utukdp.cn/upload_01/upload/20261216/2026121615501893225.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000055",
+            "url": "https://pic.utukdp.cn/upload_01/cover/20261109/2026110916445542305.jpeg",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000056",
+            "url": "https://pic.utukdp.cn/upload_01/upload/20261217/2026121711314191762.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000057",
+            "url": "https://pic.utukdp.cn/upload_01/upload/20261214/2026121411574297069.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000058",
+            "url": "https://pic.utukdp.cn/upload_01/upload/20261217/2026121711361616188.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000059",
+            "url": "https://pic.utukdp.cn/upload_01/upload/20261217/2026121711334368895.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000060",
+            "url": "https://pic.utukdp.cn/upload_01/upload/20261217/2026121711333775892.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000061",
+            "url": "https://pic.utukdp.cn/upload_01/upload/20261217/2026121711313385086.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000062",
+            "url": "https://pic.utukdp.cn/upload_01/upload/20261217/2026121711302989784.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000063",
+            "url": "https://pic.utukdp.cn/upload_01/upload/20261217/2026121711362218807.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000064",
+            "url": "https://pic.utukdp.cn/upload_01/upload/20261216/2026121617201752669.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000065",
+            "url": "https://pic.utukdp.cn/upload_01/upload/20261217/2026121711345933134.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000066",
+            "url": "https://pic.utukdp.cn/upload_01/cover/20261127/2026112703245152469.jpeg",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000067",
+            "url": "https://chengguodj.com/_nuxt/20261219_035514/DVmoU_sZ.js",
+            "category": "script",
+            "status": 200
+          },
+          {
+            "id": "req-000068",
+            "url": "https://chengguodj.com/_nuxt/20261219_035514/DBRqTlU6.js",
+            "category": "script",
+            "status": 200
+          },
+          {
+            "id": "req-000069",
+            "url": "https://chengguodj.com/_nuxt/20261219_035514/DuDn51ej.js",
+            "category": "script",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "动作ID": "act-0002",
+        "类型": "play",
+        "说明": "触发播放: 立即播放",
+        "期望": "播放地址接口、播放清单与媒体分片",
+        "产生请求": [
+          {
+            "id": "req-000107",
+            "url": "https://mc.yandex.com/clmap/113211529?page-url=https%3A%2F%2Fchengguodj.com%2F&pointer-click=rn%3A634412603%3Ax%3A-45309%3Ay%3A-1004870%3At%3A41%3Ap%3AW%3BAA2%C2%84AA1A%C2%89AA1%3AX%3A0%3AY%3A100&hidv",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000118",
+            "url": "blob:https://chengguodj.com/36e56124-a3c2-437d-856f-db0046678a0d",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000119",
+            "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/episodes/1",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000120",
+            "url": "https://mc.yandex.com/metrika/match.html",
+            "category": "document",
+            "status": 200
+          },
+          {
+            "id": "req-000121",
+            "url": "blob:https://chengguodj.com/e4f4111d-4803-4139-8442-c34f70bb56c1",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000122",
+            "url": "blob:https://chengguodj.com/eee4ae5f-2be1-4529-9179-18e5f63ff62f",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000123",
+            "url": "https://mc.yandex.com/sync_cookie_image_check?scid=04681cf0-fec5-4e7a-8ab1-2b9fc8a05300&cid=113211529",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000124",
+            "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-DCX5P6SVKV&gtm=45je6cg1v9263666224za200zd9263666224xf1&_p=1797754747574&gcd=13l3l3l3l1l1&npa=0&dma=0&ecid=1388570070&_eu=AEAAAEQ&ae=a&cid=166550236",
+            "category": "api",
+            "status": 204
+          },
+          {
+            "id": "req-000125",
+            "url": "blob:https://chengguodj.com/b116bc6e-fadf-4ab7-95e2-50ea12ac9131",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000126",
+            "url": "blob:https://chengguodj.com/a424b438-a680-49a0-bfc3-1d5a3c346c31",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000127",
+            "url": "blob:https://chengguodj.com/96903779-a255-4c6a-ae01-a3f9d2531776",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000128",
+            "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000129",
+            "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/comments?page=1&page_size=20&episode_number=1",
+            "category": "api",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "动作ID": "act-0003",
+        "类型": "play",
+        "说明": "触发播放: 立即播放",
+        "期望": "播放地址接口、播放清单与媒体分片",
+        "产生请求": [
+          {
+            "id": "req-000141",
+            "url": "blob:https://chengguodj.com/d19a956c-807b-46f7-8be7-b2b2fb3fc3fd",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000142",
+            "url": "https://mc.yandex.com/watch/113211529?wmode=7&page-url=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F1&charset=utf-8&uah=chu%0A%22Microsoft+Edge%22%3Bv%3D%22159%22%2C%22Not%2FA%29Brand%22%3Bv",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000143",
+            "url": "blob:https://chengguodj.com/f529d610-7a60-45c9-befc-644dd89bc697",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000144",
+            "url": "blob:https://chengguodj.com/80096602-e08c-4b79-839e-65e4361d6025",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000145",
+            "url": "blob:https://chengguodj.com/725c23b6-cce1-4c7d-9451-60755d4b4892",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000146",
+            "url": "blob:https://chengguodj.com/c1dfa20f-e1d1-4616-a7c6-e83d43e44114",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000147",
+            "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/comments?page=1&page_size=20&episode_number=1",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000148",
+            "url": "https://mc.yandex.com/clmap/113211529?page-url=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F1&pointer-click=rn%3A816822807%3Ax%3A-45309%3Ay%3A-1004870%3At%3A59%3Ap%3A%3BAA2%C2%84AA1A%C2%89AA",
+            "category": "api",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "动作ID": "act-0004",
+        "类型": "pagination",
+        "说明": "点击下一页: 更多",
+        "期望": "分页参数与下一页请求",
+        "产生请求": [
+          {
+            "id": "req-000149",
+            "url": "https://mc.yandex.com/clmap/113211529?page-url=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F1&pointer-click=rn%3A181785599%3Ax%3A-2680792%3Ay%3A-1198745%3At%3A73%3Ap%3A%3BA%C2%841%C2%89A1A%C",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000150",
+            "url": "https://chengguodj.com/_nuxt/20261219_035514/BDnZ7582.js",
+            "category": "script",
+            "status": 200
+          },
+          {
+            "id": "req-000156",
+            "url": "https://chengguodj.com/icons.svg?v=3",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000157",
+            "url": "https://chengguodj.com/images/shared/icon-back.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000158",
+            "url": "https://chengguodj.com/_img/aHR0cHM6Ly9waWMudXR1a2RwLmNuL3VwbG9hZF8wMS91cGxvYWQvMjAyNjEyMTAvMjAyNjEyMTAxODE3MjE5MDU2Ni5wbmc.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000159",
+            "url": "https://chengguodj.com/images/shared/icon-play.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000160",
+            "url": "https://chengguodj.com/images/feed/icon-side-follow.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000161",
+            "url": "https://chengguodj.com/images/feed/icon-side-like.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000162",
+            "url": "https://chengguodj.com/images/feed/icon-side-comment.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000163",
+            "url": "https://chengguodj.com/images/feed/icon-side-share.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000164",
+            "url": "https://chengguodj.com/images/play/icon-chevron-right.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000165",
+            "url": "https://chengguodj.com/images/play/icon-volume-on.svg",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000166",
+            "url": "https://chengguodj.com/images/feed/full.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000167",
+            "url": "https://chengguodj.com/images/play/icon-side-follow.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000168",
+            "url": "https://chengguodj.com/images/play/icon-side-like.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000169",
+            "url": "https://chengguodj.com/images/play/icon-side-comment.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000170",
+            "url": "https://chengguodj.com/images/play/icon-side-share.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000171",
+            "url": "https://chengguodj.com/images/play/icon-heat.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000172",
+            "url": "https://chengguodj.com/_nuxt/20261219_035514/BsbqMBRB.js",
+            "category": "script",
+            "status": 200
+          },
+          {
+            "id": "req-000173",
+            "url": "https://api2.chengguodj.com/api/v1/visitors/session",
+            "category": "api",
+            "status": 201
+          }
+        ]
+      },
+      {
+        "动作ID": "act-0005",
+        "类型": "episode",
+        "说明": "切换剧集: 2",
+        "期望": "该集对应的播放地址接口与 M3U8/MP4 请求",
+        "产生请求": [
+          {
+            "id": "req-000180",
+            "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/episodes/2",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000181",
+            "url": "blob:https://chengguodj.com/79c88067-90c2-45ae-993a-d922e0057949",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000182",
+            "url": "blob:https://chengguodj.com/73f4c06b-bf00-4ebf-b8dc-344363b9dce8",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000183",
+            "url": "blob:https://chengguodj.com/c10e8272-f850-4de7-a7e5-b068d9ecf54a",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000184",
+            "url": "blob:https://chengguodj.com/43c1b093-b311-4d20-b825-6f23ed446e49",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000185",
+            "url": "blob:https://chengguodj.com/c1d148d0-9097-42b5-85f2-8596856a180d",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000186",
+            "url": "blob:https://chengguodj.com/e59e3669-5048-4abd-b121-bbe051229d1b",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000187",
+            "url": "https://mc.yandex.com/watch/113211529?wmode=7&page-url=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F2&page-ref=https%3A%2F%2Fchengguodj.com%2Fbrowse&charset=utf-8&uah=chu%0A%22Microsoft+Edge",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000188",
+            "url": "https://mc.yandex.com/watch/113211529?wmode=7&page-url=https%3A%2F%2Fchengguodj.com%2Fbrowse&page-ref=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F1&charset=utf-8&uah=chu%0A%22Microsoft+Edge",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000189",
+            "url": "blob:https://chengguodj.com/6006c6b4-b50e-4529-994e-90d9dc120126",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000190",
+            "url": "blob:https://chengguodj.com/ec5ad675-8d6b-436f-8f2a-00a3ee76d84f",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000191",
+            "url": "blob:https://chengguodj.com/80d850da-258f-4bef-95b0-af4400dd3521",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000192",
+            "url": "blob:https://chengguodj.com/60dcab28-91a8-4893-b10c-d365c33a9bef",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000193",
+            "url": "blob:https://chengguodj.com/236f87e1-c948-49ec-92b4-5e4bccdd0987",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000194",
+            "url": "https://mc.yandex.com/clmap/113211529?page-url=https%3A%2F%2Fchengguodj.com%2Fbrowse&pointer-click=rn%3A429103734%3Ax%3A-1484095%3Ay%3A-353161%3At%3A89%3Ap%3A%3BAA%7DAA%C2%89A1A%C2%89AA1%3AX%3A0%3AY%3",
+            "category": "api",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "动作ID": "act-0006",
+        "类型": "episode",
+        "说明": "切换剧集: 1",
+        "期望": "该集对应的播放地址接口与 M3U8/MP4 请求",
+        "产生请求": [
+          {
+            "id": "req-000239",
+            "url": "https://mc.yandex.com/clmap/113211529?page-url=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F2&pointer-click=rn%3A833648706%3Ax%3A-1378966%3Ay%3A-353161%3At%3A177%3Ap%3A%3BAA%7DAA%C2%89A1A%C2",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000241",
+            "url": "https://mc.yandex.com/sync_cookie_image_check?scid=3f852ddc-3301-9ac1-a660-5b75cad6f037&cid=113211529",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000242",
+            "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000243",
+            "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/comments?page=1&page_size=20&episode_number=1",
+            "category": "api",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "动作ID": "act-0007",
+        "类型": "episode",
+        "说明": "切换剧集: 1",
+        "期望": "该集对应的播放地址接口与 M3U8/MP4 请求",
+        "产生请求": [
+          {
+            "id": "req-000245",
+            "url": "https://mc.yandex.com/watch/113211529?wmode=7&page-url=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F1&page-ref=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F2&charset=utf-8&uah=chu%",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000246",
+            "url": "blob:https://chengguodj.com/83299084-5dfd-4e94-9c6c-d8fd583f4a48",
+            "category": "script",
+            "status": 200
+          },
+          {
+            "id": "req-000247",
+            "url": "https://chengguodj.com/js/tjtag.3.4.5.js",
+            "category": "script",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "动作ID": "act-0008",
+        "类型": "episode",
+        "说明": "切换剧集: 3",
+        "期望": "该集对应的播放地址接口与 M3U8/MP4 请求",
+        "产生请求": [
+          {
+            "id": "req-000248",
+            "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/episodes/3",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000249",
+            "url": "https://mc.yandex.com/sync_cookie_image_check?scid=11d423e2-702e-9025-8768-7af6075ead5a&cid=113211529",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000250",
+            "url": "https://mc.yandex.ru/sync_cookie_image_start_secondary?cid=113211529&redirect_domain=mc.yandex.com&scid=f8a2441a-d814-bd75-98fc-447e60097136&token=***REDACTED***",
+            "category": "image",
+            "status": 302
+          },
+          {
+            "id": "req-000251",
+            "url": "https://mc.yandex.com/clmap/113211529?page-url=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F1&pointer-click=rn%3A234224571%3Ax%3A-1389889%3Ay%3A-353161%3At%3A190%3Ap%3A%3BAA%7DAA%C2%89A1A%C2",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000252",
+            "url": "https://mc.yandex.com/clmap/113211529?page-url=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F1&pointer-click=rn%3A402672664%3Ax%3A-1567379%3Ay%3A-353161%3At%3A204%3Ap%3A%3B1AA%7DAA%C2%89A1A%C",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000253",
+            "url": "https://api2.chengguodj.com/api/v1/channels/yuanchuang?page=1",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000254",
+            "url": "https://mc.yandex.com/sync_cookie_image_decide_secondary?cid=113211529&scid=f8a2441a-d814-bd75-98fc-447e60097136&token=***REDACTED***",
+            "category": "image",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "动作ID": "act-0009",
+        "类型": "episode",
+        "说明": "切换剧集: 1",
+        "期望": "该集对应的播放地址接口与 M3U8/MP4 请求",
+        "产生请求": [
+          {
+            "id": "req-000265",
+            "url": "https://mc.yandex.com/clmap/113211529?page-url=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F3&pointer-click=rn%3A142286906%3Ax%3A-1378966%3Ay%3A-353161%3At%3A262%3Ap%3A%3BAA%7DAA%C2%89A1A%C2",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000267",
+            "url": "https://mc.yandex.com/sync_cookie_image_check?scid=d323b879-14b0-04a5-d9d2-b70289411758&cid=113211529",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000269",
+            "url": "https://pic.utukdp.cn/upload_01/upload/20261208/2026120810553171918.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000270",
+            "url": "https://pic.utukdp.cn/upload_01/upload/20261217/2026121720150498885.png",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000271",
+            "url": "https://pic.utukdp.cn/upload_01/upload/20261120/2026112017015828696.jpeg",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000274",
+            "url": "https://pic.utukdp.cn/upload_01/upload/20261217/2026121721460829665.jpeg",
+            "category": "image",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "动作ID": "act-0010",
+        "类型": "episode",
+        "说明": "切换剧集: 2",
+        "期望": "该集对应的播放地址接口与 M3U8/MP4 请求",
+        "产生请求": [
+          {
+            "id": "req-000277",
+            "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236",
+            "category": "api",
+            "status": null
+          },
+          {
+            "id": "req-000278",
+            "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/comments?page=1&page_size=20&episode_number=1",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000279",
+            "url": "https://mc.yandex.com/watch/113211529?wmode=7&page-url=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F2&page-ref=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F1&charset=utf-8&uah=chu%",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000280",
+            "url": "https://mc.yandex.com/watch/113211529?wmode=7&page-url=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F1&page-ref=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F3&charset=utf-8&uah=chu%",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000281",
+            "url": "blob:https://chengguodj.com/6cdf8036-3920-4e3f-96dc-206591de854f",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000282",
+            "url": "blob:https://chengguodj.com/0cfe5299-f711-4c78-9bc8-3d7d0dec16a4",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000283",
+            "url": "blob:https://chengguodj.com/32c89def-4f93-4c65-a84e-cef92ad4bcf8",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000284",
+            "url": "blob:https://chengguodj.com/352a9794-9ea0-436e-b9d0-a1522b820921",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000285",
+            "url": "blob:https://chengguodj.com/5cb28d85-c28b-41a1-b6de-a3f48a0572fe",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000286",
+            "url": "https://mc.yandex.com/clmap/113211529?page-url=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F1&pointer-click=rn%3A640492696%3Ax%3A-1473173%3Ay%3A-353161%3At%3A276%3Ap%3A%3B1AA%7DAA%C2%89A1A%C",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000287",
+            "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000288",
+            "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/comments?page=1&page_size=20&episode_number=2",
+            "category": "api",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "动作ID": "act-0011",
+        "类型": "episode",
+        "说明": "切换剧集: 3",
+        "期望": "该集对应的播放地址接口与 M3U8/MP4 请求",
+        "产生请求": [
+          {
+            "id": "req-000297",
+            "url": "https://mc.yandex.com/clmap/113211529?page-url=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F2&pointer-click=rn%3A845389574%3Ax%3A-1567379%3Ay%3A-353161%3At%3A305%3Ap%3A%3B1AA%7DAA%C2%89A1A%C",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000301",
+            "url": "https://mc.yandex.com/sync_cookie_image_check?scid=e4979740-caac-bfb8-85ca-aa2021cc6abe&cid=113211529",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000310",
+            "url": "blob:https://chengguodj.com/86d98e54-1c13-4d79-a9b3-c417f56e7554",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000311",
+            "url": "blob:https://chengguodj.com/4393d7cc-ae71-4ab9-a574-e9c2e04d0056",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000312",
+            "url": "blob:https://chengguodj.com/365937e6-bc28-44be-b884-d200dd8b88d9",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000313",
+            "url": "blob:https://chengguodj.com/da6955f3-0b87-4bee-a722-88befdd2f3a9",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000314",
+            "url": "blob:https://chengguodj.com/5b943c62-8c36-47ea-867a-33d658ccce6b",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000315",
+            "url": "blob:https://chengguodj.com/feddf4fb-c87f-426b-be81-1843611743ff",
+            "category": "image",
+            "status": 200
+          },
+          {
+            "id": "req-000316",
+            "url": "blob:https://chengguodj.com/d27d4368-2f98-4f86-89ac-b8a97fcb415f",
+            "category": "image",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "动作ID": "act-0012",
+        "类型": "episode",
+        "说明": "切换剧集: 3",
+        "期望": "该集对应的播放地址接口与 M3U8/MP4 请求",
+        "产生请求": [
+          {
+            "id": "req-000317",
+            "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-DCX5P6SVKV&gtm=45je6cg1v9263666224za200zd9263666224xf1&_p=1797754747574&gcd=13l3l3l3l1l1&npa=0&dma=0&ecid=1388570070&_eu=AEAAAEQ&ae=a&cid=166550236",
+            "category": "api",
+            "status": 204
+          },
+          {
+            "id": "req-000318",
+            "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000319",
+            "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/comments?page=1&page_size=20&episode_number=3",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000320",
+            "url": "https://mc.yandex.com/watch/113211529?wmode=7&page-url=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F3&page-ref=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F2&charset=utf-8&uah=chu%",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000321",
+            "url": "https://mc.yandex.com/clmap/113211529?page-url=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F3&pointer-click=rn%3A427605467%3Ax%3A-1567379%3Ay%3A-353161%3At%3A322%3Ap%3A%3B1AA%7DAA%C2%89A1A%C",
+            "category": "api",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "动作ID": "act-0013",
+        "类型": "pagination",
+        "说明": "点击下一页: 下载APP观看更多精彩内容",
+        "期望": "分页参数与下一页请求",
+        "产生请求": [
+          {
+            "id": "req-000322",
+            "url": "https://a32.cnbrsags.cc/",
+            "category": "document",
+            "status": 200
+          },
+          {
+            "id": "req-000323",
+            "url": "https://mc.yandex.com/clmap/113211529?page-url=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F3&pointer-click=rn%3A411230900%3Ax%3A-334264%3Ay%3A-704502%3At%3A334%3Ap%3A%3F4A1AA1A%C2%89A1A%C2%",
+            "category": "api",
+            "status": 200
+          },
+          {
+            "id": "req-000324",
+            "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/comments?page=1&page_size=20&episode_number=3",
+            "category": "api",
+            "status": 200
+          }
+        ]
+      }
+    ]
+  },
+  "播放页面": [
+    {
+      "URL": "https://chengguodj.com/play/web-1021754236/1",
+      "来源": "剧集项链接（实际操作目标）",
+      "集数": 1
+    },
+    {
+      "URL": "https://chengguodj.com/play/web-1021754236/2",
+      "来源": "剧集项链接（实际操作目标）",
+      "集数": 2
+    },
+    {
+      "URL": "https://chengguodj.com/play/web-1021754236/3",
+      "来源": "剧集项链接（实际操作目标）",
+      "集数": 3
+    }
+  ],
+  "M3U8_内容样例": [
+    "#EXTM3U\n#EXT-X-WJ-T:-0\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-VERSION:3\n#EXT-X-KEY:METHOD=AES-128,URI=\"https://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/crypt.key?auth_key=***REDACTED***\",IV=0xf4412c3e3e0e8676f797fdc1c512d7fa\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-TARGETDURATION:10\n#EXTINF:9.467,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70020.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70021.ts?auth_key=***REDACTED***\n#EXTINF:5.667,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70022.ts?auth_key=***REDACTED***\n#EXTINF:7.500,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70023.ts?auth_key=***REDACTED***\n#EXTINF:3.833,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70024.ts?auth_key=***REDACTED***\n#EXTINF:3.000,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70025.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70026.ts?auth_key=***REDACTED***\n#EXTINF:4.300,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70027.ts?auth_key=***REDACTED***\n#EXTINF:5.733,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70028.ts?auth_key=***REDACTED***\n#EXTINF:7.333,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70029.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700210.ts?auth_key=***REDACTED***\n#EXTINF:2.133,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700211.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700212.ts?auth_key=***REDACTED***\n#EXTINF:3.933,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700213.ts?auth_key=***REDACTED***\n#EXTINF:6.633,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700214.ts?auth_key=***REDACTED***\n#EXTINF:3.933,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700215.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700216.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700217.ts?auth_key=***REDACTED***\n#EXTINF:3.400,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700218.ts?auth_key=***REDACTED***\n#EXTINF:3.967,\nhttps://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a700219.ts?auth_key=***REDACTED***\n#EXTINF:8.033,\nhttps://",
+    "#EXTM3U\n#EXT-X-WJ-T:-0\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-VERSION:3\n#EXT-X-KEY:METHOD=AES-128,URI=\"https://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/crypt.key?auth_key=***REDACTED***\",IV=0x5837da31b424c6f815eda2f9e54d45d3\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-TARGETDURATION:9\n#EXTINF:6.767,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de90.ts?auth_key=***REDACTED***\n#EXTINF:6.633,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de91.ts?auth_key=***REDACTED***\n#EXTINF:4.433,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de92.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de93.ts?auth_key=***REDACTED***\n#EXTINF:6.400,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de94.ts?auth_key=***REDACTED***\n#EXTINF:2.633,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de95.ts?auth_key=***REDACTED***\n#EXTINF:2.267,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de96.ts?auth_key=***REDACTED***\n#EXTINF:7.133,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de97.ts?auth_key=***REDACTED***\n#EXTINF:3.800,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de98.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de99.ts?auth_key=***REDACTED***\n#EXTINF:4.267,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de910.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de911.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de912.ts?auth_key=***REDACTED***\n#EXTINF:6.933,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de913.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de914.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de915.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de916.ts?auth_key=***REDACTED***\n#EXTINF:7.100,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de917.ts?auth_key=***REDACTED***\n#EXTINF:4.200,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de918.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de919.ts?auth_key=***REDACTED***\n#EXTINF:3.733,\nhttps://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de920.ts?auth_key=***REDACTED***\n#EXTINF:1.167,\nhttps://mts.hhjd.mobi/vi",
+    "#EXTM3U\n#EXT-X-WJ-T:-0\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-VERSION:3\n#EXT-X-KEY:METHOD=AES-128,URI=\"https://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/crypt.key?auth_key=***REDACTED***\",IV=0xd795ab25842f806582d8ca72631f2133\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-TARGETDURATION:10\n#EXTINF:9.933,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc0.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc1.ts?auth_key=***REDACTED***\n#EXTINF:6.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc2.ts?auth_key=***REDACTED***\n#EXTINF:7.800,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc3.ts?auth_key=***REDACTED***\n#EXTINF:4.933,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc4.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc5.ts?auth_key=***REDACTED***\n#EXTINF:5.467,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc6.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc7.ts?auth_key=***REDACTED***\n#EXTINF:8.167,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc8.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc9.ts?auth_key=***REDACTED***\n#EXTINF:6.833,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc10.ts?auth_key=***REDACTED***\n#EXTINF:2.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc11.ts?auth_key=***REDACTED***\n#EXTINF:2.400,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc12.ts?auth_key=***REDACTED***\n#EXTINF:7.367,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc13.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc14.ts?auth_key=***REDACTED***\n#EXTINF:7.633,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc15.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc16.ts?auth_key=***REDACTED***\n#EXTINF:2.233,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc17.ts?auth_key=***REDACTED***\n#EXTINF:8.333,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc18.ts?auth_key=***REDACTED***\n#EXTINF:2.467,\nhttps://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc19.ts?auth_key=***REDACTED***\n#EXTINF:1.167,\nhttps://"
+  ],
+  "密钥_URI_类型": [
+    {
+      "播放地址": "https://hls.wobiuy.cn/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a7002.m3u8?auth_key=***REDACTED***&v=3&time=0&via=51duanju",
+      "密钥URI类型": "绝对 URL（HTTP 密钥接口或文件）",
+      "加密方式": "AES-128",
+      "说明": "密钥地址仅记录结构与类型，敏感值已脱敏；不下载密钥内容"
+    },
+    {
+      "播放地址": "https://hls.wobiuy.cn/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de9.m3u8?auth_key=***REDACTED***&v=3&time=0&via=51duanju",
+      "密钥URI类型": "绝对 URL（HTTP 密钥接口或文件）",
+      "加密方式": "AES-128",
+      "说明": "密钥地址仅记录结构与类型，敏感值已脱敏；不下载密钥内容"
+    },
+    {
+      "播放地址": "https://hls.wobiuy.cn/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc.m3u8?auth_key=***REDACTED***&v=3&time=0&via=51duanju",
+      "密钥URI类型": "绝对 URL（HTTP 密钥接口或文件）",
+      "加密方式": "AES-128",
+      "说明": "密钥地址仅记录结构与类型，敏感值已脱敏；不下载密钥内容"
+    }
+  ],
+  "分片_URL_结构": [
+    {
+      "分片_URL_结构": "https://ts.zhixunkeji.xyz/videos5/{n}d1c4f3b6b{n}d{n}ba4c5a{n}/{n}d1c4f3b6b{n}d{n}ba4c5a{n}.ts?auth_key=***REDACTED***",
+      "分片数": 1,
+      "状态码分布": {
+        "200": 1
+      },
+      "样例": [
+        "https://ts.zhixunkeji.xyz/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70020.ts?auth_key=***REDACTED***"
+      ],
+      "说明": "重复分片折叠为结构 + 计数，不逐条保存、不下载内容"
+    },
+    {
+      "分片_URL_结构": "https://ts.zhixunkeji.xyz/videos5/4c1bcc2e8b0aabd8bb{n}f7fd{n}de9/4c1bcc2e8b0aabd8bb{n}f7fd{n}de{n}.ts?auth_key=***REDACTED***",
+      "分片数": 1,
+      "状态码分布": {
+        "200": 1
+      },
+      "样例": [
+        "https://ts.zhixunkeji.xyz/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de90.ts?auth_key=***REDACTED***"
+      ],
+      "说明": "重复分片折叠为结构 + 计数，不逐条保存、不下载内容"
+    },
+    {
+      "分片_URL_结构": "https://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb{n}f7fd{n}de9/4c1bcc2e8b0aabd8bb{n}f7fd{n}de{n}.ts?auth_key=***REDACTED***",
+      "分片数": 4,
+      "状态码分布": {
+        "200": 4
+      },
+      "样例": [
+        "https://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de90.ts?auth_key=***REDACTED***",
+        "https://mts.hhjd.mobi/videos5/4c1bcc2e8b0aabd8bb5321f7fd445de9/4c1bcc2e8b0aabd8bb5321f7fd445de91.ts?auth_key=***REDACTED***"
+      ],
+      "说明": "重复分片折叠为结构 + 计数，不逐条保存、不下载内容"
+    },
+    {
+      "分片_URL_结构": "https://tx-vv.doudou520.online/videos5/{n}d1c4f3b6b{n}d{n}ba4c5a{n}/{n}d1c4f3b6b{n}d{n}ba4c5a{n}.ts?auth_key=***REDACTED***",
+      "分片数": 1,
+      "状态码分布": {
+        "200": 1
+      },
+      "样例": [
+        "https://tx-vv.doudou520.online/videos5/017804d1c4f3b6b361d170ba4c5a7002/017804d1c4f3b6b361d170ba4c5a70020.ts?auth_key=***REDACTED***"
+      ],
+      "说明": "重复分片折叠为结构 + 计数，不逐条保存、不下载内容"
+    },
+    {
+      "分片_URL_结构": "https://tx-vv.doudou520.online/videos5/{n}f{n}ab3a3bc3d{n}e8d{n}eab8a9bc/{n}f{n}ab3a3bc3d{n}e8d{n}eab8a9bc0.ts?auth_key=***REDACTED***",
+      "分片数": 1,
+      "状态码分布": {
+        "200": 1
+      },
+      "样例": [
+        "https://tx-vv.doudou520.online/videos5/187f0477ab3a3bc3d19e8d64eab8a9bc/187f0477ab3a3bc3d19e8d64eab8a9bc0.ts?auth_key=***REDACTED***"
+      ],
+      "说明": "重复分片折叠为结构 + 计数，不逐条保存、不下载内容"
+    }
+  ],
+  "必要请求头": [
+    {
+      "referer": "",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+    },
+    {
+      "referer": "",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+    },
+    {
+      "referer": "",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+    }
+  ],
+  "动态签名机制": {
+    "是否存在动态签名": true,
+    "签名参数名": [
+      {
+        "参数": "auth_key",
+        "类别": "有效期参数"
+      },
+      {
+        "参数": "time",
+        "类别": "有效期参数"
+      }
+    ],
+    "生成过程": {
+      "状态": "未获取",
+      "原因": "已发现签名参数但未能在采集到的脚本中还原生成算法，不猜测"
+    },
+    "说明": "签名值一律脱敏，仅保留参数名与结构；不把临时签名地址当作固定播放地址"
+  },
+  "有效期": {
+    "是否发现有效期参数": true,
+    "参数": [
+      {
+        "位置": "播放地址",
+        "参数": "auth_key",
+        "值状态": "已脱敏（保留参数名与结构，不作为长期资料）"
+      },
+      {
+        "位置": "播放地址",
+        "参数": "time",
+        "值状态": "仅记录结构"
+      },
+      {
+        "位置": "播放地址",
+        "参数": "auth_key",
+        "值状态": "已脱敏（保留参数名与结构，不作为长期资料）"
+      },
+      {
+        "位置": "播放地址",
+        "参数": "time",
+        "值状态": "仅记录结构"
+      },
+      {
+        "位置": "播放地址",
+        "参数": "auth_key",
+        "值状态": "已脱敏（保留参数名与结构，不作为长期资料）"
+      },
+      {
+        "位置": "播放地址",
+        "参数": "time",
+        "值状态": "仅记录结构"
+      }
+    ],
+    "有效期数值": "未获取",
+    "原因": "有效期值为敏感/动态值已脱敏，不保存具体时长；需在实际调用时按接口返回处理",
+    "长期资料建议": "把播放地址视为临时结果，插件应每次通过播放地址接口重新获取"
+  },
+  "每一集与播放地址对应关系": {
+    "状态": "未获取",
+    "原因": "未建立集数与播放地址的可靠关联"
+  },
+  "播放验证结果": {
+    "是否实际点击播放/切换剧集": true,
+    "已验证集数": [],
+    "不同集是否得到不同播放地址": false,
+    "1_2_3集分别验证": false,
+    "结论": "仅获取到播放地址，未验证不同剧集对应关系",
+    "说明": "仅按实际操作窗口内的浏览器原生请求判定，不因存在单个 M3U8 即判定完成"
+  },
+  "多线路播放机制": {
+    "是否存在多线路": false,
+    "线路线索": "未获取",
+    "说明": "依据通用线路字段名与 HLS 主播放列表变体识别"
+  },
+  "播放失败信息": {
+    "状态": "未获取",
+    "原因": "未观察到播放相关失败请求"
+  }
+}

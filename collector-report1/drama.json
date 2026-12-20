@@ -1,0 +1,2556 @@
+{
+  "说明": "页面与短剧资料均来自实际采集；字段名依据跨站点通用语义识别，未采集到的一律标注未获取。",
+  "页面信息": {
+    "首页_URL": "chengguodj.com",
+    "首页_标题": "橙果短剧 - 免费短剧在线看|原创魔改|AI漫剧|真人短剧",
+    "详情页_URL": [
+      "https://chengguodj.com/drama/dj-9a2f5412",
+      "https://chengguodj.com/drama/web-527611612",
+      "https://chengguodj.com/drama/web-1427171026",
+      "https://chengguodj.com/drama/web-177242368",
+      "https://chengguodj.com/drama/web-173717084",
+      "https://chengguodj.com/drama/web-1608893183",
+      "https://chengguodj.com/drama/web-896383188",
+      "https://chengguodj.com/drama/dj-df7bf4e5",
+      "https://chengguodj.com/drama/web-1030129822",
+      "https://chengguodj.com/drama/web-1210390833"
+    ],
+    "播放页_URL": [
+      "https://chengguodj.com/play/web-1021754236/1",
+      "https://chengguodj.com/play/web-1021754236/2",
+      "https://chengguodj.com/play/web-1021754236/3",
+      "https://chengguodj.com/play/dj-5f320d8d/1",
+      "https://chengguodj.com/play/web-371430723/1",
+      "https://chengguodj.com/play/web-592228703/1",
+      "https://chengguodj.com/play/web-1599843422/1",
+      "https://chengguodj.com/play/web-426057569/1",
+      "https://chengguodj.com/play/dj-9a2f5412/1",
+      "https://chengguodj.com/play/web-527611612/1"
+    ],
+    "接口发生页面": [
+      "https://chengguodj.com/play/web-1021754236/1",
+      "https://chengguodj.com/play/web-1021754236/2",
+      "https://chengguodj.com/play/web-1021754236/3",
+      "https://chengguodj.com/browse",
+      "https://a32.cnbrsags.cc/#/",
+      "https://chengguodj.com/"
+    ],
+    "浏览过页面数": 14
+  },
+  "详情页_HTML关键结构": {
+    "数据状态": "已获取",
+    "说明": "仅保留与详情/列表/剧集/播放相关的关键节点，不含完整 DOM",
+    "nodes": [
+      {
+        "tag": "meta"
+      },
+      {
+        "tag": "meta"
+      },
+      {
+        "tag": "meta"
+      },
+      {
+        "tag": "h1"
+      },
+      {
+        "tag": "h2"
+      },
+      {
+        "tag": "main",
+        "class": "app-layout__main",
+        "child_count": 1,
+        "child_tags": [
+          "div"
+        ]
+      },
+      {
+        "tag": "div",
+        "class": "relative mx-auto flex h-[8.8rem] bg-[#000] w-full items-center pl-[3.8rem] pr-[1.1rem] desktop:h-auto desktop:min-h-[7re",
+        "child_count": 4,
+        "child_tags": [
+          "button",
+          "a",
+          "nav",
+          "div"
+        ]
+      },
+      {
+        "tag": "nav",
+        "class": "ml-[2rem] hidden shrink-0 flex-wrap items-center gap-[2rem] desktop:flex max-[1159px]:order-last max-[1159px]:ml-0 max-[",
+        "child_count": 10,
+        "child_tags": [
+          "a"
+        ]
+      },
+      {
+        "tag": "div",
+        "class": "ml-auto flex items-center",
+        "child_count": 3,
+        "child_tags": [
+          "div"
+        ]
+      },
+      {
+        "tag": "div",
+        "class": "relative !hidden h-[3.6rem] w-[20rem] items-center overflow-hidden rounded-[0.8rem] border border-[#444e51] bg-[#0000006",
+        "child_count": 2,
+        "child_tags": [
+          "input",
+          "button"
+        ]
+      },
+      {
+        "tag": "span",
+        "class": "flex h-[3.4rem] w-[4.9rem] items-center justify-center rounded-r-[0.7rem] bg-[#fc7203]"
+      },
+      {
+        "tag": "div",
+        "class": "mx-auto flex h-full w-full items-center px-[12px] desktop:max-w-[128.4rem] desktop:px-[16px]",
+        "child_count": 2,
+        "child_tags": [
+          "img",
+          "div"
+        ]
+      },
+      {
+        "tag": "div",
+        "class": "home-announcement-ticker__track flex h-full w-max items-center",
+        "child_count": 1,
+        "child_tags": [
+          "p"
+        ]
+      },
+      {
+        "tag": "a",
+        "class": "home-banner-pc__cover absolute inset-0 block pointer-events-auto opacity-100",
+        "attrs": {
+          "href": "/play/web-1021754236/1"
+        },
+        "child_count": 1,
+        "child_tags": [
+          "img"
+        ]
+      },
+      {
+        "tag": "img",
+        "class": "van-image-load !h-full !object-cover !h-full !w-full !object-cover loading",
+        "attrs": {
+          "src": "/_img/aHR0cHM6Ly9waWMudXR1a2RwLmNuL3VwbG9hZF8wMS91cGxvYWQvMjAyNjEyMTcvMjAyNjEyMTcxMTMwMjMzMzAxMC5wbmc.png",
+          "alt": "人民的采花侠"
+        }
+      },
+      {
+        "tag": "a",
+        "class": "home-banner-pc__cover absolute inset-0 block pointer-events-none opacity-0",
+        "attrs": {
+          "href": "/play/dj-5f320d8d/1"
+        },
+        "child_count": 1,
+        "child_tags": [
+          "img"
+        ]
+      },
+      {
+        "tag": "img",
+        "class": "van-image-load loading !h-full !object-cover !h-full !w-full !object-cover",
+        "attrs": {
+          "src": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+          "alt": "守夜人"
+        }
+      },
+      {
+        "tag": "a",
+        "class": "home-banner-pc__cover absolute inset-0 block pointer-events-none opacity-0",
+        "attrs": {
+          "href": "/play/web-371430723/1"
+        },
+        "child_count": 1,
+        "child_tags": [
+          "img"
+        ]
+      },
+      {
+        "tag": "img",
+        "class": "van-image-load loading !h-full !object-cover !h-full !w-full !object-cover",
+        "attrs": {
+          "src": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+          "alt": "绝命公路"
+        }
+      },
+      {
+        "tag": "a",
+        "class": "home-banner-pc__cover absolute inset-0 block pointer-events-none opacity-0",
+        "attrs": {
+          "href": "/play/web-592228703/1"
+        },
+        "child_count": 1,
+        "child_tags": [
+          "img"
+        ]
+      },
+      {
+        "tag": "img",
+        "class": "van-image-load loading !h-full !object-cover !h-full !w-full !object-cover",
+        "attrs": {
+          "src": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+          "alt": "橡树之下"
+        }
+      },
+      {
+        "tag": "a",
+        "class": "home-banner-pc__cover absolute inset-0 block pointer-events-none opacity-0",
+        "attrs": {
+          "href": "/play/web-1599843422/1"
+        },
+        "child_count": 1,
+        "child_tags": [
+          "img"
+        ]
+      },
+      {
+        "tag": "img",
+        "class": "van-image-load loading !h-full !object-cover !h-full !w-full !object-cover",
+        "attrs": {
+          "src": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+          "alt": "发情岛"
+        }
+      },
+      {
+        "tag": "a",
+        "class": "home-banner-pc__cover absolute inset-0 block pointer-events-none opacity-0",
+        "attrs": {
+          "href": "/play/web-426057569/1"
+        },
+        "child_count": 1,
+        "child_tags": [
+          "img"
+        ]
+      },
+      {
+        "tag": "img",
+        "class": "van-image-load loading !h-full !object-cover !h-full !w-full !object-cover",
+        "attrs": {
+          "src": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+          "alt": "东京风月"
+        }
+      },
+      {
+        "tag": "div",
+        "class": "home-banner-pc__content pointer-events-none absolute inset-x-0 z-[1] mx-auto flex items-center justify-between",
+        "child_count": 2,
+        "child_tags": [
+          "div"
+        ]
+      },
+      {
+        "tag": "div",
+        "class": "home-banner-pc__info flex min-w-0 flex-1 flex-col items-start",
+        "child_count": 2,
+        "child_tags": [
+          "div",
+          "a"
+        ]
+      },
+      {
+        "tag": "div",
+        "class": "home-banner-pc__title-row flex min-w-0 items-center"
+      },
+      {
+        "tag": "a",
+        "class": "pointer-events-auto",
+        "attrs": {
+          "href": "/play/web-1021754236/1"
+        },
+        "child_count": 1,
+        "child_tags": [
+          "span"
+        ]
+      },
+      {
+        "tag": "span",
+        "class": "home-banner-pc__play flex items-center justify-center bg-[#fc7203] font-semibold leading-none text-white"
+      },
+      {
+        "tag": "div",
+        "class": "home-banner-pc__controls pointer-events-auto flex shrink-0 items-center",
+        "child_count": 3,
+        "child_tags": [
+          "button",
+          "div"
+        ]
+      },
+      {
+        "tag": "div",
+        "class": "home-banner-pc__thumbs relative flex items-center",
+        "child_count": 6,
+        "child_tags": [
+          "button"
+        ]
+      },
+      {
+        "tag": "button",
+        "class": "is-active home-banner-pc__thumb",
+        "attrs": {
+          "type": "button",
+          "aria-label": "人民的采花侠"
+        }
+      },
+      {
+        "tag": "button",
+        "class": "home-banner-pc__thumb",
+        "attrs": {
+          "type": "button",
+          "aria-label": "守夜人"
+        }
+      },
+      {
+        "tag": "button",
+        "class": "home-banner-pc__thumb",
+        "attrs": {
+          "type": "button",
+          "aria-label": "绝命公路"
+        }
+      },
+      {
+        "tag": "button",
+        "class": "is-preload home-banner-pc__thumb",
+        "attrs": {
+          "type": "button",
+          "aria-label": "橡树之下"
+        }
+      },
+      {
+        "tag": "button",
+        "class": "is-preload home-banner-pc__thumb",
+        "attrs": {
+          "type": "button",
+          "aria-label": "发情岛"
+        }
+      },
+      {
+        "tag": "button",
+        "class": "is-preload home-banner-pc__thumb",
+        "attrs": {
+          "type": "button",
+          "aria-label": "东京风月"
+        }
+      },
+      {
+        "tag": "a",
+        "class": "home-banner-h5__cover absolute inset-0 block pointer-events-auto opacity-100",
+        "attrs": {
+          "href": "/play/web-1021754236/1"
+        },
+        "child_count": 1,
+        "child_tags": [
+          "img"
+        ]
+      },
+      {
+        "tag": "img",
+        "class": "van-image-load !h-full !object-cover !h-full !w-full !object-cover loading",
+        "attrs": {
+          "src": "/_img/aHR0cHM6Ly9waWMudXR1a2RwLmNuL3VwbG9hZF8wMS91cGxvYWQvMjAyNjEyMTcvMjAyNjEyMTcxMTMwMjMzMzAxMC5wbmc.png",
+          "alt": "人民的采花侠"
+        }
+      }
+    ]
+  },
+  "短剧名称": {
+    "value": "橙果短剧 - 免费短剧在线看|原创魔改|AI漫剧|真人短剧",
+    "source": "页面 <title>（https://chengguodj.com/）"
+  },
+  "简介": {
+    "value": "橙果短剧(chengguodj.com)专注免费短剧在线观看，实时更新原创短剧、魔改短剧、AI漫剧、真人短剧、AI短剧等高清资源，每日新剧连载，热播榜与编辑精选一站追剧，最懂你的成人短剧平台。",
+    "source": "页面 meta description（https://chengguodj.com/）"
+  },
+  "封面": {
+    "value": "https://chengguodj.com/images/social-default.png",
+    "source": "页面 og:image（https://chengguodj.com/）"
+  },
+  "封面图片清单": [
+    {
+      "url": "https://chengguodj.com/images/social-default.png",
+      "格式": "png",
+      "宽度": "未获取",
+      "高度": "未获取",
+      "请求参数": {},
+      "是否可正常访问": "未获取",
+      "来源页面": "https://chengguodj.com/play/web-1021754236/3",
+      "识别依据": "页面封面候选（DOM/尺寸/命名特征）"
+    },
+    {
+      "url": "https://chengguodj.com/images/shared/shortcut-app-figma.png",
+      "格式": "png",
+      "宽度": 1261,
+      "高度": 1247,
+      "请求参数": {},
+      "是否可正常访问": "是（HTTP 200）",
+      "来源页面": "https://chengguodj.com/",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    },
+    {
+      "url": "https://a32.cnbrsags.cc/",
+      "格式": "未获取",
+      "宽度": "未获取",
+      "高度": "未获取",
+      "请求参数": {},
+      "是否可正常访问": "未获取",
+      "来源页面": "https://a32.cnbrsags.cc/#/",
+      "识别依据": "页面封面候选（DOM/尺寸/命名特征）"
+    },
+    {
+      "url": "https://a32.cnbrsags.cc/assets/mmpezgk-hero-DxS9MzG9.png",
+      "格式": "png",
+      "宽度": 2880,
+      "高度": 1110,
+      "请求参数": {},
+      "是否可正常访问": "是（HTTP 200）",
+      "来源页面": "https://a32.cnbrsags.cc/#/",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    },
+    {
+      "url": "https://a32.cnbrsags.cc/assets/cmst-hero-uwWYWENC.png",
+      "格式": "png",
+      "宽度": 2880,
+      "高度": 1110,
+      "请求参数": {},
+      "是否可正常访问": "是（HTTP 200）",
+      "来源页面": "https://a32.cnbrsags.cc/#/",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    },
+    {
+      "url": "https://a32.cnbrsags.cc/assets/gsaqgs-hero-Dq3WXqYV.png",
+      "格式": "png",
+      "宽度": 2880,
+      "高度": 1110,
+      "请求参数": {},
+      "是否可正常访问": "是（HTTP 200）",
+      "来源页面": "https://a32.cnbrsags.cc/#/",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    },
+    {
+      "url": "https://a32.cnbrsags.cc/assets/sfbj-hero-DO0p38hk.png",
+      "格式": "png",
+      "宽度": 2880,
+      "高度": 1110,
+      "请求参数": {},
+      "是否可正常访问": "是（HTTP 200）",
+      "来源页面": "https://a32.cnbrsags.cc/#/",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    },
+    {
+      "url": "https://a32.cnbrsags.cc/assets/szdfjb-hero-CVCVLoO_.png",
+      "格式": "png",
+      "宽度": 2880,
+      "高度": 1110,
+      "请求参数": {},
+      "是否可正常访问": "是（HTTP 200）",
+      "来源页面": "https://a32.cnbrsags.cc/#/",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    },
+    {
+      "url": "https://a32.cnbrsags.cc/assets/mmpezgk-cover-BaFXo0d7.png",
+      "格式": "png",
+      "宽度": 480,
+      "高度": 618,
+      "请求参数": {},
+      "是否可正常访问": "是（HTTP 200）",
+      "来源页面": "https://a32.cnbrsags.cc/#/",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    },
+    {
+      "url": "https://a32.cnbrsags.cc/assets/cmst-cover-CoHG7QA-.png",
+      "格式": "png",
+      "宽度": 432,
+      "高度": 546,
+      "请求参数": {},
+      "是否可正常访问": "是（HTTP 200）",
+      "来源页面": "https://a32.cnbrsags.cc/#/",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    },
+    {
+      "url": "https://a32.cnbrsags.cc/assets/gsaqgs-cover-DZ_1-NXZ.png",
+      "格式": "png",
+      "宽度": 432,
+      "高度": 546,
+      "请求参数": {},
+      "是否可正常访问": "是（HTTP 200）",
+      "来源页面": "https://a32.cnbrsags.cc/#/",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    },
+    {
+      "url": "https://a32.cnbrsags.cc/assets/sfbj-cover-D0H1QR0b.png",
+      "格式": "png",
+      "宽度": 432,
+      "高度": 546,
+      "请求参数": {},
+      "是否可正常访问": "是（HTTP 200）",
+      "来源页面": "https://a32.cnbrsags.cc/#/",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    },
+    {
+      "url": "https://a32.cnbrsags.cc/assets/szdfjb-cover-BY2v1MID.png",
+      "格式": "png",
+      "宽度": 428,
+      "高度": 546,
+      "请求参数": {},
+      "是否可正常访问": "是（HTTP 200）",
+      "来源页面": "https://a32.cnbrsags.cc/#/",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    },
+    {
+      "url": "https://a32.cnbrsags.cc/assets/mmpezgk-hero-mobile-aPgL2tr0.png",
+      "格式": "png",
+      "宽度": "未获取",
+      "高度": "未获取",
+      "请求参数": {},
+      "是否可正常访问": "未获取",
+      "来源页面": "https://a32.cnbrsags.cc/#/",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    },
+    {
+      "url": "https://a32.cnbrsags.cc/assets/cmst-hero-mobile-Cv66Gthg.png",
+      "格式": "png",
+      "宽度": "未获取",
+      "高度": "未获取",
+      "请求参数": {},
+      "是否可正常访问": "未获取",
+      "来源页面": "https://a32.cnbrsags.cc/#/",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    },
+    {
+      "url": "https://a32.cnbrsags.cc/assets/gsaqgs-hero-mobile-BTwxleP-.png",
+      "格式": "png",
+      "宽度": "未获取",
+      "高度": "未获取",
+      "请求参数": {},
+      "是否可正常访问": "未获取",
+      "来源页面": "https://a32.cnbrsags.cc/#/",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    },
+    {
+      "url": "https://a32.cnbrsags.cc/assets/sfbj-hero-mobile-6O5vgmyY.png",
+      "格式": "png",
+      "宽度": "未获取",
+      "高度": "未获取",
+      "请求参数": {},
+      "是否可正常访问": "未获取",
+      "来源页面": "https://a32.cnbrsags.cc/#/",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    },
+    {
+      "url": "https://a32.cnbrsags.cc/assets/szdfjb-hero-mobile-bpajSacz.png",
+      "格式": "png",
+      "宽度": "未获取",
+      "高度": "未获取",
+      "请求参数": {},
+      "是否可正常访问": "未获取",
+      "来源页面": "https://a32.cnbrsags.cc/#/",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    },
+    {
+      "url": "blob:https://chengguodj.com/dd2ed138-b199-4a85-a7ed-31f2f04806b8",
+      "格式": "png",
+      "宽度": 1080,
+      "高度": 1920,
+      "请求参数": {},
+      "是否可正常访问": "是（HTTP 200）",
+      "来源页面": "https://chengguodj.com/play/web-1021754236/3",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    },
+    {
+      "url": "blob:https://chengguodj.com/15213e80-e108-41c5-a749-786259d4c630",
+      "格式": "png",
+      "宽度": 1080,
+      "高度": 1920,
+      "请求参数": {},
+      "是否可正常访问": "是（HTTP 200）",
+      "来源页面": "https://chengguodj.com/play/web-1021754236/3",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    }
+  ],
+  "剧集列表": {
+    "数据状态": "已获取",
+    "集数": 5,
+    "来源": "页面链接中的集数编号模式（URL 参数或链接文字）",
+    "items": [
+      {
+        "episode_number": 2,
+        "url": "https://chengguodj.com/play/web-1021754236/2",
+        "title": "2"
+      },
+      {
+        "episode_number": 3,
+        "url": "https://chengguodj.com/play/web-1021754236/3",
+        "title": "3"
+      },
+      {
+        "episode_number": 4,
+        "url": "https://chengguodj.com/play/web-1021754236/4",
+        "title": "4"
+      },
+      {
+        "episode_number": 5,
+        "url": "https://chengguodj.com/play/web-1021754236/5",
+        "title": "5"
+      },
+      {
+        "episode_number": 6,
+        "url": "https://chengguodj.com/play/web-1021754236/6",
+        "title": "6"
+      }
+    ]
+  },
+  "页面跳转关系": [
+    {
+      "from": null,
+      "to": "https://chengguodj.com/",
+      "type": "framenavigated"
+    },
+    {
+      "from": "https://chengguodj.com/",
+      "to": "https://chengguodj.com/",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://chengguodj.com/",
+      "to": "https://chengguodj.com/",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://chengguodj.com/",
+      "to": "https://chengguodj.com/",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://chengguodj.com/",
+      "to": "about:blank",
+      "type": "spa:domcontentloaded"
+    },
+    {
+      "from": "about:blank",
+      "to": "https://chengguodj.com/",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://chengguodj.com/",
+      "to": "https://chengguodj.com/play/web-1021754236/1",
+      "type": "framenavigated"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-1021754236/1",
+      "to": "https://chengguodj.com/play/web-1021754236/1",
+      "type": "spa:pushState"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-1021754236/1",
+      "to": "https://mc.yandex.com/metrika/match.html",
+      "type": "spa:domcontentloaded"
+    },
+    {
+      "from": "https://mc.yandex.com/metrika/match.html",
+      "to": "https://chengguodj.com/play/web-1021754236/1",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-1021754236/1",
+      "to": "https://chengguodj.com/browse",
+      "type": "framenavigated"
+    },
+    {
+      "from": "https://chengguodj.com/browse",
+      "to": "https://chengguodj.com/browse",
+      "type": "spa:pushState"
+    },
+    {
+      "from": "https://chengguodj.com/browse",
+      "to": "https://chengguodj.com/play/web-1021754236/2",
+      "type": "framenavigated"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-1021754236/2",
+      "to": "https://chengguodj.com/play/web-1021754236/2",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-1021754236/2",
+      "to": "https://chengguodj.com/play/web-1021754236/1",
+      "type": "framenavigated"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-1021754236/1",
+      "to": "https://chengguodj.com/play/web-1021754236/1",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-1021754236/1",
+      "to": "https://chengguodj.com/play/web-1021754236/3",
+      "type": "framenavigated"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-1021754236/3",
+      "to": "https://chengguodj.com/play/web-1021754236/3",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-1021754236/3",
+      "to": "https://chengguodj.com/play/web-1021754236/1",
+      "type": "framenavigated"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-1021754236/1",
+      "to": "https://chengguodj.com/play/web-1021754236/1",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-1021754236/1",
+      "to": "https://chengguodj.com/play/web-1021754236/2",
+      "type": "framenavigated"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-1021754236/2",
+      "to": "https://chengguodj.com/play/web-1021754236/2",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-1021754236/2",
+      "to": "https://chengguodj.com/play/web-1021754236/3",
+      "type": "framenavigated"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-1021754236/3",
+      "to": "https://chengguodj.com/play/web-1021754236/3",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-1021754236/3",
+      "to": "about:blank",
+      "type": "spa:domcontentloaded"
+    },
+    {
+      "from": "https://a32.cnbrsags.cc/",
+      "to": "https://a32.cnbrsags.cc/#/",
+      "type": "framenavigated"
+    },
+    {
+      "from": "https://a32.cnbrsags.cc/#/",
+      "to": "https://a32.cnbrsags.cc/#/",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://a32.cnbrsags.cc/#/",
+      "to": "https://a32.cnbrsags.cc/#/",
+      "type": "spa:replaceState"
+    }
+  ],
+  "未获取项": [],
+  "网站基础信息": {
+    "网站名称": "橙果短剧",
+    "域名": "chengguodj.com",
+    "首页_URL": "chengguodj.com",
+    "标题": "橙果短剧 - 免费短剧在线看|原创魔改|AI漫剧|真人短剧",
+    "主要页面结构": [
+      {
+        "页面": "https://chengguodj.com/",
+        "标题": "橙果短剧 - 免费短剧在线看|原创魔改|AI漫剧|真人短剧",
+        "标题层级": [
+          "橙果短剧",
+          "原创、魔改、AI漫剧、真人短剧与AI短剧免费在线看",
+          "热播榜",
+          "我有一座调教屋",
+          "头文字逼",
+          "卡车司机的末日艳遇",
+          "爸上妻下",
+          "夜色牛郎",
+          "后母禁忌",
+          "刀尖",
+          "春申江上笼中雀",
+          "我的后妈竟是大学老师"
+        ],
+        "重复列表容器": [
+          {
+            "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+            "子项数": 12
+          },
+          {
+            "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+            "子项数": 12
+          },
+          {
+            "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+            "子项数": 12
+          },
+          {
+            "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+            "子项数": 12
+          },
+          {
+            "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+            "子项数": 12
+          },
+          {
+            "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+            "子项数": 12
+          }
+        ],
+        "卡片数": 40,
+        "剧集项数": 0,
+        "播放控件数": 2,
+        "分页控件数": 1
+      },
+      {
+        "页面": "https://chengguodj.com/play/web-1021754236/1",
+        "标题": "橙果短剧 - 免费短剧在线看|原创魔改|AI漫剧|真人短剧",
+        "标题层级": [
+          "橙果短剧",
+          "原创、魔改、AI漫剧、真人短剧与AI短剧免费在线看",
+          "热播榜",
+          "我有一座调教屋",
+          "头文字逼",
+          "卡车司机的末日艳遇",
+          "爸上妻下",
+          "夜色牛郎",
+          "后母禁忌",
+          "刀尖",
+          "春申江上笼中雀",
+          "我的后妈竟是大学老师"
+        ],
+        "重复列表容器": [
+          {
+            "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+            "子项数": 12
+          },
+          {
+            "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+            "子项数": 12
+          },
+          {
+            "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+            "子项数": 12
+          },
+          {
+            "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+            "子项数": 12
+          },
+          {
+            "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+            "子项数": 12
+          },
+          {
+            "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+            "子项数": 12
+          }
+        ],
+        "卡片数": 40,
+        "剧集项数": 0,
+        "播放控件数": 2,
+        "分页控件数": 1
+      },
+      {
+        "页面": "https://chengguodj.com/play/web-1021754236/1",
+        "标题": "橙果短剧 - 免费短剧在线看|原创魔改|AI漫剧|真人短剧",
+        "标题层级": [
+          "橙果短剧",
+          "原创、魔改、AI漫剧、真人短剧与AI短剧免费在线看",
+          "热播榜",
+          "我有一座调教屋",
+          "头文字逼",
+          "卡车司机的末日艳遇",
+          "爸上妻下",
+          "夜色牛郎",
+          "后母禁忌",
+          "刀尖",
+          "春申江上笼中雀",
+          "我的后妈竟是大学老师"
+        ],
+        "重复列表容器": [
+          {
+            "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+            "子项数": 12
+          },
+          {
+            "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+            "子项数": 12
+          },
+          {
+            "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+            "子项数": 12
+          },
+          {
+            "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+            "子项数": 12
+          },
+          {
+            "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+            "子项数": 12
+          },
+          {
+            "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+            "子项数": 12
+          }
+        ],
+        "卡片数": 40,
+        "剧集项数": 0,
+        "播放控件数": 3,
+        "分页控件数": 1
+      },
+      {
+        "页面": "https://chengguodj.com/browse",
+        "标题": "人民的采花侠第1集在线观看 - 橙果原创剧集播放与前后集内容｜橙果短剧",
+        "标题层级": [
+          "橙果短剧",
+          "原创、魔改、AI漫剧、真人短剧与AI短剧免费在线看",
+          "橙果短剧｜好剧上头，免费看不停"
+        ],
+        "重复列表容器": [
+          {
+            "结构": "DIV.grid grid-cols-5 gap-x-[1.6rem] gap-y-[2rem]",
+            "子项数": 6
+          },
+          {
+            "结构": "DL.grid min-w-0 flex-1 grid-cols-3 gap-x-[3.2rem] gap-y-[2rem]",
+            "子项数": 6
+          },
+          {
+            "结构": "DIV.mt-[2rem] grid grid-cols-6 gap-x-[2.6rem] gap-y-[2rem]",
+            "子项数": 12
+          }
+        ],
+        "卡片数": 12,
+        "剧集项数": 5,
+        "播放控件数": 11,
+        "分页控件数": 1
+      },
+      {
+        "页面": "https://chengguodj.com/play/web-1021754236/2",
+        "标题": "人民的采花侠第1集在线观看 - 橙果原创剧集播放与前后集内容｜橙果短剧",
+        "标题层级": [
+          "橙果短剧",
+          "原创、魔改、AI漫剧、真人短剧与AI短剧免费在线看"
+        ],
+        "重复列表容器": [],
+        "卡片数": 0,
+        "剧集项数": 0,
+        "播放控件数": 1,
+        "分页控件数": 0
+      },
+      {
+        "页面": "https://chengguodj.com/play/web-1021754236/2",
+        "标题": "人民的采花侠第2集在线观看 - 橙果原创剧集播放与前后集内容｜橙果短剧",
+        "标题层级": [
+          "橙果短剧",
+          "原创、魔改、AI漫剧、真人短剧与AI短剧免费在线看",
+          "橙果短剧｜好剧上头，免费看不停"
+        ],
+        "重复列表容器": [
+          {
+            "结构": "DIV.grid grid-cols-5 gap-x-[1.6rem] gap-y-[2rem]",
+            "子项数": 6
+          },
+          {
+            "结构": "DL.grid min-w-0 flex-1 grid-cols-3 gap-x-[3.2rem] gap-y-[2rem]",
+            "子项数": 6
+          },
+          {
+            "结构": "DIV.mt-[2rem] grid grid-cols-6 gap-x-[2.6rem] gap-y-[2rem]",
+            "子项数": 12
+          }
+        ],
+        "卡片数": 12,
+        "剧集项数": 5,
+        "播放控件数": 10,
+        "分页控件数": 1
+      },
+      {
+        "页面": "https://chengguodj.com/play/web-1021754236/1",
+        "标题": "人民的采花侠第2集在线观看 - 橙果原创剧集播放与前后集内容｜橙果短剧",
+        "标题层级": [
+          "橙果短剧",
+          "原创、魔改、AI漫剧、真人短剧与AI短剧免费在线看",
+          "橙果短剧｜好剧上头，免费看不停"
+        ],
+        "重复列表容器": [
+          {
+            "结构": "DIV.grid grid-cols-5 gap-x-[1.6rem] gap-y-[2rem]",
+            "子项数": 6
+          },
+          {
+            "结构": "DL.grid min-w-0 flex-1 grid-cols-3 gap-x-[3.2rem] gap-y-[2rem]",
+            "子项数": 6
+          },
+          {
+            "结构": "DIV.mt-[2rem] grid grid-cols-6 gap-x-[2.6rem] gap-y-[2rem]",
+            "子项数": 12
+          }
+        ],
+        "卡片数": 12,
+        "剧集项数": 5,
+        "播放控件数": 10,
+        "分页控件数": 1
+      },
+      {
+        "页面": "https://chengguodj.com/play/web-1021754236/3",
+        "标题": "人民的采花侠第2集在线观看 - 橙果原创剧集播放与前后集内容｜橙果短剧",
+        "标题层级": [
+          "橙果短剧",
+          "原创、魔改、AI漫剧、真人短剧与AI短剧免费在线看"
+        ],
+        "重复列表容器": [],
+        "卡片数": 0,
+        "剧集项数": 0,
+        "播放控件数": 1,
+        "分页控件数": 0
+      },
+      {
+        "页面": "https://chengguodj.com/play/web-1021754236/3",
+        "标题": "人民的采花侠第3集在线观看 - 橙果原创剧集播放与前后集内容｜橙果短剧",
+        "标题层级": [
+          "橙果短剧",
+          "原创、魔改、AI漫剧、真人短剧与AI短剧免费在线看",
+          "橙果短剧｜好剧上头，免费看不停"
+        ],
+        "重复列表容器": [
+          {
+            "结构": "DIV.grid grid-cols-5 gap-x-[1.6rem] gap-y-[2rem]",
+            "子项数": 6
+          },
+          {
+            "结构": "DL.grid min-w-0 flex-1 grid-cols-3 gap-x-[3.2rem] gap-y-[2rem]",
+            "子项数": 6
+          },
+          {
+            "结构": "DIV.mt-[2rem] grid grid-cols-6 gap-x-[2.6rem] gap-y-[2rem]",
+            "子项数": 12
+          }
+        ],
+        "卡片数": 12,
+        "剧集项数": 5,
+        "播放控件数": 10,
+        "分页控件数": 1
+      },
+      {
+        "页面": "https://chengguodj.com/play/web-1021754236/1",
+        "标题": "人民的采花侠第3集在线观看 - 橙果原创剧集播放与前后集内容｜橙果短剧",
+        "标题层级": [
+          "橙果短剧",
+          "原创、魔改、AI漫剧、真人短剧与AI短剧免费在线看",
+          "橙果短剧｜好剧上头，免费看不停"
+        ],
+        "重复列表容器": [
+          {
+            "结构": "DIV.grid grid-cols-5 gap-x-[1.6rem] gap-y-[2rem]",
+            "子项数": 6
+          },
+          {
+            "结构": "DL.grid min-w-0 flex-1 grid-cols-3 gap-x-[3.2rem] gap-y-[2rem]",
+            "子项数": 6
+          },
+          {
+            "结构": "DIV.mt-[2rem] grid grid-cols-6 gap-x-[2.6rem] gap-y-[2rem]",
+            "子项数": 12
+          }
+        ],
+        "卡片数": 12,
+        "剧集项数": 5,
+        "播放控件数": 10,
+        "分页控件数": 1
+      },
+      {
+        "页面": "https://chengguodj.com/play/web-1021754236/2",
+        "标题": "人民的采花侠第3集在线观看 - 橙果原创剧集播放与前后集内容｜橙果短剧",
+        "标题层级": [
+          "橙果短剧",
+          "原创、魔改、AI漫剧、真人短剧与AI短剧免费在线看"
+        ],
+        "重复列表容器": [],
+        "卡片数": 0,
+        "剧集项数": 0,
+        "播放控件数": 1,
+        "分页控件数": 0
+      },
+      {
+        "页面": "https://chengguodj.com/play/web-1021754236/3",
+        "标题": "人民的采花侠第2集在线观看 - 橙果原创剧集播放与前后集内容｜橙果短剧",
+        "标题层级": [
+          "橙果短剧",
+          "原创、魔改、AI漫剧、真人短剧与AI短剧免费在线看",
+          "橙果短剧｜好剧上头，免费看不停"
+        ],
+        "重复列表容器": [
+          {
+            "结构": "DIV.grid grid-cols-5 gap-x-[1.6rem] gap-y-[2rem]",
+            "子项数": 6
+          },
+          {
+            "结构": "DL.grid min-w-0 flex-1 grid-cols-3 gap-x-[3.2rem] gap-y-[2rem]",
+            "子项数": 6
+          },
+          {
+            "结构": "DIV.mt-[2rem] grid grid-cols-6 gap-x-[2.6rem] gap-y-[2rem]",
+            "子项数": 12
+          }
+        ],
+        "卡片数": 12,
+        "剧集项数": 5,
+        "播放控件数": 10,
+        "分页控件数": 1
+      },
+      {
+        "页面": "https://a32.cnbrsags.cc/#/",
+        "标题": "橙果短剧",
+        "标题层级": [
+          "四季养生智慧：顺应自然，调养身心",
+          "春季养生 · 生发阳气",
+          "夏季养生 · 养心护阳",
+          "秋季养生 · 润燥养肺",
+          "冬季养生 · 藏精固本",
+          "好戏不等人 精彩不间断",
+          "橙果一开，汁水四溢",
+          "这是我们对每一位用户的承诺。",
+          "多元齐全",
+          "天天上新",
+          "沉浸体验",
+          "最新上线抢先一步掌握"
+        ],
+        "重复列表容器": [
+          {
+            "结构": "UL.",
+            "子项数": 4
+          },
+          {
+            "结构": "UL.",
+            "子项数": 4
+          },
+          {
+            "结构": "UL.",
+            "子项数": 4
+          },
+          {
+            "结构": "UL.",
+            "子项数": 4
+          },
+          {
+            "结构": "DIV.feature-grid",
+            "子项数": 3
+          }
+        ],
+        "卡片数": 4,
+        "剧集项数": 0,
+        "播放控件数": 5,
+        "分页控件数": 0
+      },
+      {
+        "页面": "https://chengguodj.com/play/web-1021754236/3",
+        "标题": "人民的采花侠第3集在线观看 - 橙果原创剧集播放与前后集内容｜橙果短剧",
+        "标题层级": [
+          "橙果短剧",
+          "原创、魔改、AI漫剧、真人短剧与AI短剧免费在线看",
+          "橙果短剧｜好剧上头，免费看不停"
+        ],
+        "重复列表容器": [
+          {
+            "结构": "DIV.grid grid-cols-5 gap-x-[1.6rem] gap-y-[2rem]",
+            "子项数": 6
+          },
+          {
+            "结构": "DIV.xqbj-component-ssp-icon-grid",
+            "子项数": 13
+          },
+          {
+            "结构": "DL.grid min-w-0 flex-1 grid-cols-3 gap-x-[3.2rem] gap-y-[2rem]",
+            "子项数": 6
+          },
+          {
+            "结构": "DIV.mt-[2rem] grid grid-cols-6 gap-x-[2.6rem] gap-y-[2rem]",
+            "子项数": 12
+          }
+        ],
+        "卡片数": 13,
+        "剧集项数": 5,
+        "播放控件数": 11,
+        "分页控件数": 1
+      }
+    ],
+    "首页布局": {
+      "区块标题": [
+        "橙果短剧",
+        "原创、魔改、AI漫剧、真人短剧与AI短剧免费在线看",
+        "热播榜",
+        "我有一座调教屋",
+        "头文字逼",
+        "卡车司机的末日艳遇",
+        "爸上妻下",
+        "夜色牛郎",
+        "后母禁忌",
+        "刀尖",
+        "春申江上笼中雀",
+        "我的后妈竟是大学老师",
+        "魅惑相机",
+        "恐怖游轮 我与美女怪物尽情做爱",
+        "图书馆夜灯",
+        "橙果原创",
+        "失恋的姐姐，被我用大屌治愈",
+        "我被困在同一天一千年",
+        "橡树之下",
+        "人民的采花侠"
+      ],
+      "重复列表容器": [
+        {
+          "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+          "子项数": 12
+        },
+        {
+          "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+          "子项数": 12
+        },
+        {
+          "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+          "子项数": 12
+        },
+        {
+          "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+          "子项数": 12
+        },
+        {
+          "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+          "子项数": 12
+        },
+        {
+          "结构": "DIV.grid grid-cols-3 gap-x-[2rem] gap-y-[4rem] px-[2rem] py-[2rem] desktop:grid-cols-4 min-[1200px]:grid-cols-6 desktop:",
+          "子项数": 12
+        }
+      ],
+      "卡片样例": [
+        {
+          "文字": "2.4万热度 详情",
+          "链接": "https://chengguodj.com/drama/dj-9a2f5412",
+          "图片": null,
+          "图片宽": null,
+          "图片高": null
+        },
+        {
+          "文字": "2.3万热度 详情",
+          "链接": "https://chengguodj.com/drama/web-527611612",
+          "图片": null,
+          "图片宽": null,
+          "图片高": null
+        },
+        {
+          "文字": "2.3万热度 详情",
+          "链接": "https://chengguodj.com/drama/web-1427171026",
+          "图片": null,
+          "图片宽": null,
+          "图片高": null
+        },
+        {
+          "文字": "2.0万热度 详情",
+          "链接": "https://chengguodj.com/drama/web-177242368",
+          "图片": null,
+          "图片宽": null,
+          "图片高": null
+        },
+        {
+          "文字": "2.0万热度 详情",
+          "链接": "https://chengguodj.com/drama/web-173717084",
+          "图片": null,
+          "图片宽": null,
+          "图片高": null
+        },
+        {
+          "文字": "1.9万热度 详情",
+          "链接": "https://chengguodj.com/drama/web-1608893183",
+          "图片": null,
+          "图片宽": null,
+          "图片高": null
+        },
+        {
+          "文字": "1.7万热度 详情",
+          "链接": "https://chengguodj.com/drama/web-896383188",
+          "图片": null,
+          "图片宽": null,
+          "图片高": null
+        },
+        {
+          "文字": "1.6万热度 详情",
+          "链接": "https://chengguodj.com/drama/dj-df7bf4e5",
+          "图片": null,
+          "图片宽": null,
+          "图片高": null
+        },
+        {
+          "文字": "1.5万热度 详情",
+          "链接": "https://chengguodj.com/drama/web-1030129822",
+          "图片": null,
+          "图片宽": null,
+          "图片高": null
+        },
+        {
+          "文字": "1.4万热度 详情",
+          "链接": "https://chengguodj.com/drama/web-1210390833",
+          "图片": null,
+          "图片宽": null,
+          "图片高": null
+        },
+        {
+          "文字": "1.3万热度 详情",
+          "链接": "https://chengguodj.com/drama/web-1651026751",
+          "图片": null,
+          "图片宽": null,
+          "图片高": null
+        },
+        {
+          "文字": "1.2万热度 详情",
+          "链接": "https://chengguodj.com/drama/dj-ccf39548",
+          "图片": null,
+          "图片宽": null,
+          "图片高": null
+        }
+      ],
+      "识别依据": "通用 DOM 语义（标题层级 + 同父重复卡片）"
+    },
+    "导航菜单": [
+      {
+        "名称": "未获取",
+        "URL": "https://chengguodj.com/",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "推荐",
+        "URL": "https://chengguodj.com/",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "橙果原创",
+        "URL": "https://chengguodj.com/yuanchuang",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "AI短剧",
+        "URL": "https://chengguodj.com/aiduanju",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "真人短剧",
+        "URL": "https://chengguodj.com/zhenren",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "AI魔改",
+        "URL": "https://chengguodj.com/mogai",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "AI漫剧",
+        "URL": "https://chengguodj.com/manju",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "刷剧",
+        "URL": "https://chengguodj.com/feed",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "分类",
+        "URL": "https://chengguodj.com/browse",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "心愿榜",
+        "URL": "https://chengguodj.com/wish",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "APP下载",
+        "URL": "https://a32.cnbrsags.cc/",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "商务合作",
+        "URL": "https://telegram.me/TG51851",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "常见问题",
+        "URL": "https://chengguodj.com/faq",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "全部标签",
+        "URL": "https://chengguodj.com/tags",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "回家的路",
+        "URL": "https://chengguodj.com/homeward",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "关于我们",
+        "URL": "https://chengguodj.com/about",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "分类找剧",
+        "URL": "https://chengguodj.com/browse",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "魔改心愿榜",
+        "URL": "https://chengguodj.com/wish",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "用户协议",
+        "URL": "https://chengguodj.com/terms",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "隐私政策",
+        "URL": "https://chengguodj.com/privacy",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "DMCA",
+        "URL": "https://chengguodj.com/dmca",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "首页",
+        "URL": "https://chengguodj.com/",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "人民的采花侠",
+        "URL": "https://chengguodj.com/drama/web-1021754236",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "橙果短剧首页",
+        "URL": "https://a32.cnbrsags.cc/#top",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "官方 TG 群",
+        "URL": "https://telegram.me/chengguodj",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "推特 / X",
+        "URL": "https://x.com/Elionecou",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "官方邮箱",
+        "URL": "mailto:chengguoduanju@gmail.com",
+        "识别依据": "nav/header/menu 内的可见链接"
+      }
+    ],
+    "分类入口": [
+      {
+        "名称": "推荐",
+        "URL": "https://chengguodj.com/",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "橙果原创",
+        "URL": "https://chengguodj.com/yuanchuang",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "AI短剧",
+        "URL": "https://chengguodj.com/aiduanju",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "真人短剧",
+        "URL": "https://chengguodj.com/zhenren",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "AI魔改",
+        "URL": "https://chengguodj.com/mogai",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "AI漫剧",
+        "URL": "https://chengguodj.com/manju",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "刷剧",
+        "URL": "https://chengguodj.com/feed",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "分类",
+        "URL": "https://chengguodj.com/browse",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "心愿榜",
+        "URL": "https://chengguodj.com/wish",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "APP下载",
+        "URL": "https://a32.cnbrsags.cc/",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "商务合作",
+        "URL": "https://telegram.me/TG51851",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "常见问题",
+        "URL": "https://chengguodj.com/faq",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "全部标签",
+        "URL": "https://chengguodj.com/tags",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "回家的路",
+        "URL": "https://chengguodj.com/homeward",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "关于我们",
+        "URL": "https://chengguodj.com/about",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "分类找剧",
+        "URL": "https://chengguodj.com/browse",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "魔改心愿榜",
+        "URL": "https://chengguodj.com/wish",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "用户协议",
+        "URL": "https://chengguodj.com/terms",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "隐私政策",
+        "URL": "https://chengguodj.com/privacy",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "DMCA",
+        "URL": "https://chengguodj.com/dmca",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "首页",
+        "URL": "https://chengguodj.com/",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "人民的采花侠",
+        "URL": "https://chengguodj.com/drama/web-1021754236",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "橙果短剧首页",
+        "URL": "https://a32.cnbrsags.cc/#top",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "官方 TG 群",
+        "URL": "https://telegram.me/chengguodj",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "推特 / X",
+        "URL": "https://x.com/Elionecou",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "官方邮箱",
+        "URL": "mailto:chengguoduanju@gmail.com",
+        "识别依据": "nav/header/menu 内的可见链接"
+      }
+    ],
+    "搜索入口": [],
+    "详情页入口": [
+      "https://chengguodj.com/drama/dj-9a2f5412",
+      "https://chengguodj.com/drama/web-527611612",
+      "https://chengguodj.com/drama/web-1427171026",
+      "https://chengguodj.com/drama/web-177242368",
+      "https://chengguodj.com/drama/web-173717084",
+      "https://chengguodj.com/drama/web-1608893183",
+      "https://chengguodj.com/drama/web-896383188",
+      "https://chengguodj.com/drama/dj-df7bf4e5",
+      "https://chengguodj.com/drama/web-1030129822",
+      "https://chengguodj.com/drama/web-1210390833",
+      "https://chengguodj.com/drama/web-1651026751",
+      "https://chengguodj.com/drama/dj-ccf39548",
+      "https://chengguodj.com/drama/web-976463837",
+      "https://chengguodj.com/drama/web-25947058",
+      "https://chengguodj.com/drama/web-592228703",
+      "https://chengguodj.com/drama/web-1021754236",
+      "https://chengguodj.com/drama/web-981027293",
+      "https://chengguodj.com/drama/web-2111874935",
+      "https://chengguodj.com/drama/dj-c4875de9",
+      "https://chengguodj.com/drama/web-177503739",
+      "https://chengguodj.com/drama/web-677578454",
+      "https://chengguodj.com/drama/web-1971540462",
+      "https://chengguodj.com/drama/web-1496179407",
+      "https://chengguodj.com/drama/web-371430723",
+      "https://chengguodj.com/drama/web-1415137495",
+      "https://chengguodj.com/drama/web-1931161598",
+      "https://chengguodj.com/drama/web-1903788670",
+      "https://chengguodj.com/drama/web-557072742",
+      "https://chengguodj.com/drama/web-1190266514",
+      "https://chengguodj.com/drama/web-1519121736",
+      "https://chengguodj.com/drama/web-462698660",
+      "https://chengguodj.com/drama/lol-bd2b",
+      "https://chengguodj.com/drama/dj-2a16e914",
+      "https://chengguodj.com/drama/dj-e5705ec6",
+      "https://chengguodj.com/drama/web-741118204",
+      "https://chengguodj.com/drama/dj-fae17488",
+      "https://telegram.me/chengguodj",
+      "https://vggkz1178.com/"
+    ],
+    "播放页入口": [
+      "https://chengguodj.com/play/web-1021754236/2",
+      "https://chengguodj.com/play/web-1021754236/3",
+      "https://chengguodj.com/play/web-1021754236/4",
+      "https://chengguodj.com/play/web-1021754236/5",
+      "https://chengguodj.com/play/web-1021754236/6",
+      "https://chengguodj.com/play/web-1021754236/1"
+    ],
+    "主要技术": [
+      "__NUXT__",
+      "Fetch",
+      "XMLHttpRequest",
+      "History API / SPA 可能",
+      "原生 video 元素"
+    ],
+    "访问限制": {
+      "检测到会员/付费/解锁提示": {
+        "页面": "https://a32.cnbrsags.cc/#/",
+        "说明": "需要用户人工协助；工具不尝试绕过",
+        "状态": "需人工协助"
+      }
+    },
+    "分页方式": [
+      {
+        "类型": "下一页/加载更多",
+        "文字": "更多",
+        "URL": "https://chengguodj.com/browse",
+        "方式": "URL 跳转",
+        "识别依据": "通用分页控件语义"
+      },
+      {
+        "类型": "下一页/加载更多",
+        "文字": "下载APP观看更多精彩内容",
+        "URL": null,
+        "方式": "页面内点击（可能触发接口）",
+        "识别依据": "通用分页控件语义"
+      }
+    ],
+    "首页栏目": [],
+    "首页内容样例": [
+      {
+        "名称": "详情",
+        "详情链接": "https://chengguodj.com/drama/dj-9a2f5412",
+        "封面": null,
+        "图片宽高": [
+          null,
+          null
+        ]
+      },
+      {
+        "名称": "详情",
+        "详情链接": "https://chengguodj.com/drama/web-527611612",
+        "封面": null,
+        "图片宽高": [
+          null,
+          null
+        ]
+      },
+      {
+        "名称": "详情",
+        "详情链接": "https://chengguodj.com/drama/web-1427171026",
+        "封面": null,
+        "图片宽高": [
+          null,
+          null
+        ]
+      },
+      {
+        "名称": "详情",
+        "详情链接": "https://chengguodj.com/drama/web-177242368",
+        "封面": null,
+        "图片宽高": [
+          null,
+          null
+        ]
+      },
+      {
+        "名称": "详情",
+        "详情链接": "https://chengguodj.com/drama/web-173717084",
+        "封面": null,
+        "图片宽高": [
+          null,
+          null
+        ]
+      },
+      {
+        "名称": "详情",
+        "详情链接": "https://chengguodj.com/drama/web-1608893183",
+        "封面": null,
+        "图片宽高": [
+          null,
+          null
+        ]
+      },
+      {
+        "名称": "详情",
+        "详情链接": "https://chengguodj.com/drama/web-896383188",
+        "封面": null,
+        "图片宽高": [
+          null,
+          null
+        ]
+      },
+      {
+        "名称": "详情",
+        "详情链接": "https://chengguodj.com/drama/dj-df7bf4e5",
+        "封面": null,
+        "图片宽高": [
+          null,
+          null
+        ]
+      },
+      {
+        "名称": "详情",
+        "详情链接": "https://chengguodj.com/drama/web-1030129822",
+        "封面": null,
+        "图片宽高": [
+          null,
+          null
+        ]
+      },
+      {
+        "名称": "详情",
+        "详情链接": "https://chengguodj.com/drama/web-1210390833",
+        "封面": null,
+        "图片宽高": [
+          null,
+          null
+        ]
+      },
+      {
+        "名称": "详情",
+        "详情链接": "https://chengguodj.com/drama/web-1651026751",
+        "封面": null,
+        "图片宽高": [
+          null,
+          null
+        ]
+      },
+      {
+        "名称": "详情",
+        "详情链接": "https://chengguodj.com/drama/dj-ccf39548",
+        "封面": null,
+        "图片宽高": [
+          null,
+          null
+        ]
+      },
+      {
+        "名称": "详情",
+        "详情链接": "https://chengguodj.com/drama/web-976463837",
+        "封面": null,
+        "图片宽高": [
+          null,
+          null
+        ]
+      },
+      {
+        "名称": "详情",
+        "详情链接": "https://chengguodj.com/drama/web-25947058",
+        "封面": null,
+        "图片宽高": [
+          null,
+          null
+        ]
+      },
+      {
+        "名称": "详情",
+        "详情链接": "https://chengguodj.com/drama/web-592228703",
+        "封面": null,
+        "图片宽高": [
+          null,
+          null
+        ]
+      },
+      {
+        "名称": "详情",
+        "详情链接": "https://chengguodj.com/drama/web-1021754236",
+        "封面": null,
+        "图片宽高": [
+          null,
+          null
+        ]
+      },
+      {
+        "名称": "详情",
+        "详情链接": "https://chengguodj.com/drama/web-981027293",
+        "封面": null,
+        "图片宽高": [
+          null,
+          null
+        ]
+      },
+      {
+        "名称": "详情",
+        "详情链接": "https://chengguodj.com/drama/web-2111874935",
+        "封面": null,
+        "图片宽高": [
+          null,
+          null
+        ]
+      },
+      {
+        "名称": "详情",
+        "详情链接": "https://chengguodj.com/drama/dj-c4875de9",
+        "封面": null,
+        "图片宽高": [
+          null,
+          null
+        ]
+      },
+      {
+        "名称": "详情",
+        "详情链接": "https://chengguodj.com/drama/web-177503739",
+        "封面": null,
+        "图片宽高": [
+          null,
+          null
+        ]
+      }
+    ],
+    "加载更多机制": []
+  },
+  "首页内容": [
+    {
+      "文字": "2.4万热度 详情",
+      "链接": "https://chengguodj.com/drama/dj-9a2f5412",
+      "图片": null,
+      "图片宽": null,
+      "图片高": null
+    },
+    {
+      "文字": "2.3万热度 详情",
+      "链接": "https://chengguodj.com/drama/web-527611612",
+      "图片": null,
+      "图片宽": null,
+      "图片高": null
+    },
+    {
+      "文字": "2.3万热度 详情",
+      "链接": "https://chengguodj.com/drama/web-1427171026",
+      "图片": null,
+      "图片宽": null,
+      "图片高": null
+    },
+    {
+      "文字": "2.0万热度 详情",
+      "链接": "https://chengguodj.com/drama/web-177242368",
+      "图片": null,
+      "图片宽": null,
+      "图片高": null
+    },
+    {
+      "文字": "2.0万热度 详情",
+      "链接": "https://chengguodj.com/drama/web-173717084",
+      "图片": null,
+      "图片宽": null,
+      "图片高": null
+    },
+    {
+      "文字": "1.9万热度 详情",
+      "链接": "https://chengguodj.com/drama/web-1608893183",
+      "图片": null,
+      "图片宽": null,
+      "图片高": null
+    },
+    {
+      "文字": "1.7万热度 详情",
+      "链接": "https://chengguodj.com/drama/web-896383188",
+      "图片": null,
+      "图片宽": null,
+      "图片高": null
+    },
+    {
+      "文字": "1.6万热度 详情",
+      "链接": "https://chengguodj.com/drama/dj-df7bf4e5",
+      "图片": null,
+      "图片宽": null,
+      "图片高": null
+    },
+    {
+      "文字": "1.5万热度 详情",
+      "链接": "https://chengguodj.com/drama/web-1030129822",
+      "图片": null,
+      "图片宽": null,
+      "图片高": null
+    },
+    {
+      "文字": "1.4万热度 详情",
+      "链接": "https://chengguodj.com/drama/web-1210390833",
+      "图片": null,
+      "图片宽": null,
+      "图片高": null
+    },
+    {
+      "文字": "1.3万热度 详情",
+      "链接": "https://chengguodj.com/drama/web-1651026751",
+      "图片": null,
+      "图片宽": null,
+      "图片高": null
+    },
+    {
+      "文字": "1.2万热度 详情",
+      "链接": "https://chengguodj.com/drama/dj-ccf39548",
+      "图片": null,
+      "图片宽": null,
+      "图片高": null
+    }
+  ],
+  "首页栏目": "未获取",
+  "分类内容": {
+    "数据状态": "已获取",
+    "对应接口": [
+      {
+        "接口": "https://api2.chengguodj.com/api/v1/channels/yuanchuang?page=1",
+        "status": 200,
+        "响应数据": {
+          "errcode": 0,
+          "timestamp": 1797754773,
+          "data": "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",
+          "sign": "***REDACTED***"
+        },
+        "结构": {
+          "kind": "object",
+          "top_level_keys": [
+            "errcode",
+            "timestamp",
+            "data",
+            "sign"
+          ],
+          "array_length": null,
+          "field_types": {
+            "errcode": "int",
+            "timestamp": "int",
+            "data": "str",
+            "sign": "str"
+          },
+          "note": ""
+        }
+      },
+      {
+        "接口": "https://mc.yandex.com/webvisor/113211529?wv-part=1&wv-check=65405&wv-type=0&wmode=0&wv-hit=612970677&page-url=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F2&rn=515731714&hidv2=7572705725836427526&browser-info=we%3A1%3Aet%3A1797754784%3Aetms%3A1797754784069%3Aw%3A1440x900%3Av%3A2760%3Az%3A480%3Ai%3A20261220161944%3Au%3A179775475339904995%3Avf%3A1o9yozp1w9m7xqhxhzlumx0p6kwv5n%3Ast%3A1797754784",
+        "status": 200,
+        "响应数据": null,
+        "结构": null
+      }
+    ],
+    "实际操作": "未获取",
+    "对应页面": [
+      {
+        "名称": "推荐",
+        "URL": "https://chengguodj.com/",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "橙果原创",
+        "URL": "https://chengguodj.com/yuanchuang",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "AI短剧",
+        "URL": "https://chengguodj.com/aiduanju",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "真人短剧",
+        "URL": "https://chengguodj.com/zhenren",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "AI魔改",
+        "URL": "https://chengguodj.com/mogai",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "AI漫剧",
+        "URL": "https://chengguodj.com/manju",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "刷剧",
+        "URL": "https://chengguodj.com/feed",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "分类",
+        "URL": "https://chengguodj.com/browse",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "心愿榜",
+        "URL": "https://chengguodj.com/wish",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "APP下载",
+        "URL": "https://a32.cnbrsags.cc/",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "商务合作",
+        "URL": "https://telegram.me/TG51851",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "常见问题",
+        "URL": "https://chengguodj.com/faq",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "全部标签",
+        "URL": "https://chengguodj.com/tags",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "回家的路",
+        "URL": "https://chengguodj.com/homeward",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "关于我们",
+        "URL": "https://chengguodj.com/about",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "分类找剧",
+        "URL": "https://chengguodj.com/browse",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "魔改心愿榜",
+        "URL": "https://chengguodj.com/wish",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "用户协议",
+        "URL": "https://chengguodj.com/terms",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "隐私政策",
+        "URL": "https://chengguodj.com/privacy",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "DMCA",
+        "URL": "https://chengguodj.com/dmca",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "首页",
+        "URL": "https://chengguodj.com/",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "人民的采花侠",
+        "URL": "https://chengguodj.com/drama/web-1021754236",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "橙果短剧首页",
+        "URL": "https://a32.cnbrsags.cc/#top",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "官方 TG 群",
+        "URL": "https://telegram.me/chengguodj",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "推特 / X",
+        "URL": "https://x.com/Elionecou",
+        "识别依据": "nav/header/menu 内的可见链接"
+      },
+      {
+        "名称": "官方邮箱",
+        "URL": "mailto:chengguoduanju@gmail.com",
+        "识别依据": "nav/header/menu 内的可见链接"
+      }
+    ],
+    "说明": "接口响应保留关键数据；字段含义见 api.json 的字段说明"
+  },
+  "搜索结果": {
+    "数据状态": "未获取",
+    "对应接口": "未获取",
+    "实际操作": "未获取",
+    "对应页面": "未获取",
+    "说明": "接口响应保留关键数据；字段含义见 api.json 的字段说明"
+  },
+  "详情信息": {
+    "数据状态": "已获取",
+    "已打开详情页": "未获取",
+    "详情接口": [
+      {
+        "接口": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236",
+        "响应数据": {
+          "errcode": 0,
+          "timestamp": 1797754757,
+          "data": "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",
+          "sign": "***REDACTED***"
+        }
+      },
+      {
+        "接口": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/comments?page=1&page_size=20&episode_number=1",
+        "响应数据": {
+          "errcode": 0,
+          "timestamp": 1797754757,
+          "data": "CeuYG8tNc6YoldQI/+EpcSI/qbrYrOD4wP54O4qyMMs+1ONoQAClRSUkNrG2EqhJ5cUq2VwGbq2lusxs33wETJkJnmVlQVHFMws9uYzqE7I3h3GxNivtWpUrYqZs56q53vbKwyyVqZd425zxG7vNsZQG/vUDqYogLf98lRebdohmPlXyPhjbeyqE53SVkugMlZazMmx7+sQGZm991Nfe7ZKuqnJl4yfEJSOf35H/oknQ0Gb5PVo952UO2tq5U+cb",
+          "sign": "***REDACTED***"
+        }
+      },
+      {
+        "接口": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/comments?page=1&page_size=20&episode_number=1",
+        "响应数据": {
+          "errcode": 0,
+          "timestamp": 1797754759,
+          "data": "CeuYG8tNc6YoldQI/+EpcSI/qbrYrOD4wP54O4qyMMs+1ONoQAClRSUkNrG2EqhJ5cUq2VwGbq2lusxs33wETJkJnmVlQVHFMws9uYzqE7I3h3GxNivtWpUrYqZs56q53vbKwyyVqZd425zxG7vNsZQG/vUDqYogLf98lRebdoj5NImZXMB18MsS9yr2EJouZezbwPxcMPH1RibVkcLCTIyDDU+TNJTwaIALGI9vZZJCrducEKef7g1ut2vECf2g",
+          "sign": "***REDACTED***"
+        }
+      },
+      {
+        "接口": "https://api2.chengguodj.com/api/v1/dramas?page=1&sort=hot",
+        "响应数据": {
+          "errcode": 0,
+          "timestamp": 1797754759,
+          "data": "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",
+          "sign": "***REDACTED***"
+        }
+      }
+    ],
+    "名称": "橙果短剧 - 免费短剧在线看|原创魔改|AI漫剧|真人短剧",
+    "简介": "橙果短剧(chengguodj.com)专注免费短剧在线观看，实时更新原创短剧、魔改短剧、AI漫剧、真人短剧、AI短剧等高清资源，每日新剧连载，热播榜与编辑精选一站追剧，最懂你的成人短剧平台。",
+    "页面中的真实数据字段": [
+      "errcode",
+      "timestamp",
+      "data",
+      "sign",
+      "errcode",
+      "timestamp",
+      "data",
+      "sign",
+      "errcode",
+      "timestamp",
+      "data",
+      "sign"
+    ]
+  },
+  "分页结构": {
+    "分页方式": [
+      {
+        "类型": "下一页/加载更多",
+        "文字": "更多",
+        "URL": "https://chengguodj.com/browse",
+        "方式": "URL 跳转",
+        "识别依据": "通用分页控件语义"
+      },
+      {
+        "类型": "下一页/加载更多",
+        "文字": "下载APP观看更多精彩内容",
+        "URL": null,
+        "方式": "页面内点击（可能触发接口）",
+        "识别依据": "通用分页控件语义"
+      }
+    ],
+    "加载更多机制": "未获取",
+    "接口分页参数": {
+      "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/comments?page=1&page_size=20&episode_number=1": {
+        "page": "1",
+        "page_size": "20"
+      },
+      "https://api2.chengguodj.com/api/v1/dramas?page=1&sort=hot": {
+        "page": "1",
+        "sort": "hot"
+      },
+      "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/comments?page=1&page_size=20&episode_number=2": {
+        "page": "1",
+        "page_size": "20"
+      },
+      "https://api2.chengguodj.com/api/v1/channels/yuanchuang?page=1": {
+        "page": "1"
+      },
+      "https://mc.yandex.com/webvisor/113211529?wv-part=1&wv-check=65405&wv-type=0&wmode=0&wv-hit=612970677&page-url=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F2&rn=515731714&hidv2=7572705725836427526&browser-info=we%3A1%3Aet%3A1797754784%3Aetms%3A1797754784069%3Aw%3A1440x900%3Av%3A2760%3Az%3A480%3Ai%3A20261220161944%3Au%3A179775475339904995%3Avf%3A1o9yozp1w9m7xqhxhzlumx0p6kwv5n%3Ast%3A1797754784": {
+        "page-url": "https://chengguodj.com/play/web-1021754236/2"
+      }
+    }
+  },
+  "封面与图片深度分析": {
+    "真实封面": [
+      {
+        "原始图片_URL": "https://chengguodj.com/_img/aHR0cHM6Ly9waWMudXR1a2RwLmNuL3VwbG9hZF8wMS91cGxvYWQvMjAyNjEyMTMvMjAyNjEyMTMwMTQ4MjczMjU1MC5wbmc.png",
+        "格式": "png",
+        "宽度": 680,
+        "高度": 917,
+        "宽高比": 0.742,
+        "是否竖屏封面": true,
+        "是否可正常访问": "是（HTTP 200）",
+        "对应内容": {
+          "状态": "未获取",
+          "原因": "未与具体卡片/内容 ID 建立可靠关联"
+        },
+        "识别依据": "DOM 中自然尺寸为竖屏的图片（通用竖版封面特征）"
+      },
+      {
+        "原始图片_URL": "blob:https://chengguodj.com/486a4aea-5b6f-44a0-93b5-2f97ea438ef9",
+        "格式": "com/486a4aea-5b6f-44a0-93b5-2f97ea438ef9",
+        "宽度": 288,
+        "高度": 370,
+        "宽高比": 0.778,
+        "是否竖屏封面": true,
+        "是否可正常访问": "是（HTTP 200）",
+        "对应内容": {
+          "状态": "未获取",
+          "原因": "未与具体卡片/内容 ID 建立可靠关联"
+        },
+        "识别依据": "DOM 中自然尺寸为竖屏的图片（通用竖版封面特征）"
+      },
+      {
+        "原始图片_URL": "blob:https://chengguodj.com/bc25fd5a-fd43-4d79-8e37-5d899129538e",
+        "格式": "com/bc25fd5a-fd43-4d79-8e37-5d899129538e",
+        "宽度": 676,
+        "高度": 903,
+        "宽高比": 0.749,
+        "是否竖屏封面": true,
+        "是否可正常访问": "是（HTTP 200）",
+        "对应内容": {
+          "状态": "未获取",
+          "原因": "未与具体卡片/内容 ID 建立可靠关联"
+        },
+        "识别依据": "DOM 中自然尺寸为竖屏的图片（通用竖版封面特征）"
+      },
+      {
+        "原始图片_URL": "blob:https://chengguodj.com/7c0079a1-980f-4dcd-bc03-d072ca080ebe",
+        "格式": "com/7c0079a1-980f-4dcd-bc03-d072ca080ebe",
+        "宽度": 720,
+        "高度": 1280,
+        "宽高比": 0.562,
+        "是否竖屏封面": true,
+        "是否可正常访问": "是（HTTP 200）",
+        "对应内容": {
+          "状态": "未获取",
+          "原因": "未与具体卡片/内容 ID 建立可靠关联"
+        },
+        "识别依据": "DOM 中自然尺寸为竖屏的图片（通用竖版封面特征）"
+      },
+      {
+        "原始图片_URL": "blob:https://chengguodj.com/a424b438-a680-49a0-bfc3-1d5a3c346c31",
+        "格式": "com/a424b438-a680-49a0-bfc3-1d5a3c346c31",
+        "宽度": 288,
+        "高度": 370,
+        "宽高比": 0.778,
+        "是否竖屏封面": true,
+        "是否可正常访问": "是（HTTP 200）",
+        "对应内容": {
+          "状态": "未获取",
+          "原因": "未与具体卡片/内容 ID 建立可靠关联"
+        },
+        "识别依据": "DOM 中自然尺寸为竖屏的图片（通用竖版封面特征）"
+      },
+      {
+        "原始图片_URL": "blob:https://chengguodj.com/eee4ae5f-2be1-4529-9179-18e5f63ff62f",
+        "格式": "com/eee4ae5f-2be1-4529-9179-18e5f63ff62f",
+        "宽度": 288,
+        "高度": 370,
+        "宽高比": 0.778,
+        "是否竖屏封面": true,
+        "是否可正常访问": "是（HTTP 200）",
+        "对应内容": {
+          "状态": "未获取",
+          "原因": "未与具体卡片/内容 ID 建立可靠关联"
+        },
+        "识别依据": "DOM 中自然尺寸为竖屏的图片（通用竖版封面特征）"
+      },
+      {
+        "原始图片_URL": "blob:https://chengguodj.com/36e56124-a3c2-437d-856f-db0046678a0d",
+        "格式": "com/36e56124-a3c2-437d-856f-db0046678a0d",
+        "宽度": 288,
+        "高度": 370,
+        "宽高比": 0.778,
+        "是否竖屏封面": true,
+        "是否可正常访问": "是（HTTP 200）",
+        "对应内容": {
+          "状态": "未获取",
+          "原因": "未与具体卡片/内容 ID 建立可靠关联"
+        },
+        "识别依据": "DOM 中自然尺寸为竖屏的图片（通用竖版封面特征）"
+      },
+      {
+        "原始图片_URL": "blob:https://chengguodj.com/e4f4111d-4803-4139-8442-c34f70bb56c1",
+        "格式": "com/e4f4111d-4803-4139-8442-c34f70bb56c1",
+        "宽度": 288,
+        "高度": 370,
+        "宽高比": 0.778,
+        "是否竖屏封面": true,
+        "是否可正常访问": "是（HTTP 200）",
+        "对应内容": {
+          "状态": "未获取",
+          "原因": "未与具体卡片/内容 ID 建立可靠关联"
+        },
+        "识别依据": "DOM 中自然尺寸为竖屏的图片（通用竖版封面特征）"
+      },
+      {
+        "原始图片_URL": "blob:https://chengguodj.com/b116bc6e-fadf-4ab7-95e2-50ea12ac9131",
+        "格式": "com/b116bc6e-fadf-4ab7-95e2-50ea12ac9131",
+        "宽度": 288,
+        "高度": 370,
+        "宽高比": 0.778,
+        "是否竖屏封面": true,
+        "是否可正常访问": "是（HTTP 200）",
+        "对应内容": {
+          "状态": "未获取",
+          "原因": "未与具体卡片/内容 ID 建立可靠关联"
+        },
+        "识别依据": "DOM 中自然尺寸为竖屏的图片（通用竖版封面特征）"
+      },
+      {
+        "原始图片_URL": "blob:https://chengguodj.com/96903779-a255-4c6a-ae01-a3f9d2531776",
+        "格式": "com/96903779-a255-4c6a-ae01-a3f9d2531776",
+        "宽度": 680,
+        "高度": 917,
+        "宽高比": 0.742,
+        "是否竖屏封面": true,
+        "是否可正常访问": "是（HTTP 200）",
+        "对应内容": {
+          "状态": "未获取",
+          "原因": "未与具体卡片/内容 ID 建立可靠关联"
+        },
+        "识别依据": "DOM 中自然尺寸为竖屏的图片（通用竖版封面特征）"
+      },
+      {
+        "原始图片_URL": "blob:https://chengguodj.com/725c23b6-cce1-4c7d-9451-60755d4b4892",
+        "格式": "com/725c23b6-cce1-4c7d-9451-60755d4b4892",
+        "宽度": 288,
+        "高度": 370,
+        "宽高比": 0.778,
+        "是否竖屏封面": true,
+        "是否可正常访问": "是（HTTP 200）",
+        "对应内容": {
+          "状态": "未获取",
+          "原因": "未与具体卡片/内容 ID 建立可靠关联"
+        },
+        "识别依据": "DOM 中自然尺寸为竖屏的图片（通用竖版封面特征）"
+      },
+      {
+        "原始图片_URL": "blob:https://chengguodj.com/80096602-e08c-4b79-839e-65e4361d6025",
+        "格式": "com/80096602-e08c-4b79-839e-65e4361d6025",
+        "宽度": 288,
+        "高度": 370,
+        "宽高比": 0.778,
+        "是否竖屏封面": true,
+        "是否可正常访问": "是（HTTP 200）",
+        "对应内容": {
+          "状态": "未获取",
+          "原因": "未与具体卡片/内容 ID 建立可靠关联"
+        },
+        "识别依据": "DOM 中自然尺寸为竖屏的图片（通用竖版封面特征）"
+      },
+      {
+        "原始图片_URL": "blob:https://chengguodj.com/c1dfa20f-e1d1-4616-a7c6-e83d43e44114",
+        "格式": "com/c1dfa20f-e1d1-4616-a7c6-e83d43e44114",
+        "宽度": 288,
+        "高度": 370,
+        "宽高比": 0.778,
+        "是否竖屏封面": true,
+        "是否可正常访问": "是（HTTP 200）",
+        "对应内容": {
+          "状态": "未获取",
+          "原因": "未与具体卡片/内容 ID 建立可靠关联"
+        },
+        "识别依据": "DOM 中自然尺寸为竖屏的图片（通用竖版封面特征）"
+      },
+      {
+        "原始图片_URL": "blob:https://chengguodj.com/d19a956c-807b-46f7-8be7-b2b2fb3fc3fd",
+        "格式": "com/d19a956c-807b-46f7-8be7-b2b2fb3fc3fd",
+        "宽度": 680,
+        "高度": 917,
+        "宽高比": 0.742,
+        "是否竖屏封面": true,
+        "是否可正常访问": "是（HTTP 200）",
+        "对应内容": {
+          "状态": "未获取",
+          "原因": "未与具体卡片/内容 ID 建立可靠关联"
+        },
+        "识别依据": "DOM 中自然尺寸为竖屏的图片（通用竖版封面特征）"
+      },
+      {
+        "原始图片_URL": "blob:https://chengguodj.com/f529d610-7a60-45c9-befc-644dd89bc697",
+        "格式": "com/f529d610-7a60-45c9-befc-644dd89bc697",
+        "宽度": 680,
+        "高度": 917,
+        "宽高比": 0.742,
+        "是否竖屏封面": true,
+        "是否可正常访问": "是（HTTP 200）",
+        "对应内容": {
+          "状态": "未获取",
+          "原因": "未与具体卡片/内容 ID 建立可靠关联"
+        },
+        "识别依据": "DOM 中自然尺寸为竖屏的图片（通用竖版封面特征）"
+      }
+    ],
+    "图片技术特征": {
+      "懒加载图片数": 0,
+      "srcset图片数": 0,
+      "Base64图片数": 93,
+      "Blob图片数": 32,
+      "Canvas元素数": 0,
+      "背景图元素数": 1,
+      "说明": "依据浏览器侧 DOM 探测，未观察到即标注 0，不猜测"
+    },
+    "Logo_广告_头像_装饰图过滤": "已按通用命名/尺寸特征过滤，不保留为封面"
+  },
+  "封面图片": "未获取",
+  "内容_ID_与剧集_ID": {
+    "接口中出现的ID参数": [
+      "hidv2=7572705725836427526"
+    ],
+    "剧集ID或编号线索": [
+      {
+        "episode_number": 2
+      },
+      {
+        "episode_number": 3
+      },
+      {
+        "episode_number": 4
+      },
+      {
+        "episode_number": 5
+      },
+      {
+        "episode_number": 6
+      }
+    ],
+    "说明": "ID 来自实际请求参数与响应字段；与内容的对应关系见数据关联关系（标注验证等级）"
+  },
+  "数据关联关系": {
+    "关系总数": 61,
+    "已验证关系数": 49,
+    "推断关系数": 12,
+    "关系样例": [
+      {
+        "起点": "触发播放: 立即播放",
+        "起点类型": "主动操作",
+        "终点": "https://mc.yandex.com/clmap/113211529?page-url=https%3A%2F%2Fchengguodj.com%2F&pointer-click=rn%3A787442243%3Ax%3A-45309%3Ay%3A-1004870%3At%3A27%3Ap%3A%3BAA2%C2%84AA1A%C2%89AA1%3AX%3A0%3AY%3A100&hidv2=7572698906772898054&browser-info=u%3A179775475339904995%3Av%3A2760%3Avf%3A1o9yozp1w9m7xqhxhzlumx0p6kwv5n%3Arqnl%3A1%3Ast%3A1797754757",
+        "终点类型": "接口请求（api）",
+        "关系": "操作触发接口",
+        "证据": "该请求在动作 #act-0001 的时间窗口内由浏览器原生事件产生",
+        "验证等级": "已通过实际操作验证"
+      },
+      {
+        "起点": "触发播放: 立即播放",
+        "起点类型": "主动操作",
+        "终点": "https://13.251.240.155:15212/api/eventTracking/batchReport.json",
+        "终点类型": "接口请求（api）",
+        "关系": "操作触发接口",
+        "证据": "该请求在动作 #act-0001 的时间窗口内由浏览器原生事件产生",
+        "验证等级": "已通过实际操作验证"
+      },
+      {
+        "起点": "触发播放: 立即播放",
+        "起点类型": "主动操作",
+        "终点": "https://18.142.241.160:15212/api/eventTracking/batchReport.json",
+        "终点类型": "接口请求（api）",
+        "关系": "操作触发接口",
+        "证据": "该请求在动作 #act-0001 的时间窗口内由浏览器原生事件产生",
+        "验证等级": "已通过实际操作验证"
+      },
+      {
+        "起点": "触发播放: 立即播放",
+        "起点类型": "主动操作",
+        "终点": "https://47.131.96.25:15212/api/eventTracking/batchReport.json",
+        "终点类型": "接口请求（api）",
+        "关系": "操作触发接口",
+        "证据": "该请求在动作 #act-0001 的时间窗口内由浏览器原生事件产生",
+        "验证等级": "已通过实际操作验证"
+      },
+      {
+        "起点": "触发播放: 立即播放",
+        "起点类型": "主动操作",
+        "终点": "https://dapi.7492174694.icu/api/eventTracking/batchReport.json",
+        "终点类型": "接口请求（api）",
+        "关系": "操作触发接口",
+        "证据": "该请求在动作 #act-0001 的时间窗口内由浏览器原生事件产生",
+        "验证等级": "已通过实际操作验证"
+      },
+      {
+        "起点": "触发播放: 立即播放",
+        "起点类型": "主动操作",
+        "终点": "https://dapi.b77f3c6de9.icu/api/eventTracking/batchReport.json",
+        "终点类型": "接口请求（api）",
+        "关系": "操作触发接口",
+        "证据": "该请求在动作 #act-0001 的时间窗口内由浏览器原生事件产生",
+        "验证等级": "已通过实际操作验证"
+      },
+      {
+        "起点": "触发播放: 立即播放",
+        "起点类型": "主动操作",
+        "终点": "https://dapi.b7a9447921.icu/api/eventTracking/batchReport.json",
+        "终点类型": "接口请求（api）",
+        "关系": "操作触发接口",
+        "证据": "该请求在动作 #act-0001 的时间窗口内由浏览器原生事件产生",
+        "验证等级": "已通过实际操作验证"
+      },
+      {
+        "起点": "触发播放: 立即播放",
+        "起点类型": "主动操作",
+        "终点": "https://dapi.fb7eae129f.icu/api/eventTracking/batchReport.json",
+        "终点类型": "接口请求（api）",
+        "关系": "操作触发接口",
+        "证据": "该请求在动作 #act-0001 的时间窗口内由浏览器原生事件产生",
+        "验证等级": "已通过实际操作验证"
+      },
+      {
+        "起点": "触发播放: 立即播放",
+        "起点类型": "主动操作",
+        "终点": "https://mc.yandex.com/clmap/113211529?page-url=https%3A%2F%2Fchengguodj.com%2F&pointer-click=rn%3A634412603%3Ax%3A-45309%3Ay%3A-1004870%3At%3A41%3Ap%3AW%3BAA2%C2%84AA1A%C2%89AA1%3AX%3A0%3AY%3A100&hidv2=7572698906772898054&browser-info=u%3A179775475339904995%3Av%3A2760%3Avf%3A1o9yozp1w9m7xqhxhzlumx0p6kwv5n%3Arqnl%3A1%3Ast%3A1797754758",
+        "终点类型": "接口请求（api）",
+        "关系": "操作触发接口",
+        "证据": "该请求在动作 #act-0002 的时间窗口内由浏览器原生事件产生",
+        "验证等级": "已通过实际操作验证"
+      },
+      {
+        "起点": "触发播放: 立即播放",
+        "起点类型": "主动操作",
+        "终点": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/episodes/1",
+        "终点类型": "接口请求（episode_list）",
+        "关系": "操作触发接口",
+        "证据": "该请求在动作 #act-0002 的时间窗口内由浏览器原生事件产生",
+        "验证等级": "已通过实际操作验证"
+      }
+    ],
+    "完整关系": "见 technical.json 的「数据关联关系」",
+    "说明": "「已通过实际操作验证」= 请求确实在对应操作窗口内发生；「基于字段与参数名的推断」= 仅由 URL/字段名推断，需人工确认"
+  }
+}

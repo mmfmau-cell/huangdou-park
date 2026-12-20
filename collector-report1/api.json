@@ -1,0 +1,3927 @@
+{
+  "说明": "仅保留与业务有关的接口；凭据已脱敏；响应 JSON 保留数据结构与关键字段，长数组/长字符串已裁剪并标注。",
+  "数据状态": "已获取",
+  "接口数": 22,
+  "角色覆盖": {
+    "剧集列表接口": 5,
+    "详情接口": 8,
+    "分类列表接口": 2,
+    "首页列表接口": 1,
+    "用途待确认的候选接口": 6
+  },
+  "未获取的接口类型": [
+    {
+      "类型": "播放地址接口",
+      "状态": "未获取",
+      "原因": "本次浏览过程未产生命中该通用业务特征的请求"
+    },
+    {
+      "类型": "搜索接口",
+      "状态": "未获取",
+      "原因": "本次浏览过程未产生命中该通用业务特征的请求"
+    }
+  ],
+  "筛选统计": {
+    "无关静态资源/文档": 288,
+    "广告/统计/埋点/心跳": 24,
+    "非接口请求": 1,
+    "相同响应内容去重": 1,
+    "用途不明候选仅保留": 6,
+    "用途不明候选丢弃": 5,
+    "同角色超量折叠": 44
+  },
+  "接口": [
+    {
+      "id": "req-000119",
+      "role": "episode_list",
+      "purpose": "剧集列表接口",
+      "identification": "URL/参数命中通用特征: episode, episodes",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/episodes/1",
+      "method": "POST",
+      "query_params": {},
+      "post_params": {
+        "page_view": "1"
+      },
+      "request_headers": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept": "application/json",
+        "content-type": "application/json"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-1021754236/1",
+      "occurrences": 3,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797754778,
+        "data": "CeuYG8tNc6YoldQI/+EpcfA0SKAxXQbMgowRpk3MUie3+YlGwU0NxZmFh5XSnYN/7ysK7NAlFGld4rIjnLkkzFn/NsOJC1QJ7yusHrfSv3B5jKsXsFYXxQgJjp/wS3/d6FcXRYcBoyk2zjYVidnejGJCt5MgapKOiGOijaFp3hEyAKn0udCGGJZA8uAhRBHABXrXtd+vfNR4Iq+fTlov+3btIkE+OVW1hILmqm8vhDzmTv+m…[已截断，原长 8088 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null,
+      "字段说明": [
+        {
+          "字段": "errcode",
+          "路径样例": "$.errcode",
+          "类型": "int",
+          "含义": "响应状态与提示",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "0"
+        },
+        {
+          "字段": "timestamp",
+          "路径样例": "$.timestamp",
+          "类型": "int",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "1797754778"
+        },
+        {
+          "字段": "data",
+          "路径样例": "$.data",
+          "类型": "long_string",
+          "含义": "列表/数据体",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "CeuYG8tNc6YoldQI/+EpcfA0SKAxXQbMgowRpk3MUie3+YlGwU0NxZmFh5XSnYN/7ysK7NAlFGld4rIjnLkkzFn/NsOJC1QJ7yusHrfSv3B5jKsXsFYXxQgJjp/wS3/d6FcXRYcBoyk2zjYVidnejGJCt5MgapKO"
+        },
+        {
+          "字段": "sign",
+          "路径样例": "$.sign",
+          "类型": "string",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "***REDACTED***"
+        }
+      ],
+      "列表元素结构": {
+        "状态": "未获取",
+        "原因": "响应中未发现对象数组"
+      },
+      "必要请求头": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept": "application/json",
+        "content-type": "application/json"
+      },
+      "动态签名与时效参数": [
+        {
+          "参数": "{\n  \"page_view\": 1\n}",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        }
+      ],
+      "响应是否疑似加密": {
+        "疑似": true,
+        "字段": "data",
+        "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+        "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "动作ID": "act-0002",
+        "类型": "play",
+        "说明": "触发播放: 立即播放",
+        "验证等级": "已通过实际操作验证"
+      },
+      "关键响应数据": {
+        "errcode": 0,
+        "timestamp": 1797754778,
+        "data": "CeuYG8tNc6YoldQI/+EpcfA0SKAxXQbMgowRpk3MUie3+YlGwU0NxZmFh5XSnYN/7ysK7NAlFGld4rIjnLkkzFn/NsOJC1QJ7yusHrfSv3B5jKsXsFYXxQgJjp/wS3/d6FcXRYcBoyk2zjYVidnejGJCt5MgapKOiGOijaFp3hEyAKn0udCGGJZA8uAhRBHABXrXtd+vfNR4Iq+fTlov+3btIkE+OVW1hILmqm8vhDzmTv+m…[已截断，原长 8088 字符]",
+        "sign": "***REDACTED***"
+      }
+    },
+    {
+      "id": "req-000180",
+      "role": "episode_list",
+      "purpose": "剧集列表接口",
+      "identification": "URL/参数命中通用特征: episode, episodes",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/episodes/2",
+      "method": "POST",
+      "query_params": {},
+      "post_params": {
+        "page_view": "1"
+      },
+      "request_headers": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept": "application/json",
+        "content-type": "application/json"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-1021754236/2",
+      "occurrences": 2,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797754779,
+        "data": "CeuYG8tNc6YoldQI/+EpcfA0SKAxXQbMgowRpk3MUie3+YlGwU0NxZmFh5XSnYN/7ysK7NAlFGld4rIjnLkkzFn/NsOJC1QJ7yusHrfSv3B5jKsXsFYXxQgJjp/wS3/d6FcXRYcBoyk2zjYVidnejGJCt5MgapKOiGOijaFp3hEyAKn0udCGGJZA8uAhRBHABXrXtd+vfNR4Iq+fTlov+3btIkE+OVW1hILmqm8vhDzmTv+m…[已截断，原长 8128 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null,
+      "字段说明": [
+        {
+          "字段": "errcode",
+          "路径样例": "$.errcode",
+          "类型": "int",
+          "含义": "响应状态与提示",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "0"
+        },
+        {
+          "字段": "timestamp",
+          "路径样例": "$.timestamp",
+          "类型": "int",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "1797754779"
+        },
+        {
+          "字段": "data",
+          "路径样例": "$.data",
+          "类型": "long_string",
+          "含义": "列表/数据体",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "CeuYG8tNc6YoldQI/+EpcfA0SKAxXQbMgowRpk3MUie3+YlGwU0NxZmFh5XSnYN/7ysK7NAlFGld4rIjnLkkzFn/NsOJC1QJ7yusHrfSv3B5jKsXsFYXxQgJjp/wS3/d6FcXRYcBoyk2zjYVidnejGJCt5MgapKO"
+        },
+        {
+          "字段": "sign",
+          "路径样例": "$.sign",
+          "类型": "string",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "***REDACTED***"
+        }
+      ],
+      "列表元素结构": {
+        "状态": "未获取",
+        "原因": "响应中未发现对象数组"
+      },
+      "必要请求头": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept": "application/json",
+        "content-type": "application/json"
+      },
+      "动态签名与时效参数": [
+        {
+          "参数": "{\n  \"page_view\": 1\n}",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        }
+      ],
+      "响应是否疑似加密": {
+        "疑似": true,
+        "字段": "data",
+        "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+        "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "动作ID": "act-0005",
+        "类型": "episode",
+        "说明": "切换剧集: 2",
+        "验证等级": "已通过实际操作验证"
+      },
+      "关键响应数据": {
+        "errcode": 0,
+        "timestamp": 1797754779,
+        "data": "CeuYG8tNc6YoldQI/+EpcfA0SKAxXQbMgowRpk3MUie3+YlGwU0NxZmFh5XSnYN/7ysK7NAlFGld4rIjnLkkzFn/NsOJC1QJ7yusHrfSv3B5jKsXsFYXxQgJjp/wS3/d6FcXRYcBoyk2zjYVidnejGJCt5MgapKOiGOijaFp3hEyAKn0udCGGJZA8uAhRBHABXrXtd+vfNR4Iq+fTlov+3btIkE+OVW1hILmqm8vhDzmTv+m…[已截断，原长 8128 字符]",
+        "sign": "***REDACTED***"
+      }
+    },
+    {
+      "id": "req-000248",
+      "role": "episode_list",
+      "purpose": "剧集列表接口",
+      "identification": "URL/参数命中通用特征: episode, episodes",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/episodes/3",
+      "method": "POST",
+      "query_params": {},
+      "post_params": {
+        "page_view": "1"
+      },
+      "request_headers": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept": "application/json",
+        "content-type": "application/json"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-1021754236/3",
+      "occurrences": 2,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797754782,
+        "data": "CeuYG8tNc6YoldQI/+EpcfA0SKAxXQbMgowRpk3MUie3+YlGwU0NxZmFh5XSnYN/7ysK7NAlFGld4rIjnLkkzFn/NsOJC1QJ7yusHrfSv3B5jKsXsFYXxQgJjp/wS3/d6FcXRYcBoyk2zjYVidnejGJCt5MgapKOiGOijaFp3hEyAKn0udCGGJZA8uAhRBHABXrXtd+vfNR4Iq+fTlov+3btIkE+OVW1hILmqm8vhDzmTv+m…[已截断，原长 8384 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null,
+      "字段说明": [
+        {
+          "字段": "errcode",
+          "路径样例": "$.errcode",
+          "类型": "int",
+          "含义": "响应状态与提示",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "0"
+        },
+        {
+          "字段": "timestamp",
+          "路径样例": "$.timestamp",
+          "类型": "int",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "1797754782"
+        },
+        {
+          "字段": "data",
+          "路径样例": "$.data",
+          "类型": "long_string",
+          "含义": "列表/数据体",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "CeuYG8tNc6YoldQI/+EpcfA0SKAxXQbMgowRpk3MUie3+YlGwU0NxZmFh5XSnYN/7ysK7NAlFGld4rIjnLkkzFn/NsOJC1QJ7yusHrfSv3B5jKsXsFYXxQgJjp/wS3/d6FcXRYcBoyk2zjYVidnejGJCt5MgapKO"
+        },
+        {
+          "字段": "sign",
+          "路径样例": "$.sign",
+          "类型": "string",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "***REDACTED***"
+        }
+      ],
+      "列表元素结构": {
+        "状态": "未获取",
+        "原因": "响应中未发现对象数组"
+      },
+      "必要请求头": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept": "application/json",
+        "content-type": "application/json"
+      },
+      "动态签名与时效参数": [
+        {
+          "参数": "{\n  \"page_view\": 1\n}",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        }
+      ],
+      "响应是否疑似加密": {
+        "疑似": true,
+        "字段": "data",
+        "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+        "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "动作ID": "act-0008",
+        "类型": "episode",
+        "说明": "切换剧集: 3",
+        "验证等级": "已通过实际操作验证"
+      },
+      "关键响应数据": {
+        "errcode": 0,
+        "timestamp": 1797754782,
+        "data": "CeuYG8tNc6YoldQI/+EpcfA0SKAxXQbMgowRpk3MUie3+YlGwU0NxZmFh5XSnYN/7ysK7NAlFGld4rIjnLkkzFn/NsOJC1QJ7yusHrfSv3B5jKsXsFYXxQgJjp/wS3/d6FcXRYcBoyk2zjYVidnejGJCt5MgapKOiGOijaFp3hEyAKn0udCGGJZA8uAhRBHABXrXtd+vfNR4Iq+fTlov+3btIkE+OVW1hILmqm8vhDzmTv+m…[已截断，原长 8384 字符]",
+        "sign": "***REDACTED***"
+      }
+    },
+    {
+      "id": "req-000427",
+      "role": "episode_list",
+      "purpose": "剧集列表接口",
+      "identification": "URL/参数命中通用特征: episode, episodes",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/episodes/2",
+      "method": "POST",
+      "query_params": {},
+      "post_params": {},
+      "request_headers": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept": "application/json",
+        "content-type": "application/json"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-1021754236/3",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797754808,
+        "data": "CeuYG8tNc6YoldQI/+EpcfA0SKAxXQbMgowRpk3MUie3+YlGwU0NxZmFh5XSnYN/7ysK7NAlFGld4rIjnLkkzFn/NsOJC1QJ7yusHrfSv3B5jKsXsFYXxQgJjp/wS3/d6FcXRYcBoyk2zjYVidnejGJCt5MgapKOiGOijaFp3hEyAKn0udCGGJZA8uAhRBHABXrXtd+vfNR4Iq+fTlov+3btIkE+OVW1hILmqm8vhDzmTv+m…[已截断，原长 8128 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null,
+      "字段说明": [
+        {
+          "字段": "errcode",
+          "路径样例": "$.errcode",
+          "类型": "int",
+          "含义": "响应状态与提示",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "0"
+        },
+        {
+          "字段": "timestamp",
+          "路径样例": "$.timestamp",
+          "类型": "int",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "1797754808"
+        },
+        {
+          "字段": "data",
+          "路径样例": "$.data",
+          "类型": "long_string",
+          "含义": "列表/数据体",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "CeuYG8tNc6YoldQI/+EpcfA0SKAxXQbMgowRpk3MUie3+YlGwU0NxZmFh5XSnYN/7ysK7NAlFGld4rIjnLkkzFn/NsOJC1QJ7yusHrfSv3B5jKsXsFYXxQgJjp/wS3/d6FcXRYcBoyk2zjYVidnejGJCt5MgapKO"
+        },
+        {
+          "字段": "sign",
+          "路径样例": "$.sign",
+          "类型": "string",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "***REDACTED***"
+        }
+      ],
+      "列表元素结构": {
+        "状态": "未获取",
+        "原因": "响应中未发现对象数组"
+      },
+      "必要请求头": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept": "application/json",
+        "content-type": "application/json"
+      },
+      "动态签名与时效参数": {
+        "状态": "未获取",
+        "原因": "请求参数中未发现通用签名/时效特征"
+      },
+      "响应是否疑似加密": {
+        "疑似": true,
+        "字段": "data",
+        "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+        "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "关键响应数据": {
+        "errcode": 0,
+        "timestamp": 1797754808,
+        "data": "CeuYG8tNc6YoldQI/+EpcfA0SKAxXQbMgowRpk3MUie3+YlGwU0NxZmFh5XSnYN/7ysK7NAlFGld4rIjnLkkzFn/NsOJC1QJ7yusHrfSv3B5jKsXsFYXxQgJjp/wS3/d6FcXRYcBoyk2zjYVidnejGJCt5MgapKOiGOijaFp3hEyAKn0udCGGJZA8uAhRBHABXrXtd+vfNR4Iq+fTlov+3btIkE+OVW1hILmqm8vhDzmTv+m…[已截断，原长 8128 字符]",
+        "sign": "***REDACTED***"
+      }
+    },
+    {
+      "id": "req-000428",
+      "role": "episode_list",
+      "purpose": "剧集列表接口",
+      "identification": "URL/参数命中通用特征: episode, episodes",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/episodes/4",
+      "method": "POST",
+      "query_params": {},
+      "post_params": {},
+      "request_headers": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept": "application/json",
+        "content-type": "application/json"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-1021754236/3",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797754811,
+        "data": "CeuYG8tNc6YoldQI/+EpcfA0SKAxXQbMgowRpk3MUie3+YlGwU0NxZmFh5XSnYN/7ysK7NAlFGld4rIjnLkkzFn/NsOJC1QJ7yusHrfSv3B5jKsXsFYXxQgJjp/wS3/d6FcXRYcBoyk2zjYVidnejGJCt5MgapKOiGOijaFp3hEyAKn0udCGGJZA8uAhRBHABXrXtd+vfNR4Iq+fTlov+3btIkE+OVW1hILmqm8vhDzmTv+m…[已截断，原长 8384 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null,
+      "字段说明": [
+        {
+          "字段": "errcode",
+          "路径样例": "$.errcode",
+          "类型": "int",
+          "含义": "响应状态与提示",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "0"
+        },
+        {
+          "字段": "timestamp",
+          "路径样例": "$.timestamp",
+          "类型": "int",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "1797754811"
+        },
+        {
+          "字段": "data",
+          "路径样例": "$.data",
+          "类型": "long_string",
+          "含义": "列表/数据体",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "CeuYG8tNc6YoldQI/+EpcfA0SKAxXQbMgowRpk3MUie3+YlGwU0NxZmFh5XSnYN/7ysK7NAlFGld4rIjnLkkzFn/NsOJC1QJ7yusHrfSv3B5jKsXsFYXxQgJjp/wS3/d6FcXRYcBoyk2zjYVidnejGJCt5MgapKO"
+        },
+        {
+          "字段": "sign",
+          "路径样例": "$.sign",
+          "类型": "string",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "***REDACTED***"
+        }
+      ],
+      "列表元素结构": {
+        "状态": "未获取",
+        "原因": "响应中未发现对象数组"
+      },
+      "必要请求头": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept": "application/json",
+        "content-type": "application/json"
+      },
+      "动态签名与时效参数": {
+        "状态": "未获取",
+        "原因": "请求参数中未发现通用签名/时效特征"
+      },
+      "响应是否疑似加密": {
+        "疑似": true,
+        "字段": "data",
+        "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+        "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "关键响应数据": {
+        "errcode": 0,
+        "timestamp": 1797754811,
+        "data": "CeuYG8tNc6YoldQI/+EpcfA0SKAxXQbMgowRpk3MUie3+YlGwU0NxZmFh5XSnYN/7ysK7NAlFGld4rIjnLkkzFn/NsOJC1QJ7yusHrfSv3B5jKsXsFYXxQgJjp/wS3/d6FcXRYcBoyk2zjYVidnejGJCt5MgapKOiGOijaFp3hEyAKn0udCGGJZA8uAhRBHABXrXtd+vfNR4Iq+fTlov+3btIkE+OVW1hILmqm8vhDzmTv+m…[已截断，原长 8384 字符]",
+        "sign": "***REDACTED***"
+      }
+    },
+    {
+      "id": "req-000128",
+      "role": "detail",
+      "purpose": "详情接口",
+      "identification": "URL/参数命中通用特征: drama",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236",
+      "method": "POST",
+      "query_params": {},
+      "post_params": {
+        "bundleId": "com.pwa.mater",
+        "version": "1.3.2",
+        "oauth_id": "KsC2h6pGgsmrKqLmBv81797754752842",
+        "oauth_type": "web",
+        "language": "zh",
+        "via": "pwa",
+        "trace_id": "StJPlgQjNXGy2TgUGgB1797754759742"
+      },
+      "request_headers": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded",
+        "accept-language": "zh-CN"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-1021754236/1",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797754757,
+        "data": "CeuYG8tNc6YoldQI/+EpcVeqyBHM5deZJDQOkyRN3ds3MqkEJd2njrzaPi3+Q+YzQS7n+Su1BAMpYtC5ogBbSW5BAHcXfzTxBhVwbXU94Wd0f4uXdu9wEzWWYPUUhMWmHWdKKc4Qs2RFH7/Bs0MehRCOV6YNPGrkmmvoW7tPpkeU9zGQZU81RWHcHfnXBlYXdShEATw68FBLFxguSMsrHyqgzD+VOXgV4q+ypDSP99AvmjNc…[已截断，原长 14892 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null,
+      "字段说明": [
+        {
+          "字段": "errcode",
+          "路径样例": "$.errcode",
+          "类型": "int",
+          "含义": "响应状态与提示",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "0"
+        },
+        {
+          "字段": "timestamp",
+          "路径样例": "$.timestamp",
+          "类型": "int",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "1797754757"
+        },
+        {
+          "字段": "data",
+          "路径样例": "$.data",
+          "类型": "long_string",
+          "含义": "列表/数据体",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "CeuYG8tNc6YoldQI/+EpcVeqyBHM5deZJDQOkyRN3ds3MqkEJd2njrzaPi3+Q+YzQS7n+Su1BAMpYtC5ogBbSW5BAHcXfzTxBhVwbXU94Wd0f4uXdu9wEzWWYPUUhMWmHWdKKc4Qs2RFH7/Bs0MehRCOV6YNPGrk"
+        },
+        {
+          "字段": "sign",
+          "路径样例": "$.sign",
+          "类型": "string",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "***REDACTED***"
+        }
+      ],
+      "列表元素结构": {
+        "状态": "未获取",
+        "原因": "响应中未发现对象数组"
+      },
+      "必要请求头": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded",
+        "accept-language": "zh-CN"
+      },
+      "动态签名与时效参数": [
+        {
+          "参数": "bundleId",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "version",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "oauth_id",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "oauth_type",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "language",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "token",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "trace_id",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        }
+      ],
+      "响应是否疑似加密": {
+        "疑似": true,
+        "字段": "data",
+        "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+        "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "动作ID": "act-0002",
+        "类型": "play",
+        "说明": "触发播放: 立即播放",
+        "验证等级": "已通过实际操作验证"
+      },
+      "关键响应数据": {
+        "errcode": 0,
+        "timestamp": 1797754757,
+        "data": "CeuYG8tNc6YoldQI/+EpcVeqyBHM5deZJDQOkyRN3ds3MqkEJd2njrzaPi3+Q+YzQS7n+Su1BAMpYtC5ogBbSW5BAHcXfzTxBhVwbXU94Wd0f4uXdu9wEzWWYPUUhMWmHWdKKc4Qs2RFH7/Bs0MehRCOV6YNPGrkmmvoW7tPpkeU9zGQZU81RWHcHfnXBlYXdShEATw68FBLFxguSMsrHyqgzD+VOXgV4q+ypDSP99AvmjNc…[已截断，原长 14892 字符]",
+        "sign": "***REDACTED***"
+      }
+    },
+    {
+      "id": "req-000129",
+      "role": "detail",
+      "purpose": "详情接口",
+      "identification": "URL/参数命中通用特征: drama",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/comments?page=1&page_size=20&episode_number=1",
+      "method": "POST",
+      "query_params": {
+        "page": "1",
+        "page_size": "20",
+        "episode_number": "1"
+      },
+      "post_params": {
+        "bundleId": "com.pwa.mater",
+        "version": "1.3.2",
+        "oauth_id": "KsC2h6pGgsmrKqLmBv81797754752842",
+        "oauth_type": "web",
+        "language": "zh",
+        "via": "pwa",
+        "trace_id": "uDvJYdUJDnSaXb2Oh9k1797754759742"
+      },
+      "request_headers": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded",
+        "accept-language": "zh-CN"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-1021754236/1",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797754757,
+        "data": "CeuYG8tNc6YoldQI/+EpcSI/qbrYrOD4wP54O4qyMMs+1ONoQAClRSUkNrG2EqhJ5cUq2VwGbq2lusxs33wETJkJnmVlQVHFMws9uYzqE7I3h3GxNivtWpUrYqZs56q53vbKwyyVqZd425zxG7vNsZQG/vUDqYogLf98lRebdohmPlXyPhjbeyqE53SVkugMlZazMmx7+sQGZm991Nfe7ZKuqnJl4yfEJSOf35H/oknQ0Gb5…[已截断，原长 256 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null,
+      "字段说明": [
+        {
+          "字段": "errcode",
+          "路径样例": "$.errcode",
+          "类型": "int",
+          "含义": "响应状态与提示",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "0"
+        },
+        {
+          "字段": "timestamp",
+          "路径样例": "$.timestamp",
+          "类型": "int",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "1797754757"
+        },
+        {
+          "字段": "data",
+          "路径样例": "$.data",
+          "类型": "long_string",
+          "含义": "列表/数据体",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "CeuYG8tNc6YoldQI/+EpcSI/qbrYrOD4wP54O4qyMMs+1ONoQAClRSUkNrG2EqhJ5cUq2VwGbq2lusxs33wETJkJnmVlQVHFMws9uYzqE7I3h3GxNivtWpUrYqZs56q53vbKwyyVqZd425zxG7vNsZQG/vUDqYog"
+        },
+        {
+          "字段": "sign",
+          "路径样例": "$.sign",
+          "类型": "string",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "***REDACTED***"
+        }
+      ],
+      "列表元素结构": {
+        "状态": "未获取",
+        "原因": "响应中未发现对象数组"
+      },
+      "必要请求头": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded",
+        "accept-language": "zh-CN"
+      },
+      "动态签名与时效参数": [
+        {
+          "参数": "page",
+          "位置": "query",
+          "类别": "有效期参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "page_size",
+          "位置": "query",
+          "类别": "有效期参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "episode_number",
+          "位置": "query",
+          "类别": "有效期参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "bundleId",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "version",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "oauth_id",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "oauth_type",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "language",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "token",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "trace_id",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        }
+      ],
+      "响应是否疑似加密": {
+        "疑似": true,
+        "字段": "data",
+        "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+        "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "动作ID": "act-0002",
+        "类型": "play",
+        "说明": "触发播放: 立即播放",
+        "验证等级": "已通过实际操作验证"
+      },
+      "关键响应数据": {
+        "errcode": 0,
+        "timestamp": 1797754757,
+        "data": "CeuYG8tNc6YoldQI/+EpcSI/qbrYrOD4wP54O4qyMMs+1ONoQAClRSUkNrG2EqhJ5cUq2VwGbq2lusxs33wETJkJnmVlQVHFMws9uYzqE7I3h3GxNivtWpUrYqZs56q53vbKwyyVqZd425zxG7vNsZQG/vUDqYogLf98lRebdohmPlXyPhjbeyqE53SVkugMlZazMmx7+sQGZm991Nfe7ZKuqnJl4yfEJSOf35H/oknQ0Gb5…[已截断，原长 256 字符]",
+        "sign": "***REDACTED***"
+      }
+    },
+    {
+      "id": "req-000147",
+      "role": "detail",
+      "purpose": "详情接口",
+      "identification": "URL/参数命中通用特征: drama",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/comments?page=1&page_size=20&episode_number=1",
+      "method": "POST",
+      "query_params": {
+        "page": "1",
+        "page_size": "20",
+        "episode_number": "1"
+      },
+      "post_params": {
+        "bundleId": "com.pwa.mater",
+        "version": "1.3.2",
+        "oauth_id": "KsC2h6pGgsmrKqLmBv81797754752842",
+        "oauth_type": "web",
+        "language": "zh",
+        "via": "pwa",
+        "trace_id": "PgeYsHBeByA7LVVGiaZ1797754761146"
+      },
+      "request_headers": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded",
+        "accept-language": "zh-CN"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-1021754236/1",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797754759,
+        "data": "CeuYG8tNc6YoldQI/+EpcSI/qbrYrOD4wP54O4qyMMs+1ONoQAClRSUkNrG2EqhJ5cUq2VwGbq2lusxs33wETJkJnmVlQVHFMws9uYzqE7I3h3GxNivtWpUrYqZs56q53vbKwyyVqZd425zxG7vNsZQG/vUDqYogLf98lRebdoj5NImZXMB18MsS9yr2EJouZezbwPxcMPH1RibVkcLCTIyDDU+TNJTwaIALGI9vZZJCrduc…[已截断，原长 256 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null,
+      "字段说明": [
+        {
+          "字段": "errcode",
+          "路径样例": "$.errcode",
+          "类型": "int",
+          "含义": "响应状态与提示",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "0"
+        },
+        {
+          "字段": "timestamp",
+          "路径样例": "$.timestamp",
+          "类型": "int",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "1797754759"
+        },
+        {
+          "字段": "data",
+          "路径样例": "$.data",
+          "类型": "long_string",
+          "含义": "列表/数据体",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "CeuYG8tNc6YoldQI/+EpcSI/qbrYrOD4wP54O4qyMMs+1ONoQAClRSUkNrG2EqhJ5cUq2VwGbq2lusxs33wETJkJnmVlQVHFMws9uYzqE7I3h3GxNivtWpUrYqZs56q53vbKwyyVqZd425zxG7vNsZQG/vUDqYog"
+        },
+        {
+          "字段": "sign",
+          "路径样例": "$.sign",
+          "类型": "string",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "***REDACTED***"
+        }
+      ],
+      "列表元素结构": {
+        "状态": "未获取",
+        "原因": "响应中未发现对象数组"
+      },
+      "必要请求头": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded",
+        "accept-language": "zh-CN"
+      },
+      "动态签名与时效参数": [
+        {
+          "参数": "page",
+          "位置": "query",
+          "类别": "有效期参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "page_size",
+          "位置": "query",
+          "类别": "有效期参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "episode_number",
+          "位置": "query",
+          "类别": "有效期参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "bundleId",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "version",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "oauth_id",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "oauth_type",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "language",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "token",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "trace_id",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        }
+      ],
+      "响应是否疑似加密": {
+        "疑似": true,
+        "字段": "data",
+        "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+        "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "动作ID": "act-0003",
+        "类型": "play",
+        "说明": "触发播放: 立即播放",
+        "验证等级": "已通过实际操作验证"
+      },
+      "关键响应数据": {
+        "errcode": 0,
+        "timestamp": 1797754759,
+        "data": "CeuYG8tNc6YoldQI/+EpcSI/qbrYrOD4wP54O4qyMMs+1ONoQAClRSUkNrG2EqhJ5cUq2VwGbq2lusxs33wETJkJnmVlQVHFMws9uYzqE7I3h3GxNivtWpUrYqZs56q53vbKwyyVqZd425zxG7vNsZQG/vUDqYogLf98lRebdoj5NImZXMB18MsS9yr2EJouZezbwPxcMPH1RibVkcLCTIyDDU+TNJTwaIALGI9vZZJCrduc…[已截断，原长 256 字符]",
+        "sign": "***REDACTED***"
+      }
+    },
+    {
+      "id": "req-000176",
+      "role": "detail",
+      "purpose": "详情接口",
+      "identification": "URL/参数命中通用特征: drama",
+      "url": "https://api2.chengguodj.com/api/v1/dramas?page=1&sort=hot",
+      "method": "POST",
+      "query_params": {
+        "page": "1",
+        "sort": "hot"
+      },
+      "post_params": {
+        "bundleId": "com.pwa.mater",
+        "version": "1.3.2",
+        "oauth_id": "KsC2h6pGgsmrKqLmBv81797754752842",
+        "oauth_type": "web",
+        "language": "zh",
+        "via": "pwa",
+        "trace_id": "B4fYGPrmwVfRi5BS2Hu1797754761871"
+      },
+      "request_headers": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded",
+        "accept-language": "zh-CN"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/browse",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797754759,
+        "data": "CeuYG8tNc6YoldQI/+EpcQKtGk6Ae/kU3uboq/spi2+siV+4eoX+b5TF14LT+XCfwtqqGKEmc4sd7lRK9RnSPrgWQO/Xl5id4eY5aAUX9YcS5xSfNC9StQ+9X98PW5G714Q4Oy4ENJfeSd1yeAZGH7GmgjrwbpCZP8uJ/T0UOSpAiP+M6ai4U/eAtYdTbfVmP7KrmKBoAgIvcORYRc69ZZ4P9/yqnUtiettvL2ci8bPv6xvH…[已截断，原长 28120 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null,
+      "字段说明": [
+        {
+          "字段": "errcode",
+          "路径样例": "$.errcode",
+          "类型": "int",
+          "含义": "响应状态与提示",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "0"
+        },
+        {
+          "字段": "timestamp",
+          "路径样例": "$.timestamp",
+          "类型": "int",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "1797754759"
+        },
+        {
+          "字段": "data",
+          "路径样例": "$.data",
+          "类型": "long_string",
+          "含义": "列表/数据体",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "CeuYG8tNc6YoldQI/+EpcQKtGk6Ae/kU3uboq/spi2+siV+4eoX+b5TF14LT+XCfwtqqGKEmc4sd7lRK9RnSPrgWQO/Xl5id4eY5aAUX9YcS5xSfNC9StQ+9X98PW5G714Q4Oy4ENJfeSd1yeAZGH7GmgjrwbpCZ"
+        },
+        {
+          "字段": "sign",
+          "路径样例": "$.sign",
+          "类型": "string",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "***REDACTED***"
+        }
+      ],
+      "列表元素结构": {
+        "状态": "未获取",
+        "原因": "响应中未发现对象数组"
+      },
+      "必要请求头": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded",
+        "accept-language": "zh-CN"
+      },
+      "动态签名与时效参数": [
+        {
+          "参数": "page",
+          "位置": "query",
+          "类别": "有效期参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "sort",
+          "位置": "query",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "bundleId",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "version",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "oauth_id",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "oauth_type",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "language",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "token",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "trace_id",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        }
+      ],
+      "响应是否疑似加密": {
+        "疑似": true,
+        "字段": "data",
+        "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+        "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "动作ID": "act-0004",
+        "类型": "pagination",
+        "说明": "点击下一页: 更多",
+        "验证等级": "已通过实际操作验证"
+      },
+      "关键响应数据": {
+        "errcode": 0,
+        "timestamp": 1797754759,
+        "data": "CeuYG8tNc6YoldQI/+EpcQKtGk6Ae/kU3uboq/spi2+siV+4eoX+b5TF14LT+XCfwtqqGKEmc4sd7lRK9RnSPrgWQO/Xl5id4eY5aAUX9YcS5xSfNC9StQ+9X98PW5G714Q4Oy4ENJfeSd1yeAZGH7GmgjrwbpCZP8uJ/T0UOSpAiP+M6ai4U/eAtYdTbfVmP7KrmKBoAgIvcORYRc69ZZ4P9/yqnUtiettvL2ci8bPv6xvH…[已截断，原长 28120 字符]",
+        "sign": "***REDACTED***"
+      }
+    },
+    {
+      "id": "req-000201",
+      "role": "detail",
+      "purpose": "详情接口",
+      "identification": "URL/参数命中通用特征: drama",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/engagement",
+      "method": "POST",
+      "query_params": {},
+      "post_params": {
+        "bundleId": "com.pwa.mater",
+        "version": "1.3.2",
+        "oauth_id": "KsC2h6pGgsmrKqLmBv81797754752842",
+        "oauth_type": "web",
+        "language": "zh",
+        "via": "pwa",
+        "trace_id": "uGX1waYnavONGXuzMqa1797754765021"
+      },
+      "request_headers": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded;charset=UTF-8"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-1021754236/2",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797754765,
+        "data": "CeuYG8tNc6YoldQI/+Epcd5K4bJqtWrJb7LCvVd5vSNxTCaRhPh8505ooD9Wp3Wr7wduVMW9hVvVJjy5fIFE+dfYdtRhAoU4FPApHmuBOYxc3TAcJUBR+HdjefaYWI4AtJgAv4RgD5ZPRmuwf9U0kxHZFW+JduPVp2uDQvePqeiT4457mnZkkYpy5GzxWmq6uwRb1sQuBouW+mkgDTKJlg==",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null,
+      "字段说明": [
+        {
+          "字段": "errcode",
+          "路径样例": "$.errcode",
+          "类型": "int",
+          "含义": "响应状态与提示",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "0"
+        },
+        {
+          "字段": "timestamp",
+          "路径样例": "$.timestamp",
+          "类型": "int",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "1797754765"
+        },
+        {
+          "字段": "data",
+          "路径样例": "$.data",
+          "类型": "long_string",
+          "含义": "列表/数据体",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "CeuYG8tNc6YoldQI/+Epcd5K4bJqtWrJb7LCvVd5vSNxTCaRhPh8505ooD9Wp3Wr7wduVMW9hVvVJjy5fIFE+dfYdtRhAoU4FPApHmuBOYxc3TAcJUBR+HdjefaYWI4AtJgAv4RgD5ZPRmuwf9U0kxHZFW+JduPV"
+        },
+        {
+          "字段": "sign",
+          "路径样例": "$.sign",
+          "类型": "string",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "***REDACTED***"
+        }
+      ],
+      "列表元素结构": {
+        "状态": "未获取",
+        "原因": "响应中未发现对象数组"
+      },
+      "必要请求头": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded;charset=UTF-8"
+      },
+      "动态签名与时效参数": [
+        {
+          "参数": "bundleId",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "version",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "oauth_id",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "oauth_type",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "language",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "token",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "trace_id",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        }
+      ],
+      "响应是否疑似加密": {
+        "疑似": true,
+        "字段": "data",
+        "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+        "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "关键响应数据": {
+        "errcode": 0,
+        "timestamp": 1797754765,
+        "data": "CeuYG8tNc6YoldQI/+Epcd5K4bJqtWrJb7LCvVd5vSNxTCaRhPh8505ooD9Wp3Wr7wduVMW9hVvVJjy5fIFE+dfYdtRhAoU4FPApHmuBOYxc3TAcJUBR+HdjefaYWI4AtJgAv4RgD5ZPRmuwf9U0kxHZFW+JduPVp2uDQvePqeiT4457mnZkkYpy5GzxWmq6uwRb1sQuBouW+mkgDTKJlg==",
+        "sign": "***REDACTED***"
+      }
+    },
+    {
+      "id": "req-000202",
+      "role": "detail",
+      "purpose": "详情接口",
+      "identification": "URL/参数命中通用特征: drama",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236",
+      "method": "POST",
+      "query_params": {},
+      "post_params": {
+        "bundleId": "com.pwa.mater",
+        "version": "1.3.2",
+        "oauth_id": "KsC2h6pGgsmrKqLmBv81797754752842",
+        "oauth_type": "web",
+        "language": "zh",
+        "via": "pwa",
+        "trace_id": "IYBuY2BVGWsbzkSfoVI1797754765351"
+      },
+      "request_headers": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded;charset=UTF-8"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-1021754236/2",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797754765,
+        "data": "CeuYG8tNc6YoldQI/+EpcVeqyBHM5deZJDQOkyRN3ds3MqkEJd2njrzaPi3+Q+YzQS7n+Su1BAMpYtC5ogBbSW5BAHcXfzTxBhVwbXU94Wd0f4uXdu9wEzWWYPUUhMWmHWdKKc4Qs2RFH7/Bs0MehRCOV6YNPGrkmmvoW7tPpkeU9zGQZU81RWHcHfnXBlYXdShEATw68FBLFxguSMsrHyqgzD+VOXgV4q+ypDSP99AvmjNc…[已截断，原长 14892 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null,
+      "字段说明": [
+        {
+          "字段": "errcode",
+          "路径样例": "$.errcode",
+          "类型": "int",
+          "含义": "响应状态与提示",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "0"
+        },
+        {
+          "字段": "timestamp",
+          "路径样例": "$.timestamp",
+          "类型": "int",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "1797754765"
+        },
+        {
+          "字段": "data",
+          "路径样例": "$.data",
+          "类型": "long_string",
+          "含义": "列表/数据体",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "CeuYG8tNc6YoldQI/+EpcVeqyBHM5deZJDQOkyRN3ds3MqkEJd2njrzaPi3+Q+YzQS7n+Su1BAMpYtC5ogBbSW5BAHcXfzTxBhVwbXU94Wd0f4uXdu9wEzWWYPUUhMWmHWdKKc4Qs2RFH7/Bs0MehRCOV6YNPGrk"
+        },
+        {
+          "字段": "sign",
+          "路径样例": "$.sign",
+          "类型": "string",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "***REDACTED***"
+        }
+      ],
+      "列表元素结构": {
+        "状态": "未获取",
+        "原因": "响应中未发现对象数组"
+      },
+      "必要请求头": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded;charset=UTF-8"
+      },
+      "动态签名与时效参数": [
+        {
+          "参数": "bundleId",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "version",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "oauth_id",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "oauth_type",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "language",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "token",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "trace_id",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        }
+      ],
+      "响应是否疑似加密": {
+        "疑似": true,
+        "字段": "data",
+        "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+        "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "关键响应数据": {
+        "errcode": 0,
+        "timestamp": 1797754765,
+        "data": "CeuYG8tNc6YoldQI/+EpcVeqyBHM5deZJDQOkyRN3ds3MqkEJd2njrzaPi3+Q+YzQS7n+Su1BAMpYtC5ogBbSW5BAHcXfzTxBhVwbXU94Wd0f4uXdu9wEzWWYPUUhMWmHWdKKc4Qs2RFH7/Bs0MehRCOV6YNPGrkmmvoW7tPpkeU9zGQZU81RWHcHfnXBlYXdShEATw68FBLFxguSMsrHyqgzD+VOXgV4q+ypDSP99AvmjNc…[已截断，原长 14892 字符]",
+        "sign": "***REDACTED***"
+      }
+    },
+    {
+      "id": "req-000203",
+      "role": "detail",
+      "purpose": "详情接口",
+      "identification": "URL/参数命中通用特征: drama",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/comments?page=1&page_size=20&episode_number=2",
+      "method": "POST",
+      "query_params": {
+        "page": "1",
+        "page_size": "20",
+        "episode_number": "2"
+      },
+      "post_params": {
+        "bundleId": "com.pwa.mater",
+        "version": "1.3.2",
+        "oauth_id": "KsC2h6pGgsmrKqLmBv81797754752842",
+        "oauth_type": "web",
+        "language": "zh",
+        "via": "pwa",
+        "trace_id": "t6C6RqcdYhf6xrwvNnc1797754765351"
+      },
+      "request_headers": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded;charset=UTF-8"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-1021754236/2",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797754765,
+        "data": "CeuYG8tNc6YoldQI/+EpcSI/qbrYrOD4wP54O4qyMMs+1ONoQAClRSUkNrG2EqhJ5cUq2VwGbq2lusxs33wETJkJnmVlQVHFMws9uYzqE7I3h3GxNivtWpUrYqZs56q53vbKwyyVqZd425zxG7vNsZQG/vUDqYogLf98lRebdoiW1BwQPHmfzeYzIBqhQuYyYBd3+OeT3ncM01Ni9PeMtaIdvIYiJaBtHZomrnIhc+FlmTv/…[已截断，原长 256 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null,
+      "字段说明": [
+        {
+          "字段": "errcode",
+          "路径样例": "$.errcode",
+          "类型": "int",
+          "含义": "响应状态与提示",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "0"
+        },
+        {
+          "字段": "timestamp",
+          "路径样例": "$.timestamp",
+          "类型": "int",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "1797754765"
+        },
+        {
+          "字段": "data",
+          "路径样例": "$.data",
+          "类型": "long_string",
+          "含义": "列表/数据体",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "CeuYG8tNc6YoldQI/+EpcSI/qbrYrOD4wP54O4qyMMs+1ONoQAClRSUkNrG2EqhJ5cUq2VwGbq2lusxs33wETJkJnmVlQVHFMws9uYzqE7I3h3GxNivtWpUrYqZs56q53vbKwyyVqZd425zxG7vNsZQG/vUDqYog"
+        },
+        {
+          "字段": "sign",
+          "路径样例": "$.sign",
+          "类型": "string",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "***REDACTED***"
+        }
+      ],
+      "列表元素结构": {
+        "状态": "未获取",
+        "原因": "响应中未发现对象数组"
+      },
+      "必要请求头": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded;charset=UTF-8"
+      },
+      "动态签名与时效参数": [
+        {
+          "参数": "page",
+          "位置": "query",
+          "类别": "有效期参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "page_size",
+          "位置": "query",
+          "类别": "有效期参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "episode_number",
+          "位置": "query",
+          "类别": "有效期参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "bundleId",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "version",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "oauth_id",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "oauth_type",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "language",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "token",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "trace_id",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        }
+      ],
+      "响应是否疑似加密": {
+        "疑似": true,
+        "字段": "data",
+        "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+        "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "关键响应数据": {
+        "errcode": 0,
+        "timestamp": 1797754765,
+        "data": "CeuYG8tNc6YoldQI/+EpcSI/qbrYrOD4wP54O4qyMMs+1ONoQAClRSUkNrG2EqhJ5cUq2VwGbq2lusxs33wETJkJnmVlQVHFMws9uYzqE7I3h3GxNivtWpUrYqZs56q53vbKwyyVqZd425zxG7vNsZQG/vUDqYogLf98lRebdoiW1BwQPHmfzeYzIBqhQuYyYBd3+OeT3ncM01Ni9PeMtaIdvIYiJaBtHZomrnIhc+FlmTv/…[已截断，原长 256 字符]",
+        "sign": "***REDACTED***"
+      }
+    },
+    {
+      "id": "req-000221",
+      "role": "detail",
+      "purpose": "详情接口",
+      "identification": "URL/参数命中通用特征: drama",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/comments?page=1&page_size=20&episode_number=2",
+      "method": "POST",
+      "query_params": {
+        "page": "1",
+        "page_size": "20",
+        "episode_number": "2"
+      },
+      "post_params": {
+        "bundleId": "com.pwa.mater",
+        "version": "1.3.2",
+        "oauth_id": "KsC2h6pGgsmrKqLmBv81797754752842",
+        "oauth_type": "web",
+        "language": "zh",
+        "via": "pwa",
+        "trace_id": "bYBF0ZOFluP5PKpPhtr1797754769010"
+      },
+      "request_headers": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded;charset=UTF-8"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-1021754236/2",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797754767,
+        "data": "CeuYG8tNc6YoldQI/+EpcSI/qbrYrOD4wP54O4qyMMs+1ONoQAClRSUkNrG2EqhJ5cUq2VwGbq2lusxs33wETJkJnmVlQVHFMws9uYzqE7I3h3GxNivtWpUrYqZs56q53vbKwyyVqZd425zxG7vNsZQG/vUDqYogLf98lRebdoiwhxyyuJf+l1mKSd9aWeAleR0rsYFnMPJtYNTcNDIBQkHb9qPu6+aaSm6M8RvN23bl0GyE…[已截断，原长 256 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null,
+      "字段说明": [
+        {
+          "字段": "errcode",
+          "路径样例": "$.errcode",
+          "类型": "int",
+          "含义": "响应状态与提示",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "0"
+        },
+        {
+          "字段": "timestamp",
+          "路径样例": "$.timestamp",
+          "类型": "int",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "1797754767"
+        },
+        {
+          "字段": "data",
+          "路径样例": "$.data",
+          "类型": "long_string",
+          "含义": "列表/数据体",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "CeuYG8tNc6YoldQI/+EpcSI/qbrYrOD4wP54O4qyMMs+1ONoQAClRSUkNrG2EqhJ5cUq2VwGbq2lusxs33wETJkJnmVlQVHFMws9uYzqE7I3h3GxNivtWpUrYqZs56q53vbKwyyVqZd425zxG7vNsZQG/vUDqYog"
+        },
+        {
+          "字段": "sign",
+          "路径样例": "$.sign",
+          "类型": "string",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "***REDACTED***"
+        }
+      ],
+      "列表元素结构": {
+        "状态": "未获取",
+        "原因": "响应中未发现对象数组"
+      },
+      "必要请求头": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded;charset=UTF-8"
+      },
+      "动态签名与时效参数": [
+        {
+          "参数": "page",
+          "位置": "query",
+          "类别": "有效期参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "page_size",
+          "位置": "query",
+          "类别": "有效期参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "episode_number",
+          "位置": "query",
+          "类别": "有效期参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "bundleId",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "version",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "oauth_id",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "oauth_type",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "language",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "token",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "trace_id",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        }
+      ],
+      "响应是否疑似加密": {
+        "疑似": true,
+        "字段": "data",
+        "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+        "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "关键响应数据": {
+        "errcode": 0,
+        "timestamp": 1797754767,
+        "data": "CeuYG8tNc6YoldQI/+EpcSI/qbrYrOD4wP54O4qyMMs+1ONoQAClRSUkNrG2EqhJ5cUq2VwGbq2lusxs33wETJkJnmVlQVHFMws9uYzqE7I3h3GxNivtWpUrYqZs56q53vbKwyyVqZd425zxG7vNsZQG/vUDqYogLf98lRebdoiwhxyyuJf+l1mKSd9aWeAleR0rsYFnMPJtYNTcNDIBQkHb9qPu6+aaSm6M8RvN23bl0GyE…[已截断，原长 256 字符]",
+        "sign": "***REDACTED***"
+      }
+    },
+    {
+      "id": "req-000253",
+      "role": "category_list",
+      "purpose": "分类列表接口",
+      "identification": "URL/参数命中通用特征: channel",
+      "url": "https://api2.chengguodj.com/api/v1/channels/yuanchuang?page=1",
+      "method": "POST",
+      "query_params": {
+        "page": "1"
+      },
+      "post_params": {
+        "bundleId": "com.pwa.mater",
+        "version": "1.3.2",
+        "oauth_id": "KsC2h6pGgsmrKqLmBv81797754752842",
+        "oauth_type": "web",
+        "language": "zh",
+        "via": "pwa",
+        "trace_id": "tnEu2MYmABAqSAPTphG1797754775153"
+      },
+      "request_headers": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded;charset=UTF-8"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-1021754236/3",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797754773,
+        "data": "CeuYG8tNc6YoldQI/+EpcQKtGk6Ae/kU3uboq/spi28ojVO3kfZ6ZJ0bZx6JzE9zUcypm1Fg9u0UhHxiDjB4oJNjxJHdYUa65CD8cOmipyXBGJIaNoRB2VbkfOJZ316mMS0LFqD+jCiuvZMdpG267gpkPyqlxVk+nwjUeq9JRtnliA5cgVkuySC4RbTYYE69BxGN1KuQwqDzAtZiCbNIkaoNWGNNX8Z+Y9BVp5NwvHQ/mNSU…[已截断，原长 38764 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null,
+      "字段说明": [
+        {
+          "字段": "errcode",
+          "路径样例": "$.errcode",
+          "类型": "int",
+          "含义": "响应状态与提示",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "0"
+        },
+        {
+          "字段": "timestamp",
+          "路径样例": "$.timestamp",
+          "类型": "int",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "1797754773"
+        },
+        {
+          "字段": "data",
+          "路径样例": "$.data",
+          "类型": "long_string",
+          "含义": "列表/数据体",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "CeuYG8tNc6YoldQI/+EpcQKtGk6Ae/kU3uboq/spi28ojVO3kfZ6ZJ0bZx6JzE9zUcypm1Fg9u0UhHxiDjB4oJNjxJHdYUa65CD8cOmipyXBGJIaNoRB2VbkfOJZ316mMS0LFqD+jCiuvZMdpG267gpkPyqlxVk+"
+        },
+        {
+          "字段": "sign",
+          "路径样例": "$.sign",
+          "类型": "string",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "***REDACTED***"
+        }
+      ],
+      "列表元素结构": {
+        "状态": "未获取",
+        "原因": "响应中未发现对象数组"
+      },
+      "必要请求头": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded;charset=UTF-8"
+      },
+      "动态签名与时效参数": [
+        {
+          "参数": "page",
+          "位置": "query",
+          "类别": "有效期参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "bundleId",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "version",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "oauth_id",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "oauth_type",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "language",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "token",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "trace_id",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        }
+      ],
+      "响应是否疑似加密": {
+        "疑似": true,
+        "字段": "data",
+        "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+        "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "动作ID": "act-0008",
+        "类型": "episode",
+        "说明": "切换剧集: 3",
+        "验证等级": "已通过实际操作验证"
+      },
+      "关键响应数据": {
+        "errcode": 0,
+        "timestamp": 1797754773,
+        "data": "CeuYG8tNc6YoldQI/+EpcQKtGk6Ae/kU3uboq/spi28ojVO3kfZ6ZJ0bZx6JzE9zUcypm1Fg9u0UhHxiDjB4oJNjxJHdYUa65CD8cOmipyXBGJIaNoRB2VbkfOJZ316mMS0LFqD+jCiuvZMdpG267gpkPyqlxVk+nwjUeq9JRtnliA5cgVkuySC4RbTYYE69BxGN1KuQwqDzAtZiCbNIkaoNWGNNX8Z+Y9BVp5NwvHQ/mNSU…[已截断，原长 38764 字符]",
+        "sign": "***REDACTED***"
+      }
+    },
+    {
+      "id": "req-000364",
+      "role": "home_list",
+      "purpose": "首页列表接口",
+      "identification": "URL/参数命中通用特征: index",
+      "url": "https://a32.cnbrsags.cc/index.php?m=index&a=api_index&url=https%3A%2F%2Fa32.cnbrsags.cc%2F%23%2F",
+      "method": "GET",
+      "query_params": {
+        "m": "index",
+        "a": "api_index",
+        "url": "https://a32.cnbrsags.cc/#/"
+      },
+      "post_params": {},
+      "request_headers": {
+        "referer": "https://a32.cnbrsags.cc/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept": "application/json, text/plain, */*",
+        "accept-language": "zh-CN"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://a32.cnbrsags.cc/#/",
+      "occurrences": 1,
+      "response_json": {
+        "aff_code": "",
+        "version_and": "https://drhaa008h3jxj.cloudfront.net/down2/cgdj/cgdj_1.3.0_261220_2.apk",
+        "share": "cgdj_aff:",
+        "www": "https://cgdj.app",
+        "group": "https://telegram.me/chengguodj",
+        "shangwu": "https://telegram.me/TG51851",
+        "is_download": 0,
+        "twitter": "https://x.com/Elionecou",
+        "email": "mailto:chengguoduanju@gmail.com",
+        "domain": "https://cgdj.app",
+        "backup_domain": "https://cgdj.app",
+        "hero_sub": "短剧新世界，AI创造无限可能",
+        "hero_claim": "看短剧，就上黄瓜短剧",
+        "hero_desc": "海量短剧任你追\n每日更新不停歇",
+        "type_list": [
+          {
+            "title": "AI短剧",
+            "desc": "奇思妙想，精彩纷呈\nAI懂你的每一帧心动",
+            "cover": "https://pic.utukdp.cn/upload_01/upload/20260919/2026091915070682435.jpeg"
+          },
+          {
+            "title": "AI漫剧",
+            "desc": "静态漫画动起来\n沉浸式追更体验",
+            "cover": "https://pic.utukdp.cn/upload_01/upload/20260919/2026091914475568683.jpeg"
+          },
+          {
+            "title": "AI换脸",
+            "desc": "一键变身主角\n你的脸就是最好的剧本",
+            "cover": "https://pic.utukdp.cn/upload_01/upload/20260922/2026092211195810652.jpeg"
+          },
+          {
+            "__结构提示__": "数组共 4 项，仅保留前 3 项作为结构样例（数据结构未丢失）"
+          }
+        ],
+        "rank_list": [
+          {
+            "name": "相逢亦是上上签",
+            "heat": "热度 · 98.6万",
+            "cover": "https://pic.utukdp.cn/upload_01/upload/20260919/2026091912451782890.jpeg"
+          },
+          {
+            "name": "海贼女神：神之竞技场",
+            "heat": "热度 · 87.3万",
+            "cover": "https://pic.utukdp.cn/upload_01/upload/20260922/2026092217501691488.jpeg"
+          },
+          {
+            "name": "末世冥币：钱能通神",
+            "heat": "热度 · 76.1万",
+            "cover": "https://pic.utukdp.cn/upload_01/upload/20260922/2026092211471182896.jpeg"
+          },
+          {
+            "__结构提示__": "数组共 5 项，仅保留前 3 项作为结构样例（数据结构未丢失）"
+          }
+        ],
+        "qrcode_url": "https://a32.cnbrsags.cc/#/",
+        "link_wish": "https://cgdj.app",
+        "link_about": "https://cgdj.app",
+        "link_agreement": "https://cgdj.app",
+        "link_privacy": "https://cgdj.app",
+        "link_contact": "https://cgdj.app",
+        "copyright_year": "2026"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "aff_code",
+          "version_and",
+          "share",
+          "www",
+          "group",
+          "shangwu",
+          "is_download",
+          "twitter",
+          "email",
+          "domain",
+          "backup_domain",
+          "hero_sub",
+          "hero_claim",
+          "hero_desc",
+          "type_list",
+          "rank_list",
+          "qrcode_url",
+          "link_wish",
+          "link_about",
+          "link_agreement",
+          "link_privacy",
+          "link_contact",
+          "copyright_year"
+        ],
+        "array_length": null,
+        "field_types": {
+          "aff_code": "str",
+          "version_and": "str",
+          "share": "str",
+          "www": "str",
+          "group": "str",
+          "shangwu": "str",
+          "is_download": "int",
+          "twitter": "str",
+          "email": "str",
+          "domain": "str",
+          "backup_domain": "str",
+          "hero_sub": "str",
+          "hero_claim": "str",
+          "hero_desc": "str",
+          "type_list": "list",
+          "rank_list": "list",
+          "qrcode_url": "str",
+          "link_wish": "str",
+          "link_about": "str",
+          "link_agreement": "str",
+          "link_privacy": "str",
+          "link_contact": "str",
+          "copyright_year": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null,
+      "字段说明": [
+        {
+          "字段": "aff_code",
+          "路径样例": "$.aff_code",
+          "类型": "string",
+          "含义": "响应状态与提示",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": ""
+        },
+        {
+          "字段": "version_and",
+          "路径样例": "$.version_and",
+          "类型": "url",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "https://drhaa008h3jxj.cloudfront.net/down2/cgdj/cgdj_1.3.0_261220_2.apk"
+        },
+        {
+          "字段": "share",
+          "路径样例": "$.share",
+          "类型": "string",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "cgdj_aff:"
+        },
+        {
+          "字段": "www",
+          "路径样例": "$.www",
+          "类型": "url",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "https://cgdj.app"
+        },
+        {
+          "字段": "group",
+          "路径样例": "$.group",
+          "类型": "url",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "https://telegram.me/chengguodj"
+        },
+        {
+          "字段": "shangwu",
+          "路径样例": "$.shangwu",
+          "类型": "url",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "https://telegram.me/TG51851"
+        },
+        {
+          "字段": "is_download",
+          "路径样例": "$.is_download",
+          "类型": "int",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "0"
+        },
+        {
+          "字段": "twitter",
+          "路径样例": "$.twitter",
+          "类型": "url",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "https://x.com/Elionecou"
+        },
+        {
+          "字段": "email",
+          "路径样例": "$.email",
+          "类型": "string",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "mailto:chengguoduanju@gmail.com"
+        },
+        {
+          "字段": "domain",
+          "路径样例": "$.domain",
+          "类型": "url",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "https://cgdj.app"
+        },
+        {
+          "字段": "backup_domain",
+          "路径样例": "$.backup_domain",
+          "类型": "url",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "https://cgdj.app"
+        },
+        {
+          "字段": "hero_sub",
+          "路径样例": "$.hero_sub",
+          "类型": "string",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "短剧新世界，AI创造无限可能"
+        },
+        {
+          "字段": "hero_claim",
+          "路径样例": "$.hero_claim",
+          "类型": "string",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "看短剧，就上黄瓜短剧"
+        },
+        {
+          "字段": "hero_desc",
+          "路径样例": "$.hero_desc",
+          "类型": "string",
+          "含义": "简介/摘要",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "海量短剧任你追\n每日更新不停歇"
+        },
+        {
+          "字段": "type_list",
+          "路径样例": "$.type_list",
+          "类型": "array[object]",
+          "含义": "列表/数据体",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "4 项数组，首项: {'title': 'AI短剧', 'desc': '奇思妙想，精彩纷呈\\nAI懂你的每一帧心动', 'cover': 'https://pic.utukdp.cn/upload_01/upload/20260919/20260919150"
+        },
+        {
+          "字段": "title",
+          "路径样例": "$.type_list[].title",
+          "类型": "string",
+          "含义": "内容名称",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "AI短剧"
+        },
+        {
+          "字段": "desc",
+          "路径样例": "$.type_list[].desc",
+          "类型": "string",
+          "含义": "简介/摘要",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "奇思妙想，精彩纷呈\nAI懂你的每一帧心动"
+        },
+        {
+          "字段": "cover",
+          "路径样例": "$.type_list[].cover",
+          "类型": "url",
+          "含义": "封面/图片地址",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "https://pic.utukdp.cn/upload_01/upload/20260919/2026091915070682435.jpeg"
+        },
+        {
+          "字段": "rank_list",
+          "路径样例": "$.rank_list",
+          "类型": "array[object]",
+          "含义": "列表/数据体",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "5 项数组，首项: {'name': '相逢亦是上上签', 'heat': '热度 · 98.6万', 'cover': 'https://pic.utukdp.cn/upload_01/upload/20260919/2026091912451782890."
+        },
+        {
+          "字段": "name",
+          "路径样例": "$.rank_list[].name",
+          "类型": "string",
+          "含义": "内容名称",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "相逢亦是上上签"
+        },
+        {
+          "字段": "heat",
+          "路径样例": "$.rank_list[].heat",
+          "类型": "string",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "热度 · 98.6万"
+        },
+        {
+          "字段": "qrcode_url",
+          "路径样例": "$.qrcode_url",
+          "类型": "url",
+          "含义": "播放/资源地址",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "https://a32.cnbrsags.cc/#/"
+        },
+        {
+          "字段": "link_wish",
+          "路径样例": "$.link_wish",
+          "类型": "url",
+          "含义": "播放/资源地址",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "https://cgdj.app"
+        },
+        {
+          "字段": "link_about",
+          "路径样例": "$.link_about",
+          "类型": "url",
+          "含义": "播放/资源地址",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "https://cgdj.app"
+        },
+        {
+          "字段": "link_agreement",
+          "路径样例": "$.link_agreement",
+          "类型": "url",
+          "含义": "播放/资源地址",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "https://cgdj.app"
+        },
+        {
+          "字段": "link_privacy",
+          "路径样例": "$.link_privacy",
+          "类型": "url",
+          "含义": "播放/资源地址",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "https://cgdj.app"
+        },
+        {
+          "字段": "link_contact",
+          "路径样例": "$.link_contact",
+          "类型": "url",
+          "含义": "播放/资源地址",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "https://cgdj.app"
+        },
+        {
+          "字段": "copyright_year",
+          "路径样例": "$.copyright_year",
+          "类型": "string",
+          "含义": "内容元数据",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "2026"
+        }
+      ],
+      "列表元素结构": [
+        {
+          "字段": "type_list",
+          "数组长度": 4,
+          "元素字段": [
+            {
+              "名": "title",
+              "类型": "string"
+            },
+            {
+              "名": "desc",
+              "类型": "string"
+            },
+            {
+              "名": "cover",
+              "类型": "url"
+            }
+          ],
+          "说明": "列表元素的完整字段结构（用于还原首页/分类/搜索/剧集列表）"
+        },
+        {
+          "字段": "rank_list",
+          "数组长度": 5,
+          "元素字段": [
+            {
+              "名": "name",
+              "类型": "string"
+            },
+            {
+              "名": "heat",
+              "类型": "string"
+            },
+            {
+              "名": "cover",
+              "类型": "url"
+            }
+          ],
+          "说明": "列表元素的完整字段结构（用于还原首页/分类/搜索/剧集列表）"
+        }
+      ],
+      "必要请求头": {
+        "referer": "https://a32.cnbrsags.cc/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept": "application/json, text/plain, */*",
+        "accept-language": "zh-CN"
+      },
+      "动态签名与时效参数": {
+        "状态": "未获取",
+        "原因": "请求参数中未发现通用签名/时效特征"
+      },
+      "响应是否疑似加密": {
+        "疑似": false,
+        "依据": "响应为结构化 JSON"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "关键响应数据": {
+        "aff_code": "",
+        "version_and": "https://drhaa008h3jxj.cloudfront.net/down2/cgdj/cgdj_1.3.0_261220_2.apk",
+        "share": "cgdj_aff:",
+        "www": "https://cgdj.app",
+        "group": "https://telegram.me/chengguodj",
+        "shangwu": "https://telegram.me/TG51851",
+        "is_download": 0,
+        "twitter": "https://x.com/Elionecou",
+        "email": "mailto:chengguoduanju@gmail.com",
+        "domain": "https://cgdj.app",
+        "backup_domain": "https://cgdj.app",
+        "hero_sub": "短剧新世界，AI创造无限可能",
+        "hero_claim": "看短剧，就上黄瓜短剧",
+        "hero_desc": "海量短剧任你追\n每日更新不停歇",
+        "type_list": [
+          {
+            "title": "AI短剧",
+            "desc": "奇思妙想，精彩纷呈\nAI懂你的每一帧心动",
+            "cover": "https://pic.utukdp.cn/upload_01/upload/20260919/2026091915070682435.jpeg"
+          },
+          {
+            "title": "AI漫剧",
+            "desc": "静态漫画动起来\n沉浸式追更体验",
+            "cover": "https://pic.utukdp.cn/upload_01/upload/20260919/2026091914475568683.jpeg"
+          },
+          {
+            "title": "AI换脸",
+            "desc": "一键变身主角\n你的脸就是最好的剧本",
+            "cover": "https://pic.utukdp.cn/upload_01/upload/20260922/2026092211195810652.jpeg"
+          },
+          {
+            "__结构提示__": "数组共 4 项，仅保留前 3 项作为结构样例（数据结构未丢失）"
+          }
+        ],
+        "rank_list": [
+          {
+            "name": "相逢亦是上上签",
+            "heat": "热度 · 98.6万",
+            "cover": "https://pic.utukdp.cn/upload_01/upload/20260919/2026091912451782890.jpeg"
+          },
+          {
+            "name": "海贼女神：神之竞技场",
+            "heat": "热度 · 87.3万",
+            "cover": "https://pic.utukdp.cn/upload_01/upload/20260922/2026092217501691488.jpeg"
+          },
+          {
+            "name": "末世冥币：钱能通神",
+            "heat": "热度 · 76.1万",
+            "cover": "https://pic.utukdp.cn/upload_01/upload/20260922/2026092211471182896.jpeg"
+          },
+          {
+            "__结构提示__": "数组共 5 项，仅保留前 3 项作为结构样例（数据结构未丢失）"
+          }
+        ],
+        "qrcode_url": "https://a32.cnbrsags.cc/#/",
+        "link_wish": "https://cgdj.app",
+        "link_about": "https://cgdj.app",
+        "link_agreement": "https://cgdj.app",
+        "link_privacy": "https://cgdj.app",
+        "link_contact": "https://cgdj.app",
+        "copyright_year": "2026"
+      }
+    },
+    {
+      "id": "req-000293",
+      "role": "category_list",
+      "purpose": "分类列表接口",
+      "identification": "URL/参数命中通用特征: tag",
+      "url": "https://mc.yandex.com/webvisor/113211529?wv-part=1&wv-check=65405&wv-type=0&wmode=0&wv-hit=612970677&page-url=https%3A%2F%2Fchengguodj.com%2Fplay%2Fweb-1021754236%2F2&rn=515731714&hidv2=7572705725836427526&browser-info=we%3A1%3Aet%3A1797754784%3Aetms%3A1797754784069%3Aw%3A1440x900%3Av%3A2760%3Az%3A480%3Ai%3A20261220161944%3Au%3A179775475339904995%3Avf%3A1o9yozp1w9m7xqhxhzlumx0p6kwv5n%3Ast%3A1797754784",
+      "method": "POST",
+      "query_params": {
+        "wv-part": "1",
+        "wv-check": "65405",
+        "wv-type": "0",
+        "wmode": "0",
+        "wv-hit": "612970677",
+        "page-url": "https://chengguodj.com/play/web-1021754236/2",
+        "rn": "515731714",
+        "hidv2": "7572705725836427526",
+        "browser-info": "we:1:et:1797754784:etms:1797754784069:w:1440x900:v:2760:z:480:i:20261220161944:u:179775475339904995:vf:1o9yozp1w9m7xqhxhzlumx0p6kwv5n:st:1797754784"
+      },
+      "post_params": {
+        "wv-data": "AQFkACsAAJELtS8HAGQAZQBzAGsAdABvAHAAAQJMAQ0AAQNgAhoBAACQC7UvBgBfAF8AbgB1AHgAdAABBGwDGg4AeABwAGMAaAAtAGMAbwBuAHQAYQBpAG4AZQByAAEFTgQEAE0AQQBJAE4AAQZMBRoAAQdIBhoBAAEIRAcaAEaQC6sEAAEJTggHAFMARQBDAFQASQBPAE4AAQpACRoCRrcDhAqKAQABC0QKGkbDA9QGcgABDEQLAUaZBGUcACDIAgwAAAEBDUYHBABNAEEASQBORvEEhAqVJgABDkINBwBT"
+      },
+      "request_headers": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "text/plain",
+        "accept-language": "zh-CN"
+      },
+      "status": 200,
+      "content_type": "image/gif",
+      "page_url": "https://chengguodj.com/play/web-1021754236/2",
+      "occurrences": 1,
+      "response_json": null,
+      "response_note": "响应体未读取",
+      "response_structure": null,
+      "body_read_error": null,
+      "duplicate_response_of": null,
+      "字段说明": {
+        "状态": "未获取",
+        "原因": "响应 JSON 未读取或非 JSON"
+      },
+      "列表元素结构": {
+        "状态": "未获取",
+        "原因": "响应中未发现对象数组"
+      },
+      "必要请求头": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "text/plain",
+        "accept-language": "zh-CN"
+      },
+      "动态签名与时效参数": [
+        {
+          "参数": "wv-part",
+          "位置": "query",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "wv-check",
+          "位置": "query",
+          "类别": "有效期参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "wv-type",
+          "位置": "query",
+          "类别": "有效期参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "wmode",
+          "位置": "query",
+          "类别": "有效期参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "wv-hit",
+          "位置": "query",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "page-url",
+          "位置": "query",
+          "类别": "有效期参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "browser-info",
+          "位置": "query",
+          "类别": "有效期参数",
+          "值状态": "记录结构，不作为长期资料",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        },
+        {
+          "参数": "wv-data",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        }
+      ],
+      "响应是否疑似加密": {
+        "疑似": false,
+        "依据": "无长编码文本特征或响应未读取"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "关键响应数据": null
+    },
+    {
+      "id": "req-000104",
+      "role": "unknown",
+      "purpose": "用途待确认的候选接口",
+      "identification": "响应含结构化业务数据，但无明确用途特征",
+      "url": "https://chengguodj.com/_nuxt/20261219_035514/builds/meta/20261219_035514.json",
+      "method": "GET",
+      "query_params": {},
+      "post_params": {},
+      "request_headers": {
+        "referer": "https://chengguodj.com/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept-language": "zh-CN"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/",
+      "occurrences": 1,
+      "response_json": {
+        "id": "20261219_035514",
+        "timestamp": 1797656234044,
+        "prerendered": []
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "id",
+          "timestamp",
+          "prerendered"
+        ],
+        "array_length": null,
+        "field_types": {
+          "id": "str",
+          "timestamp": "int",
+          "prerendered": "list"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null,
+      "字段说明": [
+        {
+          "字段": "id",
+          "路径样例": "$.id",
+          "类型": "string",
+          "含义": "标识符",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "20261219_035514"
+        },
+        {
+          "字段": "timestamp",
+          "路径样例": "$.timestamp",
+          "类型": "int",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "1797656234044"
+        },
+        {
+          "字段": "prerendered",
+          "路径样例": "$.prerendered",
+          "类型": "array[?]",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "对象"
+        }
+      ],
+      "列表元素结构": {
+        "状态": "未获取",
+        "原因": "响应中未发现对象数组"
+      },
+      "必要请求头": {
+        "referer": "https://chengguodj.com/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept-language": "zh-CN"
+      },
+      "动态签名与时效参数": {
+        "状态": "未获取",
+        "原因": "请求参数中未发现通用签名/时效特征"
+      },
+      "响应是否疑似加密": {
+        "疑似": false,
+        "依据": "响应为结构化 JSON"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "动作ID": "act-0001",
+        "类型": "play",
+        "说明": "触发播放: 立即播放",
+        "验证等级": "已通过实际操作验证"
+      },
+      "关键响应数据": {
+        "id": "20261219_035514",
+        "timestamp": 1797656234044,
+        "prerendered": []
+      }
+    },
+    {
+      "id": "req-000030",
+      "role": "unknown",
+      "purpose": "用途待确认的候选接口",
+      "identification": "",
+      "url": "https://api2.chengguodj.com/api/v1/bootstrap",
+      "method": "POST",
+      "query_params": {},
+      "post_params": {
+        "bundleId": "com.pwa.mater",
+        "version": "1.3.2",
+        "oauth_id": "KsC2h6pGgsmrKqLmBv81797754752842",
+        "oauth_type": "web",
+        "language": "zh",
+        "via": "pwa",
+        "trace_id": "VXa6dIZdiYASPpS6dgh1797754752842"
+      },
+      "request_headers": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded",
+        "accept-language": "zh-CN"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797754752,
+        "data": "CeuYG8tNc6YoldQI/+EpceUAnUNg6TgHVdyw5CvhIIYgURRZX34eXrzohpxpp+8p5s8tp7ySeNyspXi1YPGGko8unvZ0l7lK9Kc+8GsDAlhKjMC9ReeKCZyzzFz3QL7pqgf8pE4f247g1EjhyQRO2KVf7Muh3Ud45wVgXvh5r5SDgbQU9EZ9DRQc7dlLd51Fp5m3O8KslauvdBgz+AbrgItjiyBUfszgGFhhcGKLcXSm8S3k…[已截断，原长 47980 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null,
+      "字段说明": [
+        {
+          "字段": "errcode",
+          "路径样例": "$.errcode",
+          "类型": "int",
+          "含义": "响应状态与提示",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "0"
+        },
+        {
+          "字段": "timestamp",
+          "路径样例": "$.timestamp",
+          "类型": "int",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "1797754752"
+        },
+        {
+          "字段": "data",
+          "路径样例": "$.data",
+          "类型": "long_string",
+          "含义": "列表/数据体",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "CeuYG8tNc6YoldQI/+EpceUAnUNg6TgHVdyw5CvhIIYgURRZX34eXrzohpxpp+8p5s8tp7ySeNyspXi1YPGGko8unvZ0l7lK9Kc+8GsDAlhKjMC9ReeKCZyzzFz3QL7pqgf8pE4f247g1EjhyQRO2KVf7Muh3Ud4"
+        },
+        {
+          "字段": "sign",
+          "路径样例": "$.sign",
+          "类型": "string",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "***REDACTED***"
+        }
+      ],
+      "列表元素结构": {
+        "状态": "未获取",
+        "原因": "响应中未发现对象数组"
+      },
+      "必要请求头": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded",
+        "accept-language": "zh-CN"
+      },
+      "动态签名与时效参数": [
+        {
+          "参数": "bundleId",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "version",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "oauth_id",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "oauth_type",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "language",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "token",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        },
+        {
+          "参数": "trace_id",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        }
+      ],
+      "响应是否疑似加密": {
+        "疑似": true,
+        "字段": "data",
+        "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+        "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "关键响应数据": {
+        "errcode": 0,
+        "timestamp": 1797754752,
+        "data": "CeuYG8tNc6YoldQI/+EpceUAnUNg6TgHVdyw5CvhIIYgURRZX34eXrzohpxpp+8p5s8tp7ySeNyspXi1YPGGko8unvZ0l7lK9Kc+8GsDAlhKjMC9ReeKCZyzzFz3QL7pqgf8pE4f247g1EjhyQRO2KVf7Muh3Ud45wVgXvh5r5SDgbQU9EZ9DRQc7dlLd51Fp5m3O8KslauvdBgz+AbrgItjiyBUfszgGFhhcGKLcXSm8S3k…[已截断，原长 47980 字符]",
+        "sign": "***REDACTED***"
+      }
+    },
+    {
+      "id": "req-000173",
+      "role": "unknown",
+      "purpose": "用途待确认的候选接口",
+      "identification": "",
+      "url": "https://api2.chengguodj.com/api/v1/visitors/session",
+      "method": "POST",
+      "query_params": {},
+      "post_params": {
+        "bundleId": "com.pwa.mater",
+        "version": "1.3.2",
+        "oauth_id": "***REDACTED***",
+        "oauth_type": "***REDACTED***",
+        "language": "zh",
+        "via": "pwa",
+        "token": "***REDACTED***",
+        "trace_id": "VO3tNcxM3ITgYG1riZY1797754761789",
+        "fingerprint": "42cc5d163aa6d41a12934752c16b6de9"
+      },
+      "request_headers": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept": "application/json",
+        "content-type": "application/json"
+      },
+      "status": 201,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-1021754236/1",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797754761,
+        "data": "CeuYG8tNc6YoldQI/+EpcVLE0GJSegQ6RllOHTbvY4cHz8GXMyXPNBj0ni0ckTjKc2AtMA5/GYtmMY5ECMk72LD1DP6KGnUwkz+vm4j0TIb3pX+AtyLVw7Laeqq8Eel7Z/aZ/90KyD6BR/q3PRPD+/TBNGHQvpB/vsBzvb/269g5dM9tvAUDYC9IDwVvjAhU/RaO8H6sSg1L1ZJF0yDoSfQp9OG7RbHN+sfy7c1BHqh7Renm…[已截断，原长 556 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null,
+      "字段说明": [
+        {
+          "字段": "errcode",
+          "路径样例": "$.errcode",
+          "类型": "int",
+          "含义": "响应状态与提示",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "0"
+        },
+        {
+          "字段": "timestamp",
+          "路径样例": "$.timestamp",
+          "类型": "int",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "1797754761"
+        },
+        {
+          "字段": "data",
+          "路径样例": "$.data",
+          "类型": "long_string",
+          "含义": "列表/数据体",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "CeuYG8tNc6YoldQI/+EpcVLE0GJSegQ6RllOHTbvY4cHz8GXMyXPNBj0ni0ckTjKc2AtMA5/GYtmMY5ECMk72LD1DP6KGnUwkz+vm4j0TIb3pX+AtyLVw7Laeqq8Eel7Z/aZ/90KyD6BR/q3PRPD+/TBNGHQvpB/"
+        },
+        {
+          "字段": "sign",
+          "路径样例": "$.sign",
+          "类型": "string",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "***REDACTED***"
+        }
+      ],
+      "列表元素结构": {
+        "状态": "未获取",
+        "原因": "响应中未发现对象数组"
+      },
+      "必要请求头": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept": "application/json",
+        "content-type": "application/json"
+      },
+      "动态签名与时效参数": [
+        {
+          "参数": "{\n  \"bundleId\": \"com.pwa.mater\",\n  \"version\": \"1.3.2\",\n  \"oauth_id\": \"***REDACTED***\",\n  \"oauth_type\": \"***REDACTED***\",\n  \"language\": \"zh\",\n  \"via\": \"pwa\",\n  \"token\": \"***REDACTED***\",\n  \"trace_id\": \"VO3tNcxM3ITgYG1riZY1797754761789\",\n  \"fingerprint\": \"42cc5d163aa6d41a12934752c16b6de9\"\n}",
+          "位置": "post_body",
+          "类别": "签名/凭据/时间戳参数",
+          "值状态": "已脱敏或仅保留结构"
+        }
+      ],
+      "响应是否疑似加密": {
+        "疑似": true,
+        "字段": "data",
+        "依据": "响应含长 base64/hex 风格字符串（通用特征）",
+        "说明": "解密过程需人工/AI 结合 technical.json 的关键 JS 分析；不猜测算法"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "动作ID": "act-0004",
+        "类型": "pagination",
+        "说明": "点击下一页: 更多",
+        "验证等级": "已通过实际操作验证"
+      },
+      "关键响应数据": {
+        "errcode": 0,
+        "timestamp": 1797754761,
+        "data": "CeuYG8tNc6YoldQI/+EpcVLE0GJSegQ6RllOHTbvY4cHz8GXMyXPNBj0ni0ckTjKc2AtMA5/GYtmMY5ECMk72LD1DP6KGnUwkz+vm4j0TIb3pX+AtyLVw7Laeqq8Eel7Z/aZ/90KyD6BR/q3PRPD+/TBNGHQvpB/vsBzvb/269g5dM9tvAUDYC9IDwVvjAhU/RaO8H6sSg1L1ZJF0yDoSfQp9OG7RbHN+sfy7c1BHqh7Renm…[已截断，原长 556 字符]",
+        "sign": "***REDACTED***"
+      }
+    },
+    {
+      "id": "req-000232",
+      "role": "unknown",
+      "purpose": "用途待确认的候选接口",
+      "identification": "",
+      "url": "https://ts.zhixunkeji.xyz/videos5/017804d1c4f3b6b361d170ba4c5a7002/crypt.key?auth_key=***REDACTED***",
+      "method": "GET",
+      "query_params": {
+        "auth_key": "***REDACTED***"
+      },
+      "post_params": {},
+      "request_headers": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept-language": "zh-CN"
+      },
+      "status": 200,
+      "content_type": "binary/octet-stream",
+      "page_url": "https://chengguodj.com/play/web-1021754236/2",
+      "occurrences": 2,
+      "response_json": null,
+      "response_note": "响应内容类型不在可读取范围（binary/octet-stream）",
+      "response_structure": null,
+      "body_read_error": "响应内容类型不在可读取范围（binary/octet-stream）",
+      "duplicate_response_of": null,
+      "字段说明": {
+        "状态": "未获取",
+        "原因": "响应 JSON 未读取或非 JSON"
+      },
+      "列表元素结构": {
+        "状态": "未获取",
+        "原因": "响应中未发现对象数组"
+      },
+      "必要请求头": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept-language": "zh-CN"
+      },
+      "动态签名与时效参数": [
+        {
+          "参数": "auth_key",
+          "位置": "query",
+          "类别": "有效期参数",
+          "值状态": "已脱敏",
+          "说明": "通用动态参数名特征；实际生成逻辑见 technical.json 的播放地址生成过程"
+        }
+      ],
+      "响应是否疑似加密": {
+        "疑似": false,
+        "依据": "无长编码文本特征或响应未读取"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "关键响应数据": null
+    },
+    {
+      "id": "req-000404",
+      "role": "unknown",
+      "purpose": "用途待确认的候选接口",
+      "identification": "",
+      "url": "https://chengguodj.com/aw-fo/api/config",
+      "method": "GET",
+      "query_params": {},
+      "post_params": {},
+      "request_headers": {
+        "referer": "https://chengguodj.com/play/web-1021754236/3",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept-language": "zh-CN"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-1021754236/3",
+      "occurrences": 2,
+      "response_json": {
+        "v": 3,
+        "role": "main",
+        "mode": "manual",
+        "targets": [
+          "d4sowwujnrtzq.cloudfront.net",
+          "dcdgvcc3wswg.cloudfront.net",
+          "d21safpobggque.cloudfront.net"
+        ],
+        "timeout": 8,
+        "countdown": 2
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "v",
+          "role",
+          "mode",
+          "targets",
+          "timeout",
+          "countdown"
+        ],
+        "array_length": null,
+        "field_types": {
+          "v": "int",
+          "role": "str",
+          "mode": "str",
+          "targets": "list",
+          "timeout": "int",
+          "countdown": "int"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null,
+      "字段说明": [
+        {
+          "字段": "v",
+          "路径样例": "$.v",
+          "类型": "int",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "3"
+        },
+        {
+          "字段": "role",
+          "路径样例": "$.role",
+          "类型": "string",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "main"
+        },
+        {
+          "字段": "mode",
+          "路径样例": "$.mode",
+          "类型": "string",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "manual"
+        },
+        {
+          "字段": "targets",
+          "路径样例": "$.targets",
+          "类型": "array[string]",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "3 项数组，首项: d4sowwujnrtzq.cloudfront.net"
+        },
+        {
+          "字段": "timeout",
+          "路径样例": "$.timeout",
+          "类型": "int",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "8"
+        },
+        {
+          "字段": "countdown",
+          "路径样例": "$.countdown",
+          "类型": "int",
+          "含义": "总数/分页总数",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "2"
+        }
+      ],
+      "列表元素结构": {
+        "状态": "未获取",
+        "原因": "响应中未发现对象数组"
+      },
+      "必要请求头": {
+        "referer": "https://chengguodj.com/play/web-1021754236/3",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept-language": "zh-CN"
+      },
+      "动态签名与时效参数": {
+        "状态": "未获取",
+        "原因": "请求参数中未发现通用签名/时效特征"
+      },
+      "响应是否疑似加密": {
+        "疑似": false,
+        "依据": "响应为结构化 JSON"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "关键响应数据": {
+        "v": 3,
+        "role": "main",
+        "mode": "manual",
+        "targets": [
+          "d4sowwujnrtzq.cloudfront.net",
+          "dcdgvcc3wswg.cloudfront.net",
+          "d21safpobggque.cloudfront.net"
+        ],
+        "timeout": 8,
+        "countdown": 2
+      }
+    },
+    {
+      "id": "req-000421",
+      "role": "unknown",
+      "purpose": "用途待确认的候选接口",
+      "identification": "",
+      "url": "https://a32.cnbrsags.cc/aw-fo/api/config",
+      "method": "GET",
+      "query_params": {},
+      "post_params": {},
+      "request_headers": {
+        "referer": "https://a32.cnbrsags.cc/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept-language": "zh-CN"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://a32.cnbrsags.cc/#/",
+      "occurrences": 2,
+      "response_json": {
+        "v": 3,
+        "role": "landing",
+        "mode": "manual",
+        "targets": [
+          "d3jwz2ncwsiy3x.cloudfront.net",
+          "d81eel3o5yvd3.cloudfront.net",
+          "d3cmkus7vlgvwh.cloudfront.net"
+        ],
+        "timeout": 8,
+        "countdown": 2
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "v",
+          "role",
+          "mode",
+          "targets",
+          "timeout",
+          "countdown"
+        ],
+        "array_length": null,
+        "field_types": {
+          "v": "int",
+          "role": "str",
+          "mode": "str",
+          "targets": "list",
+          "timeout": "int",
+          "countdown": "int"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null,
+      "字段说明": [
+        {
+          "字段": "v",
+          "路径样例": "$.v",
+          "类型": "int",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "3"
+        },
+        {
+          "字段": "role",
+          "路径样例": "$.role",
+          "类型": "string",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "landing"
+        },
+        {
+          "字段": "mode",
+          "路径样例": "$.mode",
+          "类型": "string",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "manual"
+        },
+        {
+          "字段": "targets",
+          "路径样例": "$.targets",
+          "类型": "array[string]",
+          "含义": "凭据/签名/时效参数（已脱敏）",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "3 项数组，首项: d3jwz2ncwsiy3x.cloudfront.net"
+        },
+        {
+          "字段": "timeout",
+          "路径样例": "$.timeout",
+          "类型": "int",
+          "含义": "未获取",
+          "含义依据": "未获取",
+          "样例值": "8"
+        },
+        {
+          "字段": "countdown",
+          "路径样例": "$.countdown",
+          "类型": "int",
+          "含义": "总数/分页总数",
+          "含义依据": "通用字段名词表（跨站点语义，非站点规则）",
+          "样例值": "2"
+        }
+      ],
+      "列表元素结构": {
+        "状态": "未获取",
+        "原因": "响应中未发现对象数组"
+      },
+      "必要请求头": {
+        "referer": "https://a32.cnbrsags.cc/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept-language": "zh-CN"
+      },
+      "动态签名与时效参数": {
+        "状态": "未获取",
+        "原因": "请求参数中未发现通用签名/时效特征"
+      },
+      "响应是否疑似加密": {
+        "疑似": false,
+        "依据": "响应为结构化 JSON"
+      },
+      "是否验证成功": true,
+      "触发操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "关键响应数据": {
+        "v": 3,
+        "role": "landing",
+        "mode": "manual",
+        "targets": [
+          "d3jwz2ncwsiy3x.cloudfront.net",
+          "d81eel3o5yvd3.cloudfront.net",
+          "d3cmkus7vlgvwh.cloudfront.net"
+        ],
+        "timeout": 8,
+        "countdown": 2
+      }
+    }
+  ],
+  "字段说明汇总位置": "各接口的「字段说明」「列表元素结构」「必要请求头」字段（不重复存放完整副本）",
+  "接口用途与关联": [
+    {
+      "接口ID": "req-000119",
+      "用途": "剧集列表接口",
+      "role": "episode_list",
+      "对应页面和操作": {
+        "动作ID": "act-0002",
+        "类型": "play",
+        "说明": "触发播放: 立即播放",
+        "验证等级": "已通过实际操作验证"
+      },
+      "是否存在加密签名或动态参数": false
+    },
+    {
+      "接口ID": "req-000180",
+      "用途": "剧集列表接口",
+      "role": "episode_list",
+      "对应页面和操作": {
+        "动作ID": "act-0005",
+        "类型": "episode",
+        "说明": "切换剧集: 2",
+        "验证等级": "已通过实际操作验证"
+      },
+      "是否存在加密签名或动态参数": false
+    },
+    {
+      "接口ID": "req-000248",
+      "用途": "剧集列表接口",
+      "role": "episode_list",
+      "对应页面和操作": {
+        "动作ID": "act-0008",
+        "类型": "episode",
+        "说明": "切换剧集: 3",
+        "验证等级": "已通过实际操作验证"
+      },
+      "是否存在加密签名或动态参数": false
+    },
+    {
+      "接口ID": "req-000427",
+      "用途": "剧集列表接口",
+      "role": "episode_list",
+      "对应页面和操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "是否存在加密签名或动态参数": false
+    },
+    {
+      "接口ID": "req-000428",
+      "用途": "剧集列表接口",
+      "role": "episode_list",
+      "对应页面和操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "是否存在加密签名或动态参数": false
+    },
+    {
+      "接口ID": "req-000128",
+      "用途": "详情接口",
+      "role": "detail",
+      "对应页面和操作": {
+        "动作ID": "act-0002",
+        "类型": "play",
+        "说明": "触发播放: 立即播放",
+        "验证等级": "已通过实际操作验证"
+      },
+      "是否存在加密签名或动态参数": false
+    },
+    {
+      "接口ID": "req-000129",
+      "用途": "详情接口",
+      "role": "detail",
+      "对应页面和操作": {
+        "动作ID": "act-0002",
+        "类型": "play",
+        "说明": "触发播放: 立即播放",
+        "验证等级": "已通过实际操作验证"
+      },
+      "是否存在加密签名或动态参数": false
+    },
+    {
+      "接口ID": "req-000147",
+      "用途": "详情接口",
+      "role": "detail",
+      "对应页面和操作": {
+        "动作ID": "act-0003",
+        "类型": "play",
+        "说明": "触发播放: 立即播放",
+        "验证等级": "已通过实际操作验证"
+      },
+      "是否存在加密签名或动态参数": false
+    },
+    {
+      "接口ID": "req-000176",
+      "用途": "详情接口",
+      "role": "detail",
+      "对应页面和操作": {
+        "动作ID": "act-0004",
+        "类型": "pagination",
+        "说明": "点击下一页: 更多",
+        "验证等级": "已通过实际操作验证"
+      },
+      "是否存在加密签名或动态参数": false
+    },
+    {
+      "接口ID": "req-000201",
+      "用途": "详情接口",
+      "role": "detail",
+      "对应页面和操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "是否存在加密签名或动态参数": false
+    },
+    {
+      "接口ID": "req-000202",
+      "用途": "详情接口",
+      "role": "detail",
+      "对应页面和操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "是否存在加密签名或动态参数": false
+    },
+    {
+      "接口ID": "req-000203",
+      "用途": "详情接口",
+      "role": "detail",
+      "对应页面和操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "是否存在加密签名或动态参数": false
+    },
+    {
+      "接口ID": "req-000221",
+      "用途": "详情接口",
+      "role": "detail",
+      "对应页面和操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "是否存在加密签名或动态参数": false
+    },
+    {
+      "接口ID": "req-000253",
+      "用途": "分类列表接口",
+      "role": "category_list",
+      "对应页面和操作": {
+        "动作ID": "act-0008",
+        "类型": "episode",
+        "说明": "切换剧集: 3",
+        "验证等级": "已通过实际操作验证"
+      },
+      "是否存在加密签名或动态参数": false
+    },
+    {
+      "接口ID": "req-000364",
+      "用途": "首页列表接口",
+      "role": "home_list",
+      "对应页面和操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "是否存在加密签名或动态参数": false
+    },
+    {
+      "接口ID": "req-000293",
+      "用途": "分类列表接口",
+      "role": "category_list",
+      "对应页面和操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "是否存在加密签名或动态参数": false
+    },
+    {
+      "接口ID": "req-000104",
+      "用途": "用途待确认的候选接口",
+      "role": "unknown",
+      "对应页面和操作": {
+        "动作ID": "act-0001",
+        "类型": "play",
+        "说明": "触发播放: 立即播放",
+        "验证等级": "已通过实际操作验证"
+      },
+      "是否存在加密签名或动态参数": false
+    },
+    {
+      "接口ID": "req-000030",
+      "用途": "用途待确认的候选接口",
+      "role": "unknown",
+      "对应页面和操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "是否存在加密签名或动态参数": false
+    },
+    {
+      "接口ID": "req-000173",
+      "用途": "用途待确认的候选接口",
+      "role": "unknown",
+      "对应页面和操作": {
+        "动作ID": "act-0004",
+        "类型": "pagination",
+        "说明": "点击下一页: 更多",
+        "验证等级": "已通过实际操作验证"
+      },
+      "是否存在加密签名或动态参数": false
+    },
+    {
+      "接口ID": "req-000232",
+      "用途": "用途待确认的候选接口",
+      "role": "unknown",
+      "对应页面和操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "是否存在加密签名或动态参数": false
+    },
+    {
+      "接口ID": "req-000404",
+      "用途": "用途待确认的候选接口",
+      "role": "unknown",
+      "对应页面和操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "是否存在加密签名或动态参数": false
+    },
+    {
+      "接口ID": "req-000421",
+      "用途": "用途待确认的候选接口",
+      "role": "unknown",
+      "对应页面和操作": {
+        "状态": "未获取",
+        "原因": "非主动操作窗口内产生（被动加载）"
+      },
+      "是否存在加密签名或动态参数": false
+    }
+  ],
+  "接口关联": {
+    "关系总数": 61,
+    "已验证关系数": 49,
+    "推断关系数": 12,
+    "关系样例": [
+      {
+        "起点": "触发播放: 立即播放",
+        "起点类型": "主动操作",
+        "终点": "https://mc.yandex.com/clmap/113211529?page-url=https%3A%2F%2Fchengguodj.com%2F&pointer-click=rn%3A787442243%3Ax%3A-45309%3Ay%3A-1004870%3At%3A27%3Ap%3A%3BAA2%C2%84AA1A%C2%89AA1%3AX%3A0%3AY%3A100&hidv2=7572698906772898054&browser-info=u%3A179775475339904995%3Av%3A2760%3Avf%3A1o9yozp1w9m7xqhxhzlumx0p6kwv5n%3Arqnl%3A1%3Ast%3A1797754757",
+        "终点类型": "接口请求（api）",
+        "关系": "操作触发接口",
+        "证据": "该请求在动作 #act-0001 的时间窗口内由浏览器原生事件产生",
+        "验证等级": "已通过实际操作验证"
+      },
+      {
+        "起点": "触发播放: 立即播放",
+        "起点类型": "主动操作",
+        "终点": "https://13.251.240.155:15212/api/eventTracking/batchReport.json",
+        "终点类型": "接口请求（api）",
+        "关系": "操作触发接口",
+        "证据": "该请求在动作 #act-0001 的时间窗口内由浏览器原生事件产生",
+        "验证等级": "已通过实际操作验证"
+      },
+      {
+        "起点": "触发播放: 立即播放",
+        "起点类型": "主动操作",
+        "终点": "https://18.142.241.160:15212/api/eventTracking/batchReport.json",
+        "终点类型": "接口请求（api）",
+        "关系": "操作触发接口",
+        "证据": "该请求在动作 #act-0001 的时间窗口内由浏览器原生事件产生",
+        "验证等级": "已通过实际操作验证"
+      },
+      {
+        "起点": "触发播放: 立即播放",
+        "起点类型": "主动操作",
+        "终点": "https://47.131.96.25:15212/api/eventTracking/batchReport.json",
+        "终点类型": "接口请求（api）",
+        "关系": "操作触发接口",
+        "证据": "该请求在动作 #act-0001 的时间窗口内由浏览器原生事件产生",
+        "验证等级": "已通过实际操作验证"
+      },
+      {
+        "起点": "触发播放: 立即播放",
+        "起点类型": "主动操作",
+        "终点": "https://dapi.7492174694.icu/api/eventTracking/batchReport.json",
+        "终点类型": "接口请求（api）",
+        "关系": "操作触发接口",
+        "证据": "该请求在动作 #act-0001 的时间窗口内由浏览器原生事件产生",
+        "验证等级": "已通过实际操作验证"
+      },
+      {
+        "起点": "触发播放: 立即播放",
+        "起点类型": "主动操作",
+        "终点": "https://dapi.b77f3c6de9.icu/api/eventTracking/batchReport.json",
+        "终点类型": "接口请求（api）",
+        "关系": "操作触发接口",
+        "证据": "该请求在动作 #act-0001 的时间窗口内由浏览器原生事件产生",
+        "验证等级": "已通过实际操作验证"
+      },
+      {
+        "起点": "触发播放: 立即播放",
+        "起点类型": "主动操作",
+        "终点": "https://dapi.b7a9447921.icu/api/eventTracking/batchReport.json",
+        "终点类型": "接口请求（api）",
+        "关系": "操作触发接口",
+        "证据": "该请求在动作 #act-0001 的时间窗口内由浏览器原生事件产生",
+        "验证等级": "已通过实际操作验证"
+      },
+      {
+        "起点": "触发播放: 立即播放",
+        "起点类型": "主动操作",
+        "终点": "https://dapi.fb7eae129f.icu/api/eventTracking/batchReport.json",
+        "终点类型": "接口请求（api）",
+        "关系": "操作触发接口",
+        "证据": "该请求在动作 #act-0001 的时间窗口内由浏览器原生事件产生",
+        "验证等级": "已通过实际操作验证"
+      },
+      {
+        "起点": "触发播放: 立即播放",
+        "起点类型": "主动操作",
+        "终点": "https://mc.yandex.com/clmap/113211529?page-url=https%3A%2F%2Fchengguodj.com%2F&pointer-click=rn%3A634412603%3Ax%3A-45309%3Ay%3A-1004870%3At%3A41%3Ap%3AW%3BAA2%C2%84AA1A%C2%89AA1%3AX%3A0%3AY%3A100&hidv2=7572698906772898054&browser-info=u%3A179775475339904995%3Av%3A2760%3Avf%3A1o9yozp1w9m7xqhxhzlumx0p6kwv5n%3Arqnl%3A1%3Ast%3A1797754758",
+        "终点类型": "接口请求（api）",
+        "关系": "操作触发接口",
+        "证据": "该请求在动作 #act-0002 的时间窗口内由浏览器原生事件产生",
+        "验证等级": "已通过实际操作验证"
+      },
+      {
+        "起点": "触发播放: 立即播放",
+        "起点类型": "主动操作",
+        "终点": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/episodes/1",
+        "终点类型": "接口请求（episode_list）",
+        "关系": "操作触发接口",
+        "证据": "该请求在动作 #act-0002 的时间窗口内由浏览器原生事件产生",
+        "验证等级": "已通过实际操作验证"
+      }
+    ],
+    "完整关系": "见 technical.json 的「数据关联关系」",
+    "说明": "「已通过实际操作验证」= 请求确实在对应操作窗口内发生；「基于字段与参数名的推断」= 仅由 URL/字段名推断，需人工确认"
+  },
+  "质量检查": [
+    {
+      "检查项": "是否成功采集首页",
+      "结果": "通过",
+      "依据": "首页标题与布局探测",
+      "未通过原因": ""
+    },
+    {
+      "检查项": "是否成功采集分类",
+      "结果": "通过",
+      "依据": "分类接口或分类访问动作",
+      "未通过原因": ""
+    },
+    {
+      "检查项": "是否成功执行搜索",
+      "结果": "未通过",
+      "依据": "搜索接口或搜索动作",
+      "未通过原因": "本次采集未产生满足该检查的数据，详见 summary.md 未采集功能"
+    },
+    {
+      "检查项": "是否成功获取详情",
+      "结果": "通过",
+      "依据": "详情接口或详情访问动作",
+      "未通过原因": ""
+    },
+    {
+      "检查项": "是否成功获取完整剧集列表",
+      "结果": "通过",
+      "依据": "剧集列表数据与剧集接口",
+      "未通过原因": ""
+    },
+    {
+      "检查项": "是否成功获取播放地址",
+      "结果": "通过",
+      "依据": "播放地址请求或播放地址接口",
+      "未通过原因": ""
+    },
+    {
+      "检查项": "是否验证不同剧集对应不同播放内容",
+      "结果": "未通过",
+      "依据": "按实际操作窗口判定的集-址对应",
+      "未通过原因": "本次采集未产生满足该检查的数据，详见 summary.md 未采集功能"
+    },
+    {
+      "检查项": "是否获取真实封面",
+      "结果": "通过",
+      "依据": "竖屏、非 Logo/装饰、与卡片关联",
+      "未通过原因": ""
+    },
+    {
+      "检查项": "是否识别必要请求头",
+      "结果": "通过",
+      "依据": "接口的非敏感请求头",
+      "未通过原因": ""
+    },
+    {
+      "检查项": "是否记录接口之间的关系",
+      "结果": "通过",
+      "依据": "已验证与推断关系已分别标注",
+      "未通过原因": ""
+    }
+  ]
+}
