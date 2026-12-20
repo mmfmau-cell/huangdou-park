@@ -1,0 +1,913 @@
+{
+  "说明": "仅保留与业务有关的接口；凭据已脱敏；响应 JSON 保留数据结构与关键字段，长数组/长字符串已裁剪并标注。",
+  "数据状态": "已获取",
+  "接口数": 17,
+  "角色覆盖": {
+    "剧集列表接口": 3,
+    "详情接口": 8,
+    "用途待确认的候选接口": 6
+  },
+  "未获取的接口类型": [
+    {
+      "类型": "播放地址接口",
+      "状态": "未获取",
+      "原因": "本次浏览过程未产生命中该通用业务特征的请求"
+    },
+    {
+      "类型": "搜索接口",
+      "状态": "未获取",
+      "原因": "本次浏览过程未产生命中该通用业务特征的请求"
+    },
+    {
+      "类型": "分类列表接口",
+      "状态": "未获取",
+      "原因": "本次浏览过程未产生命中该通用业务特征的请求"
+    },
+    {
+      "类型": "首页列表接口",
+      "状态": "未获取",
+      "原因": "本次浏览过程未产生命中该通用业务特征的请求"
+    }
+  ],
+  "筛选统计": {
+    "无关静态资源/文档": 315,
+    "广告/统计/埋点/心跳": 56,
+    "非接口请求": 1,
+    "用途不明候选仅保留": 6,
+    "用途不明候选丢弃": 1,
+    "同角色超量折叠": 16
+  },
+  "接口": [
+    {
+      "id": "req-000329",
+      "role": "episode_list",
+      "purpose": "剧集列表接口",
+      "identification": "URL/参数命中通用特征: episode, episodes",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/episodes/1",
+      "method": "POST",
+      "query_params": {},
+      "post_params": {
+        "page_view": "1"
+      },
+      "request_headers": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept": "application/json",
+        "content-type": "application/json"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-1021754236/1",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797750335,
+        "data": "CeuYG8tNc6YoldQI/+EpcfA0SKAxXQbMgowRpk3MUie3+YlGwU0NxZmFh5XSnYN/7ysK7NAlFGld4rIjnLkkzFn/NsOJC1QJ7yusHrfSv3B5jKsXsFYXxQgJjp/wS3/d6FcXRYcBoyk2zjYVidnejGJCt5MgapKOiGOijaFp3hEyAKn0udCGGJZA8uAhRBHABXrXtd+vfNR4Iq+fTlov+3btIkE+OVW1hILmqm8vhDzmTv+m…[已截断，原长 8088 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null
+    },
+    {
+      "id": "req-000335",
+      "role": "episode_list",
+      "purpose": "剧集列表接口",
+      "identification": "URL/参数命中通用特征: episode, episodes",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-371430723/episodes/1",
+      "method": "POST",
+      "query_params": {},
+      "post_params": {
+        "page_view": "1"
+      },
+      "request_headers": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept": "application/json",
+        "content-type": "application/json"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-371430723/1",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797750335,
+        "data": "CeuYG8tNc6YoldQI/+EpcfA0SKAxXQbMgowRpk3MUicPBX5Q9/YKYglIAv1Xi4r2LOkhliHpiIYXnJZlz3WU0ZDs4PABHDkd5YEPxCGhuDUSHKw08lsK4NweANKw2c9jTdWzaeytIAyqy+R78rWuOIsJ/QSxeXtOxKb9U8K74qwVLY7fLDecVjyoBr8gLDnXNifxUQ02fUouujM4id9ypVO3qAulfGkFu80To/sZpKtMwfhs…[已截断，原长 8320 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null
+    },
+    {
+      "id": "req-000422",
+      "role": "episode_list",
+      "purpose": "剧集列表接口",
+      "identification": "URL/参数命中通用特征: episode, episodes",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-371430723/episodes/2",
+      "method": "POST",
+      "query_params": {},
+      "post_params": {},
+      "request_headers": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept": "application/json",
+        "content-type": "application/json"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-371430723/1",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797750345,
+        "data": "CeuYG8tNc6YoldQI/+EpcfA0SKAxXQbMgowRpk3MUicPBX5Q9/YKYglIAv1Xi4r2LOkhliHpiIYXnJZlz3WU0ZDs4PABHDkd5YEPxCGhuDUSHKw08lsK4NweANKw2c9jTdWzaeytIAyqy+R78rWuOIsJ/QSxeXtOxKb9U8K74qwVLY7fLDecVjyoBr8gLDnXNifxUQ02fUouujM4id9ypVO3qAulfGkFu80To/sZpKtMwfhs…[已截断，原长 8344 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null
+    },
+    {
+      "id": "req-000340",
+      "role": "detail",
+      "purpose": "详情接口",
+      "identification": "URL/参数命中通用特征: drama",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236",
+      "method": "POST",
+      "query_params": {},
+      "post_params": {
+        "bundleId": "com.pwa.mater",
+        "version": "1.3.2",
+        "oauth_id": "GadmGVEjfoXSLIQlXfV1797750254938",
+        "oauth_type": "web",
+        "language": "zh",
+        "via": "pwa",
+        "trace_id": "YZ7daO1Anyl51H2Osnt1797750338812"
+      },
+      "request_headers": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded",
+        "accept-language": "zh-CN"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-371430723/1",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797750336,
+        "data": "CeuYG8tNc6YoldQI/+EpcVeqyBHM5deZJDQOkyRN3ds3MqkEJd2njrzaPi3+Q+YzQS7n+Su1BAMpYtC5ogBbSW5BAHcXfzTxBhVwbXU94Wd0f4uXdu9wEzWWYPUUhMWmHWdKKc4Qs2RFH7/Bs0MehRCOV6YNPGrkmmvoW7tPpkeU9zGQZU81RWHcHfnXBlYXdShEATw68FBLFxguSMsrHyqgzD+VOXgV4q+ypDSP99AvmjNc…[已截断，原长 14892 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null
+    },
+    {
+      "id": "req-000341",
+      "role": "detail",
+      "purpose": "详情接口",
+      "identification": "URL/参数命中通用特征: drama",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/comments?page=1&page_size=20&episode_number=1",
+      "method": "POST",
+      "query_params": {
+        "page": "1",
+        "page_size": "20",
+        "episode_number": "1"
+      },
+      "post_params": {
+        "bundleId": "com.pwa.mater",
+        "version": "1.3.2",
+        "oauth_id": "GadmGVEjfoXSLIQlXfV1797750254938",
+        "oauth_type": "web",
+        "language": "zh",
+        "via": "pwa",
+        "trace_id": "Grfc1r7wYI4Kga7FpWC1797750338812"
+      },
+      "request_headers": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded",
+        "accept-language": "zh-CN"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-371430723/1",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797750336,
+        "data": "CeuYG8tNc6YoldQI/+EpcSI/qbrYrOD4wP54O4qyMMs+1ONoQAClRSUkNrG2EqhJ5cUq2VwGbq2lusxs33wETJkJnmVlQVHFMws9uYzqE7I3h3GxNivtWpUrYqZs56q53vbKwyyVqZd425zxG7vNsZQG/vUDqYogLf98lRebdojITVzJ5zX8CSnzAql/PpLPzbYsuE5uKHnNZ5HOYs8RBalzKmyjRahPHEVRzzdzF8Qof5lL…[已截断，原长 256 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null
+    },
+    {
+      "id": "req-000342",
+      "role": "detail",
+      "purpose": "详情接口",
+      "identification": "URL/参数命中通用特征: drama",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-371430723",
+      "method": "POST",
+      "query_params": {},
+      "post_params": {
+        "bundleId": "com.pwa.mater",
+        "version": "1.3.2",
+        "oauth_id": "GadmGVEjfoXSLIQlXfV1797750254938",
+        "oauth_type": "web",
+        "language": "zh",
+        "via": "pwa",
+        "trace_id": "3I4d5V8ddMf0yrcfZ1I1797750338859"
+      },
+      "request_headers": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded",
+        "accept-language": "zh-CN"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-371430723/1",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797750337,
+        "data": "CeuYG8tNc6YoldQI/+EpcQrLbIhwbTfT/ZI1CJciypXjoA25CQaPhgMJDzAtmE0DQ99PmHug8MDGs+qcQ2ZRVkelO236W04sPoHci2tPi1fXq7HH9ffktAaY8DTxjCXI0IluFfWGC+BSMS29gtnwQNfekpEw6MP6+7BRIJU8e9gBW39m5lk5oykiH/rmkc6QerH/wFJnsuakGv7ur7XSGml4NMmj4I39tMNthockrBTZAeFY…[已截断，原长 15808 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null
+    },
+    {
+      "id": "req-000343",
+      "role": "detail",
+      "purpose": "详情接口",
+      "identification": "URL/参数命中通用特征: drama",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-371430723/comments?page=1&page_size=20&episode_number=1",
+      "method": "POST",
+      "query_params": {
+        "page": "1",
+        "page_size": "20",
+        "episode_number": "1"
+      },
+      "post_params": {
+        "bundleId": "com.pwa.mater",
+        "version": "1.3.2",
+        "oauth_id": "GadmGVEjfoXSLIQlXfV1797750254938",
+        "oauth_type": "web",
+        "language": "zh",
+        "via": "pwa",
+        "trace_id": "o5xTlCSxcHdyxRmii5x1797750338859"
+      },
+      "request_headers": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded",
+        "accept-language": "zh-CN"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-371430723/1",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797750336,
+        "data": "CeuYG8tNc6YoldQI/+EpcSI/qbrYrOD4wP54O4qyMMtCCFxTYf9b1k/iYhEp9SVlto17fAx6NGpdnS5hz8HAGsrEa/QdW7XyHS+34iGNTliw3mK1oWz0/jr9bsodgN7HxnLqfJYemObz2Lo5vlPbG5+BIpsbjIpiy1hHZxjxieks/vJVM/i655z6YmtXEVzlX/h6aJdJm9j/P9CG3YxIV1nntsM6hV8lWSPr5EGkGor0pBdn…[已截断，原长 5016 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null
+    },
+    {
+      "id": "req-000344",
+      "role": "detail",
+      "purpose": "详情接口",
+      "identification": "URL/参数命中通用特征: drama",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/comments?page=1&page_size=20&episode_number=1",
+      "method": "POST",
+      "query_params": {
+        "page": "1",
+        "page_size": "20",
+        "episode_number": "1"
+      },
+      "post_params": {
+        "bundleId": "com.pwa.mater",
+        "version": "1.3.2",
+        "oauth_id": "GadmGVEjfoXSLIQlXfV1797750254938",
+        "oauth_type": "web",
+        "language": "zh",
+        "via": "pwa",
+        "trace_id": "qC1d2q488XFbsDLfq8Z1797750340192"
+      },
+      "request_headers": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded",
+        "accept-language": "zh-CN"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-371430723/1",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797750338,
+        "data": "CeuYG8tNc6YoldQI/+EpcSI/qbrYrOD4wP54O4qyMMs+1ONoQAClRSUkNrG2EqhJ5cUq2VwGbq2lusxs33wETJkJnmVlQVHFMws9uYzqE7I3h3GxNivtWpUrYqZs56q53vbKwyyVqZd425zxG7vNsZQG/vUDqYogLf98lRebdojBrRT3s+rNUaVovx+d6iEoa7WxCuAV5iPMYF01C4PnPPqcLFVcuQtDUUIQU1VchYm+175k…[已截断，原长 256 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null
+    },
+    {
+      "id": "req-000345",
+      "role": "detail",
+      "purpose": "详情接口",
+      "identification": "URL/参数命中通用特征: drama",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-371430723/comments?page=1&page_size=20&episode_number=1",
+      "method": "POST",
+      "query_params": {
+        "page": "1",
+        "page_size": "20",
+        "episode_number": "1"
+      },
+      "post_params": {
+        "bundleId": "com.pwa.mater",
+        "version": "1.3.2",
+        "oauth_id": "GadmGVEjfoXSLIQlXfV1797750254938",
+        "oauth_type": "web",
+        "language": "zh",
+        "via": "pwa",
+        "trace_id": "dqjaMdXkigHOhIrO42m1797750340546"
+      },
+      "request_headers": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded",
+        "accept-language": "zh-CN"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-371430723/1",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797750338,
+        "data": "CeuYG8tNc6YoldQI/+EpcSI/qbrYrOD4wP54O4qyMMtCCFxTYf9b1k/iYhEp9SVlto17fAx6NGpdnS5hz8HAGsrEa/QdW7XyHS+34iGNTliw3mK1oWz0/jr9bsodgN7HxnLqfJYemObz2Lo5vlPbG5+BIpsbjIpiy1hHZxjxieks/vJVM/i655z6YmtXEVzlX/h6aJdJm9j/P9CG3YxIV1nntsM6hV8lWSPr5EGkGor0pBdn…[已截断，原长 5016 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null
+    },
+    {
+      "id": "req-000373",
+      "role": "detail",
+      "purpose": "详情接口",
+      "identification": "URL/参数命中通用特征: drama",
+      "url": "https://api2.chengguodj.com/api/v1/dramas/web-371430723/engagement",
+      "method": "POST",
+      "query_params": {},
+      "post_params": {
+        "bundleId": "com.pwa.mater",
+        "version": "1.3.2",
+        "oauth_id": "GadmGVEjfoXSLIQlXfV1797750254938",
+        "oauth_type": "web",
+        "language": "zh",
+        "via": "pwa",
+        "trace_id": "yoBsZOyc90G5rwJaCRK1797750342980"
+      },
+      "request_headers": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded;charset=UTF-8"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-371430723/1",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797750342,
+        "data": "CeuYG8tNc6YoldQI/+Epcd5K4bJqtWrJb7LCvVd5vSM+QHmvzzSyPzkKUJPDbclnOAbpS0MWmYDx/dGI28wQXtaOS+BvB5kBqnG35YGAHxDN0khTVINJegRp3Bd9H1iHnKU9FaCyOGBjM2zDLVLEkwVpBY+YjGBhJMh4GqWPUrsAoUGOfBHM2C5L8vxawF6zBb7nX3kzNB1bMQroxR8cMQ==",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null
+    },
+    {
+      "id": "req-000423",
+      "role": "detail",
+      "purpose": "详情接口",
+      "identification": "URL/参数命中通用特征: drama",
+      "url": "https://api2.chengguodj.com/api/v1/drama-events",
+      "method": "POST",
+      "query_params": {},
+      "post_params": {
+        "event": "play",
+        "drama_slug": "web-371430723",
+        "episode_number": "1"
+      },
+      "request_headers": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept": "application/json",
+        "content-type": "application/json"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-371430723/1",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797750345,
+        "data": "CeuYG8tNc6YoldQI/+EpcbRfcFGYnRlt30k136D05qBCwpFrbvsMXmvC6/wttq3sLP42HaVi5jQGQLlS3yV0/u3gEu/i7DGEwgbO8IYErPxUKq1itpvjLvPqDRPS5hr2KMGRlCUNVesSdNcGLwLHYR2U8HA4e4xurBnqxTRRjPU74ZgD8Agm5EBEsj04/05LRvAkZ8RHam5Tki4ZOOPDNw==",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null
+    },
+    {
+      "id": "req-000101",
+      "role": "unknown",
+      "purpose": "用途待确认的候选接口",
+      "identification": "响应含结构化业务数据，但无明确用途特征",
+      "url": "https://chengguodj.com/_nuxt/20261219_035514/builds/meta/20261219_035514.json",
+      "method": "GET",
+      "query_params": {},
+      "post_params": {},
+      "request_headers": {
+        "referer": "https://chengguodj.com/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept-language": "zh-CN"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/",
+      "occurrences": 1,
+      "response_json": {
+        "id": "20261219_035514",
+        "timestamp": 1797655734390,
+        "prerendered": []
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "id",
+          "timestamp",
+          "prerendered"
+        ],
+        "array_length": null,
+        "field_types": {
+          "id": "str",
+          "timestamp": "int",
+          "prerendered": "list"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null
+    },
+    {
+      "id": "req-000042",
+      "role": "unknown",
+      "purpose": "用途待确认的候选接口",
+      "identification": "",
+      "url": "https://api2.chengguodj.com/api/v1/bootstrap",
+      "method": "POST",
+      "query_params": {},
+      "post_params": {
+        "bundleId": "com.pwa.mater",
+        "version": "1.3.2",
+        "oauth_id": "GadmGVEjfoXSLIQlXfV1797750254938",
+        "oauth_type": "web",
+        "language": "zh",
+        "via": "pwa",
+        "trace_id": "1ciLUKau4zV4QBxe7Rb1797750254939"
+      },
+      "request_headers": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "content-type": "application/x-www-form-urlencoded",
+        "accept-language": "zh-CN"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797750253,
+        "data": "CeuYG8tNc6YoldQI/+EpceUAnUNg6TgHVdyw5CvhIIYgURRZX34eXrzohpxpp+8p5s8tp7ySeNyspXi1YPGGko8unvZ0l7lK9Kc+8GsDAlhKjMC9ReeKCZyzzFz3QL7pqgf8pE4f247g1EjhyQRO2KVf7Muh3Ud45wVgXvh5r5SDgbQU9EZ9DRQc7dlLd51Fp5m3O8KslauvdBgz+AbrgItjiyBUfszgGFhhcGKLcXSm8S3k…[已截断，原长 48000 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null
+    },
+    {
+      "id": "req-000046",
+      "role": "unknown",
+      "purpose": "用途待确认的候选接口",
+      "identification": "",
+      "url": "https://chengguodj.com/aw-fo/api/config",
+      "method": "GET",
+      "query_params": {},
+      "post_params": {},
+      "request_headers": {
+        "referer": "https://chengguodj.com/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept-language": "zh-CN"
+      },
+      "status": 200,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/",
+      "occurrences": 2,
+      "response_json": {
+        "v": 3,
+        "role": "main",
+        "mode": "manual",
+        "targets": [
+          "d4sowwujnrtzq.cloudfront.net",
+          "dcdgvcc3wswg.cloudfront.net",
+          "d21safpobggque.cloudfront.net"
+        ],
+        "timeout": 8,
+        "countdown": 2
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "v",
+          "role",
+          "mode",
+          "targets",
+          "timeout",
+          "countdown"
+        ],
+        "array_length": null,
+        "field_types": {
+          "v": "int",
+          "role": "str",
+          "mode": "str",
+          "targets": "list",
+          "timeout": "int",
+          "countdown": "int"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null
+    },
+    {
+      "id": "req-000102",
+      "role": "unknown",
+      "purpose": "用途待确认的候选接口",
+      "identification": "",
+      "url": "https://chengguodj.com/aw-fo/recover-4.html",
+      "method": "GET",
+      "query_params": {},
+      "post_params": {},
+      "request_headers": {
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept-language": "zh-CN",
+        "referer": "https://chengguodj.com/aw-fo-sw.js"
+      },
+      "status": 200,
+      "content_type": "text/html",
+      "page_url": "https://chengguodj.com/",
+      "occurrences": 1,
+      "response_json": {
+        "text_preview": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"robots\" content=\"noindex, nofollow\">\n<meta name=\"referrer\" content=\"no-referrer\">\n<title>当前地址暂时无法访问</title>\n<!--\n  域名被封自动切换（SiteFailover）恢复页。\n  由 /aw-fo-sw.js 在原地址打不开时返回，SW 会把脚本里 ctx 的占位注释替换成本次的上下文\n  （占位注释在整个文件中只能出现一次）。\n  不依赖站点 CSS、广告或任何外部脚本。\n-->\n<style>\n  :root { color-scheme: light dark; }\n  * { box-sizing: border-box; }\n  body { margin: 0; font: 15px/1.6 -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n         background: #f4f5f7; color: #222; }\n  .box { max-width: 460px; margin: 10vh auto 0; padding: 24px 20px; background: #fff; border-radius: 12px;\n         box-shadow: 0 2px 12px rgba(0,0,0,.06); }\n  h1 { font-size: 20px; margin: 0 0 6px; }\n  p { margin: 0 0 14px; color: #666; }\n  .tip { padding: 10px 12px; border-radius: 8px; background: #fff7e6; color: #8a5a00; m",
+        "说明": "非 JSON 响应，仅保留开头片段"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "xml/html",
+        "top_level_keys": [
+          "html",
+          "head",
+          "meta",
+          "title",
+          "style",
+          "body",
+          "div",
+          "h1",
+          "p",
+          "b",
+          "ul",
+          "button",
+          "script"
+        ],
+        "array_length": null,
+        "field_types": {},
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null
+    },
+    {
+      "id": "req-000370",
+      "role": "unknown",
+      "purpose": "用途待确认的候选接口",
+      "identification": "",
+      "url": "https://api2.chengguodj.com/api/v1/visitors/session",
+      "method": "POST",
+      "query_params": {},
+      "post_params": {
+        "bundleId": "com.pwa.mater",
+        "version": "1.3.2",
+        "oauth_id": "***REDACTED***",
+        "oauth_type": "***REDACTED***",
+        "language": "zh",
+        "via": "pwa",
+        "token": "***REDACTED***",
+        "trace_id": "Aetg6f2vueUYQSyq1Ob1797750342019",
+        "fingerprint": "42cc5d163aa6d41a12934752c16b6de9"
+      },
+      "request_headers": {
+        "referer": "",
+        "accept-language": "zh-CN",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept": "application/json",
+        "content-type": "application/json"
+      },
+      "status": 201,
+      "content_type": "application/json",
+      "page_url": "https://chengguodj.com/play/web-371430723/1",
+      "occurrences": 1,
+      "response_json": {
+        "errcode": 0,
+        "timestamp": 1797750340,
+        "data": "CeuYG8tNc6YoldQI/+EpcVLE0GJSegQ6RllOHTbvY4cHz8GXMyXPNBj0ni0ckTjKQBAlSgmzxNnFcK6nXx7QbXzNR2w8aJ+lXnxP3FqTByIkpe/CZ7LWoans4y6liBcdewBeOF+HgCI/BX4fmHbe5WY5Z9DGjMQM/WZ/LMNfddY59AobYSzU+Fn5pEuzZxbhmOoR4TcKPwgejO7R+wfX0VN3bIMtHzqDoqJAvJOXAyKh1Fpk…[已截断，原长 556 字符]",
+        "sign": "***REDACTED***"
+      },
+      "response_note": null,
+      "response_structure": {
+        "kind": "object",
+        "top_level_keys": [
+          "errcode",
+          "timestamp",
+          "data",
+          "sign"
+        ],
+        "array_length": null,
+        "field_types": {
+          "errcode": "int",
+          "timestamp": "int",
+          "data": "str",
+          "sign": "str"
+        },
+        "note": ""
+      },
+      "body_read_error": null,
+      "duplicate_response_of": null
+    },
+    {
+      "id": "req-000401",
+      "role": "unknown",
+      "purpose": "用途待确认的候选接口",
+      "identification": "",
+      "url": "https://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/crypt.key?auth_key=%2A%2A%2AREDACTED%2A%2A%2A",
+      "method": "GET",
+      "query_params": {
+        "auth_key": "***REDACTED***"
+      },
+      "post_params": {},
+      "request_headers": {
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "accept-language": "zh-CN"
+      },
+      "status": 200,
+      "content_type": "binary/octet-stream",
+      "page_url": "https://chengguodj.com/play/web-371430723/1",
+      "occurrences": 1,
+      "response_json": null,
+      "response_note": "响应内容类型不在可读取范围（binary/octet-stream）",
+      "response_structure": null,
+      "body_read_error": "响应内容类型不在可读取范围（binary/octet-stream）",
+      "duplicate_response_of": null
+    }
+  ]
+}

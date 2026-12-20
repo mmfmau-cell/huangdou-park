@@ -1,0 +1,243 @@
+{
+  "说明": "仅保留与接口调用有关的技术信息；凭据已脱敏；关联关系为基于字段/参数名匹配的推断，已明确标注。",
+  "必要请求头": {
+    "referer": {
+      "出现次数": 17,
+      "示例值": ""
+    },
+    "accept-language": {
+      "出现次数": 17,
+      "示例值": "zh-CN"
+    },
+    "user-agent": {
+      "出现次数": 17,
+      "示例值": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+    },
+    "content-type": {
+      "出现次数": 13,
+      "示例值": "application/json"
+    },
+    "accept": {
+      "出现次数": 5,
+      "示例值": "application/json"
+    }
+  },
+  "关键_JS_文件": [
+    {
+      "url": "blob:https://chengguodj.com/776e6ed8-5096-4ac2-8d80-7df10e4bfbf1",
+      "status": null,
+      "依据": "文件命名/路径含通用接口或播放器特征"
+    }
+  ],
+  "接口调用关系": {
+    "https://chengguodj.com/": [
+      {
+        "api_id": "req-000042",
+        "role": "unknown",
+        "purpose": "用途待确认的候选接口",
+        "method": "POST",
+        "url": "https://api2.chengguodj.com/api/v1/bootstrap",
+        "time": "2026-12-20T15:04:14.945+08:00"
+      },
+      {
+        "api_id": "req-000046",
+        "role": "unknown",
+        "purpose": "用途待确认的候选接口",
+        "method": "GET",
+        "url": "https://chengguodj.com/aw-fo/api/config",
+        "time": "2026-12-20T15:04:17.141+08:00"
+      },
+      {
+        "api_id": "req-000101",
+        "role": "unknown",
+        "purpose": "用途待确认的候选接口",
+        "method": "GET",
+        "url": "https://chengguodj.com/_nuxt/20261219_035514/builds/meta/20261219_035514.json",
+        "time": "2026-12-20T15:04:19.967+08:00"
+      },
+      {
+        "api_id": "req-000102",
+        "role": "unknown",
+        "purpose": "用途待确认的候选接口",
+        "method": "GET",
+        "url": "https://chengguodj.com/aw-fo/recover-4.html",
+        "time": "2026-12-20T15:04:20.126+08:00"
+      }
+    ],
+    "https://chengguodj.com/play/web-1021754236/1": [
+      {
+        "api_id": "req-000329",
+        "role": "episode_list",
+        "purpose": "剧集列表接口",
+        "method": "POST",
+        "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/episodes/1",
+        "time": "2026-12-20T15:05:35.149+08:00"
+      }
+    ],
+    "https://chengguodj.com/play/web-371430723/1": [
+      {
+        "api_id": "req-000335",
+        "role": "episode_list",
+        "purpose": "剧集列表接口",
+        "method": "POST",
+        "url": "https://api2.chengguodj.com/api/v1/dramas/web-371430723/episodes/1",
+        "time": "2026-12-20T15:05:36.757+08:00"
+      },
+      {
+        "api_id": "req-000340",
+        "role": "detail",
+        "purpose": "详情接口",
+        "method": "POST",
+        "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236",
+        "time": "2026-12-20T15:05:38.818+08:00"
+      },
+      {
+        "api_id": "req-000341",
+        "role": "detail",
+        "purpose": "详情接口",
+        "method": "POST",
+        "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/comments?page=1&page_size=20&episode_number=1",
+        "time": "2026-12-20T15:05:38.820+08:00"
+      },
+      {
+        "api_id": "req-000342",
+        "role": "detail",
+        "purpose": "详情接口",
+        "method": "POST",
+        "url": "https://api2.chengguodj.com/api/v1/dramas/web-371430723",
+        "time": "2026-12-20T15:05:38.862+08:00"
+      },
+      {
+        "api_id": "req-000343",
+        "role": "detail",
+        "purpose": "详情接口",
+        "method": "POST",
+        "url": "https://api2.chengguodj.com/api/v1/dramas/web-371430723/comments?page=1&page_size=20&episode_number=1",
+        "time": "2026-12-20T15:05:38.862+08:00"
+      },
+      {
+        "api_id": "req-000344",
+        "role": "detail",
+        "purpose": "详情接口",
+        "method": "POST",
+        "url": "https://api2.chengguodj.com/api/v1/dramas/web-1021754236/comments?page=1&page_size=20&episode_number=1",
+        "time": "2026-12-20T15:05:40.197+08:00"
+      },
+      {
+        "api_id": "req-000345",
+        "role": "detail",
+        "purpose": "详情接口",
+        "method": "POST",
+        "url": "https://api2.chengguodj.com/api/v1/dramas/web-371430723/comments?page=1&page_size=20&episode_number=1",
+        "time": "2026-12-20T15:05:40.548+08:00"
+      },
+      {
+        "api_id": "req-000370",
+        "role": "unknown",
+        "purpose": "用途待确认的候选接口",
+        "method": "POST",
+        "url": "https://api2.chengguodj.com/api/v1/visitors/session",
+        "time": "2026-12-20T15:05:42.050+08:00"
+      },
+      {
+        "api_id": "req-000373",
+        "role": "detail",
+        "purpose": "详情接口",
+        "method": "POST",
+        "url": "https://api2.chengguodj.com/api/v1/dramas/web-371430723/engagement",
+        "time": "2026-12-20T15:05:42.982+08:00"
+      },
+      {
+        "api_id": "req-000401",
+        "role": "unknown",
+        "purpose": "用途待确认的候选接口",
+        "method": "GET",
+        "url": "https://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/crypt.key?auth_key=%2A%2A%2AREDACTED%2A%2A%2A",
+        "time": "2026-12-20T15:05:44.472+08:00"
+      },
+      {
+        "api_id": "req-000422",
+        "role": "episode_list",
+        "purpose": "剧集列表接口",
+        "method": "POST",
+        "url": "https://api2.chengguodj.com/api/v1/dramas/web-371430723/episodes/2",
+        "time": "2026-12-20T15:05:46.897+08:00"
+      },
+      {
+        "api_id": "req-000423",
+        "role": "detail",
+        "purpose": "详情接口",
+        "method": "POST",
+        "url": "https://api2.chengguodj.com/api/v1/drama-events",
+        "time": "2026-12-20T15:05:46.898+08:00"
+      }
+    ]
+  },
+  "页面跳转关系": [
+    {
+      "from": null,
+      "to": "https://chengguodj.com/",
+      "type": "framenavigated"
+    },
+    {
+      "from": "https://chengguodj.com/",
+      "to": "https://chengguodj.com/",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://chengguodj.com/",
+      "to": "https://chengguodj.com/",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://chengguodj.com/",
+      "to": "https://mc.yandex.com/metrika/match.html",
+      "type": "spa:domcontentloaded"
+    },
+    {
+      "from": "https://mc.yandex.com/metrika/match.html",
+      "to": "https://chengguodj.com/",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://chengguodj.com/",
+      "to": "about:blank",
+      "type": "spa:domcontentloaded"
+    },
+    {
+      "from": "about:blank",
+      "to": "https://chengguodj.com/",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://chengguodj.com/",
+      "to": "https://chengguodj.com/play/web-1021754236/1",
+      "type": "framenavigated"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-1021754236/1",
+      "to": "https://chengguodj.com/play/web-1021754236/1",
+      "type": "spa:pushState"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-1021754236/1",
+      "to": "https://chengguodj.com/play/web-1021754236/1",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-1021754236/1",
+      "to": "https://chengguodj.com/play/web-371430723/1",
+      "type": "framenavigated"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-371430723/1",
+      "to": "https://chengguodj.com/play/web-371430723/1",
+      "type": "spa:pushState"
+    }
+  ],
+  "关键接口数据关联": {
+    "状态": "未获取",
+    "原因": "未发现响应 ID 字段与后续请求参数一致的通用关联线索"
+  },
+  "被过滤的无关_JS_文件数": 34
+}

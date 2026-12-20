@@ -1,0 +1,516 @@
+{
+  "说明": "页面与短剧资料均来自实际采集；字段名依据跨站点通用语义识别，未采集到的一律标注未获取。",
+  "页面信息": {
+    "首页_URL": "chengguodj.com",
+    "首页_标题": "橙果短剧 - 免费短剧在线看|原创魔改|AI漫剧|真人短剧",
+    "详情页_URL": [
+      "https://chengguodj.com/drama/dj-9a2f5412",
+      "https://chengguodj.com/drama/web-527611612",
+      "https://chengguodj.com/drama/web-1427171026",
+      "https://chengguodj.com/drama/web-177242368",
+      "https://chengguodj.com/drama/web-173717084",
+      "https://chengguodj.com/drama/web-1608893183",
+      "https://chengguodj.com/drama/web-896383188",
+      "https://chengguodj.com/drama/dj-df7bf4e5",
+      "https://chengguodj.com/drama/web-1030129822",
+      "https://chengguodj.com/drama/web-1210390833"
+    ],
+    "播放页_URL": [
+      "https://chengguodj.com/play/web-1021754236/1",
+      "https://chengguodj.com/play/web-371430723/1",
+      "https://chengguodj.com/play/dj-5f320d8d/1",
+      "https://chengguodj.com/play/web-592228703/1",
+      "https://chengguodj.com/play/web-1599843422/1",
+      "https://chengguodj.com/play/web-426057569/1",
+      "https://chengguodj.com/play/dj-9a2f5412/1",
+      "https://chengguodj.com/play/web-527611612/1",
+      "https://chengguodj.com/play/web-1427171026/1",
+      "https://chengguodj.com/play/web-177242368/1"
+    ],
+    "接口发生页面": [
+      "https://chengguodj.com/play/web-1021754236/1",
+      "https://chengguodj.com/play/web-371430723/1",
+      "https://chengguodj.com/"
+    ],
+    "浏览过页面数": 6
+  },
+  "详情页_HTML关键结构": {
+    "数据状态": "已获取",
+    "说明": "仅保留与详情/列表/剧集/播放相关的关键节点，不含完整 DOM",
+    "nodes": [
+      {
+        "tag": "meta"
+      },
+      {
+        "tag": "meta"
+      },
+      {
+        "tag": "meta"
+      },
+      {
+        "tag": "h1"
+      },
+      {
+        "tag": "h2"
+      },
+      {
+        "tag": "main",
+        "class": "app-layout__main",
+        "child_count": 1,
+        "child_tags": [
+          "div"
+        ]
+      },
+      {
+        "tag": "div",
+        "class": "relative mx-auto flex h-[8.8rem] bg-[#000] w-full items-center pl-[3.8rem] pr-[1.1rem] desktop:h-auto desktop:min-h-[7re",
+        "child_count": 4,
+        "child_tags": [
+          "button",
+          "a",
+          "nav",
+          "div"
+        ]
+      },
+      {
+        "tag": "nav",
+        "class": "ml-[2rem] hidden shrink-0 flex-wrap items-center gap-[2rem] desktop:flex max-[1159px]:order-last max-[1159px]:ml-0 max-[",
+        "child_count": 10,
+        "child_tags": [
+          "a"
+        ]
+      },
+      {
+        "tag": "div",
+        "class": "ml-auto flex items-center",
+        "child_count": 3,
+        "child_tags": [
+          "div"
+        ]
+      },
+      {
+        "tag": "div",
+        "class": "relative !hidden h-[3.6rem] w-[20rem] items-center overflow-hidden rounded-[0.8rem] border border-[#444e51] bg-[#0000006",
+        "child_count": 2,
+        "child_tags": [
+          "input",
+          "button"
+        ]
+      },
+      {
+        "tag": "span",
+        "class": "flex h-[3.4rem] w-[4.9rem] items-center justify-center rounded-r-[0.7rem] bg-[#fc7203]"
+      },
+      {
+        "tag": "div",
+        "class": "mx-auto flex h-full w-full items-center px-[12px] desktop:max-w-[128.4rem] desktop:px-[16px]",
+        "child_count": 2,
+        "child_tags": [
+          "img",
+          "div"
+        ]
+      },
+      {
+        "tag": "div",
+        "class": "home-announcement-ticker__track flex h-full w-max items-center",
+        "child_count": 1,
+        "child_tags": [
+          "p"
+        ]
+      },
+      {
+        "tag": "a",
+        "class": "home-banner-pc__cover absolute inset-0 block pointer-events-auto opacity-100",
+        "attrs": {
+          "href": "/play/web-1021754236/1"
+        },
+        "child_count": 1,
+        "child_tags": [
+          "img"
+        ]
+      },
+      {
+        "tag": "img",
+        "class": "van-image-load !h-full !object-cover !h-full !w-full !object-cover loading",
+        "attrs": {
+          "src": "/_img/aHR0cHM6Ly9waWMudXR1a2RwLmNuL3VwbG9hZF8wMS91cGxvYWQvMjAyNjEyMTcvMjAyNjEyMTcxMTMwMjMzMzAxMC5wbmc.png",
+          "alt": "人民的采花侠"
+        }
+      },
+      {
+        "tag": "a",
+        "class": "home-banner-pc__cover absolute inset-0 block pointer-events-none opacity-0",
+        "attrs": {
+          "href": "/play/dj-5f320d8d/1"
+        },
+        "child_count": 1,
+        "child_tags": [
+          "img"
+        ]
+      },
+      {
+        "tag": "img",
+        "class": "van-image-load loading !h-full !object-cover !h-full !w-full !object-cover",
+        "attrs": {
+          "src": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+          "alt": "守夜人"
+        }
+      },
+      {
+        "tag": "a",
+        "class": "home-banner-pc__cover absolute inset-0 block pointer-events-none opacity-0",
+        "attrs": {
+          "href": "/play/web-371430723/1"
+        },
+        "child_count": 1,
+        "child_tags": [
+          "img"
+        ]
+      },
+      {
+        "tag": "img",
+        "class": "van-image-load loading !h-full !object-cover !h-full !w-full !object-cover",
+        "attrs": {
+          "src": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+          "alt": "绝命公路"
+        }
+      },
+      {
+        "tag": "a",
+        "class": "home-banner-pc__cover absolute inset-0 block pointer-events-none opacity-0",
+        "attrs": {
+          "href": "/play/web-592228703/1"
+        },
+        "child_count": 1,
+        "child_tags": [
+          "img"
+        ]
+      },
+      {
+        "tag": "img",
+        "class": "van-image-load loading !h-full !object-cover !h-full !w-full !object-cover",
+        "attrs": {
+          "src": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+          "alt": "橡树之下"
+        }
+      },
+      {
+        "tag": "a",
+        "class": "home-banner-pc__cover absolute inset-0 block pointer-events-none opacity-0",
+        "attrs": {
+          "href": "/play/web-1599843422/1"
+        },
+        "child_count": 1,
+        "child_tags": [
+          "img"
+        ]
+      },
+      {
+        "tag": "img",
+        "class": "van-image-load loading !h-full !object-cover !h-full !w-full !object-cover",
+        "attrs": {
+          "src": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+          "alt": "发情岛"
+        }
+      },
+      {
+        "tag": "a",
+        "class": "home-banner-pc__cover absolute inset-0 block pointer-events-none opacity-0",
+        "attrs": {
+          "href": "/play/web-426057569/1"
+        },
+        "child_count": 1,
+        "child_tags": [
+          "img"
+        ]
+      },
+      {
+        "tag": "img",
+        "class": "van-image-load loading !h-full !object-cover !h-full !w-full !object-cover",
+        "attrs": {
+          "src": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+          "alt": "东京风月"
+        }
+      },
+      {
+        "tag": "div",
+        "class": "home-banner-pc__content pointer-events-none absolute inset-x-0 z-[1] mx-auto flex items-center justify-between",
+        "child_count": 2,
+        "child_tags": [
+          "div"
+        ]
+      },
+      {
+        "tag": "div",
+        "class": "home-banner-pc__info flex min-w-0 flex-1 flex-col items-start",
+        "child_count": 2,
+        "child_tags": [
+          "div",
+          "a"
+        ]
+      },
+      {
+        "tag": "div",
+        "class": "home-banner-pc__title-row flex min-w-0 items-center"
+      },
+      {
+        "tag": "a",
+        "class": "pointer-events-auto",
+        "attrs": {
+          "href": "/play/web-1021754236/1"
+        },
+        "child_count": 1,
+        "child_tags": [
+          "span"
+        ]
+      },
+      {
+        "tag": "span",
+        "class": "home-banner-pc__play flex items-center justify-center bg-[#fc7203] font-semibold leading-none text-white"
+      },
+      {
+        "tag": "div",
+        "class": "home-banner-pc__controls pointer-events-auto flex shrink-0 items-center",
+        "child_count": 3,
+        "child_tags": [
+          "button",
+          "div"
+        ]
+      },
+      {
+        "tag": "div",
+        "class": "home-banner-pc__thumbs relative flex items-center",
+        "child_count": 6,
+        "child_tags": [
+          "button"
+        ]
+      },
+      {
+        "tag": "button",
+        "class": "is-active home-banner-pc__thumb",
+        "attrs": {
+          "type": "button",
+          "aria-label": "人民的采花侠"
+        }
+      },
+      {
+        "tag": "button",
+        "class": "home-banner-pc__thumb",
+        "attrs": {
+          "type": "button",
+          "aria-label": "守夜人"
+        }
+      },
+      {
+        "tag": "button",
+        "class": "home-banner-pc__thumb",
+        "attrs": {
+          "type": "button",
+          "aria-label": "绝命公路"
+        }
+      },
+      {
+        "tag": "button",
+        "class": "is-preload home-banner-pc__thumb",
+        "attrs": {
+          "type": "button",
+          "aria-label": "橡树之下"
+        }
+      },
+      {
+        "tag": "button",
+        "class": "is-preload home-banner-pc__thumb",
+        "attrs": {
+          "type": "button",
+          "aria-label": "发情岛"
+        }
+      },
+      {
+        "tag": "button",
+        "class": "is-preload home-banner-pc__thumb",
+        "attrs": {
+          "type": "button",
+          "aria-label": "东京风月"
+        }
+      },
+      {
+        "tag": "a",
+        "class": "home-banner-h5__cover absolute inset-0 block pointer-events-auto opacity-100",
+        "attrs": {
+          "href": "/play/web-1021754236/1"
+        },
+        "child_count": 1,
+        "child_tags": [
+          "img"
+        ]
+      },
+      {
+        "tag": "img",
+        "class": "van-image-load !h-full !object-cover !h-full !w-full !object-cover loading",
+        "attrs": {
+          "src": "/_img/aHR0cHM6Ly9waWMudXR1a2RwLmNuL3VwbG9hZF8wMS91cGxvYWQvMjAyNjEyMTcvMjAyNjEyMTcxMTMwMjMzMzAxMC5wbmc.png",
+          "alt": "人民的采花侠"
+        }
+      }
+    ]
+  },
+  "短剧名称": {
+    "value": "橙果短剧 - 免费短剧在线看|原创魔改|AI漫剧|真人短剧",
+    "source": "页面 <title>（https://chengguodj.com/）"
+  },
+  "简介": {
+    "value": "橙果短剧(chengguodj.com)专注免费短剧在线观看，实时更新原创短剧、魔改短剧、AI漫剧、真人短剧、AI短剧等高清资源，每日新剧连载，热播榜与编辑精选一站追剧，最懂你的成人短剧平台。",
+    "source": "页面 meta description（https://chengguodj.com/）"
+  },
+  "封面": {
+    "value": "https://chengguodj.com/images/social-default.png",
+    "source": "页面 og:image（https://chengguodj.com/）"
+  },
+  "封面图片清单": [
+    {
+      "url": "https://chengguodj.com/images/social-default.png",
+      "格式": "png",
+      "宽度": "未获取",
+      "高度": "未获取",
+      "请求参数": {},
+      "是否可正常访问": "未获取",
+      "来源页面": "https://chengguodj.com/play/web-371430723/1",
+      "识别依据": "页面封面候选（DOM/尺寸/命名特征）"
+    },
+    {
+      "url": "https://chengguodj.com/images/shared/shortcut-app-figma.png",
+      "格式": "png",
+      "宽度": 1261,
+      "高度": 1247,
+      "请求参数": {},
+      "是否可正常访问": "是（HTTP 200）",
+      "来源页面": "https://chengguodj.com/",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    },
+    {
+      "url": "blob:https://chengguodj.com/245b7e21-f079-47a1-9410-f8f630b55a59",
+      "格式": "png",
+      "宽度": 1776,
+      "高度": 2368,
+      "请求参数": {},
+      "是否可正常访问": "是（HTTP 200）",
+      "来源页面": "https://chengguodj.com/",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    },
+    {
+      "url": "blob:https://chengguodj.com/45b4438f-9cf2-4ce3-b38c-fb0ae800713d",
+      "格式": "png",
+      "宽度": 1776,
+      "高度": 2368,
+      "请求参数": {},
+      "是否可正常访问": "是（HTTP 200）",
+      "来源页面": "https://chengguodj.com/",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    },
+    {
+      "url": "blob:https://chengguodj.com/16dab20c-f1ea-4853-9dac-35b7a88cf69a",
+      "格式": "png",
+      "宽度": 1080,
+      "高度": 1920,
+      "请求参数": {},
+      "是否可正常访问": "是（HTTP 200）",
+      "来源页面": "https://chengguodj.com/play/web-371430723/1",
+      "识别依据": "浏览器图片请求（疑似封面）"
+    }
+  ],
+  "剧集列表": {
+    "数据状态": "已获取",
+    "集数": 5,
+    "来源": "页面链接中的集数编号模式（URL 参数或链接文字）",
+    "items": [
+      {
+        "episode_number": 2,
+        "url": "https://chengguodj.com/play/web-371430723/2",
+        "title": "2"
+      },
+      {
+        "episode_number": 3,
+        "url": "https://chengguodj.com/play/web-371430723/3",
+        "title": "3"
+      },
+      {
+        "episode_number": 4,
+        "url": "https://chengguodj.com/play/web-371430723/4",
+        "title": "4"
+      },
+      {
+        "episode_number": 5,
+        "url": "https://chengguodj.com/play/web-371430723/5",
+        "title": "5"
+      },
+      {
+        "episode_number": 1,
+        "url": "https://jmhzq1302.com/",
+        "title": "1"
+      }
+    ]
+  },
+  "页面跳转关系": [
+    {
+      "from": null,
+      "to": "https://chengguodj.com/",
+      "type": "framenavigated"
+    },
+    {
+      "from": "https://chengguodj.com/",
+      "to": "https://chengguodj.com/",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://chengguodj.com/",
+      "to": "https://chengguodj.com/",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://chengguodj.com/",
+      "to": "https://mc.yandex.com/metrika/match.html",
+      "type": "spa:domcontentloaded"
+    },
+    {
+      "from": "https://mc.yandex.com/metrika/match.html",
+      "to": "https://chengguodj.com/",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://chengguodj.com/",
+      "to": "about:blank",
+      "type": "spa:domcontentloaded"
+    },
+    {
+      "from": "about:blank",
+      "to": "https://chengguodj.com/",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://chengguodj.com/",
+      "to": "https://chengguodj.com/play/web-1021754236/1",
+      "type": "framenavigated"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-1021754236/1",
+      "to": "https://chengguodj.com/play/web-1021754236/1",
+      "type": "spa:pushState"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-1021754236/1",
+      "to": "https://chengguodj.com/play/web-1021754236/1",
+      "type": "spa:replaceState"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-1021754236/1",
+      "to": "https://chengguodj.com/play/web-371430723/1",
+      "type": "framenavigated"
+    },
+    {
+      "from": "https://chengguodj.com/play/web-371430723/1",
+      "to": "https://chengguodj.com/play/web-371430723/1",
+      "type": "spa:pushState"
+    }
+  ],
+  "未获取项": []
+}

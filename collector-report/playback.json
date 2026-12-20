@@ -1,0 +1,77 @@
+{
+  "说明": "仅保留正常播放过程中有用的播放地址与播放清单；大量重复 TS/M4S 分片折叠为计数；不下载完整视频。",
+  "数据状态": "已获取",
+  "播放地址": [
+    {
+      "url": "https://hls.wobiuy.cn/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e.m3u8?auth_key=%2A%2A%2AREDACTED%2A%2A%2A&v=3&time=0&via=51duanju",
+      "格式": "HLS-M3U8",
+      "method": "GET",
+      "status": 200,
+      "content_type": "text/plain",
+      "referer": "",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "page_url": "https://chengguodj.com/play/web-371430723/1",
+      "对应剧集": {
+        "状态": "未获取",
+        "原因": "播放地址与页面 URL 中无通用集数特征，无法可靠关联到具体集数（不做猜测）"
+      },
+      "播放清单内容": "#EXTM3U\n#EXT-X-WJ-T:-0\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-VERSION:3\n#EXT-X-KEY:METHOD=AES-128,URI=\"https://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/crypt.key?auth_key=1797750341-92-0-303aa9df29817b89e83d5f9955bad4c5\",IV=0x6b0cbebf92b23bb64053ed2930b8a937\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-TARGETDURATION:6\n#EXTINF:6.000,\nhttps://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e0.ts?auth_key=1797750341-92-0-adc3ea1090cc7c245a9b725848a74b6b\n#EXTINF:4.000,\nhttps://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e1.ts?auth_key=1797750341-92-0-a97b1dbcac705441bf2b45baf4077a3e\n#EXTINF:6.000,\nhttps://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e2.ts?auth_key=1797750341-92-0-6040cd5e1476e12863ec8232a9003be4\n#EXTINF:4.000,\nhttps://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e3.ts?auth_key=1797750341-92-0-79b1fe2cbc6f649fc09a6584dc4b71d1\n#EXTINF:6.000,\nhttps://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e4.ts?auth_key=1797750341-92-0-7c6ebf765a1a114a8aa2678f9fd79668\n#EXTINF:4.000,\nhttps://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e5.ts?auth_key=1797750341-92-0-d156ac6586a8a09f9b9ec3cf0eac7644\n#EXTINF:6.000,\nhttps://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e6.ts?auth_key=1797750341-92-0-3f3f9db9fd726ef865b334cd0e3d4d3f\n#EXTINF:4.000,\nhttps://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e7.ts?auth_key=1797750341-92-0-405ac6c097d26047cecb7468b2b03a44\n#EXTINF:6.000,\nhttps://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e8.ts?auth_key=1797750341-92-0-610a99fa5f38249849f50d44cabe48f6\n#EXTINF:4.000,\nhttps://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e9.ts?auth_key=1797750341-92-0-dd1c92cfb3f55bc27cc2d9729f213096\n#EXTINF:6.000,\nhttps://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e10.ts?auth_key=1797750341-92-0-9797571704384840b7f93d4bfb917c0c\n#EXTINF:4.000,\nhttps://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e11.ts?auth_key=1797750341-92-0-2f29f5a663a07a5112b05a1753060e62\n#EXTINF:6.000,\nhttps://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e12.ts?auth_key=1797750341-92-0-360c88a8edecff8fb00ec86c39b9467e\n#EXTINF:4.000,\nhttps://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e13.ts?auth_key=1797750341-92-0-ffc725450b7cb78f1fbea3222870a043\n#EXTINF:6.000,\nhttps://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e14.ts?auth_key=1797750341-92-0-5cadd5f5a0bc8e8ced5f6094b1016d27\n#EXTINF:4.000,\nhttps://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e15.ts?auth_key=1797750341-92-0-d9bc350f1215a43893781ea0196ba1f9\n#EXTINF:6.000,\nhttps://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e16.ts?auth_key=1797750341-92-0-e89882ceb7adea33eaf4cc35e8d0b882\n#EXTINF:4.000,\nhttps://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e17.ts?auth_key=1797750341-92-0-7af8799570ce226fc5aaba0b72858caf\n#EXTINF:6.000,\nhttps://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e18.ts?auth_key=1797750341-92-0-d0245f1d31083e7c9697a1757fa3973c\n#EXTINF:4.000,\nhttps://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e19.ts?auth_key=1797750341-92-0-acfa808fcbf6ad589953fa55a8d743e7\n#EXTINF:6.000,\nhttps://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e20.ts?auth_key=1797750341-92-0-cbc0b682c3c067a4a26a4c62b5e785b3\n#EXTINF:4.000,\nhttps://mts.hhjd.mobi/vi",
+      "播放清单状态": "已获取",
+      "播放清单未获取原因": null
+    },
+    {
+      "url": "https://hls.wobiuy.cn/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd364.m3u8?auth_key=%2A%2A%2AREDACTED%2A%2A%2A&v=3&time=0&via=51duanju",
+      "格式": "HLS-M3U8",
+      "method": "GET",
+      "status": 200,
+      "content_type": "text/plain",
+      "referer": "",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "page_url": "https://chengguodj.com/play/web-371430723/1",
+      "对应剧集": {
+        "状态": "未获取",
+        "原因": "播放地址与页面 URL 中无通用集数特征，无法可靠关联到具体集数（不做猜测）"
+      },
+      "播放清单内容": "#EXTM3U\n#EXT-X-WJ-T:-0\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXT-X-VERSION:3\n#EXT-X-KEY:METHOD=AES-128,URI=\"https://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/crypt.key?auth_key=1797750345-77-0-07c798d90f596cf03900a4f06142be71\",IV=0x6f6da03b068ba1663ba0b2e3728749b5\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-TARGETDURATION:6\n#EXTINF:6.000,\nhttps://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd3640.ts?auth_key=1797750345-77-0-8e532e9b27f93312074efd88e99b3ef4\n#EXTINF:4.000,\nhttps://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd3641.ts?auth_key=1797750345-77-0-51746b83807401af65eb492b49cc513c\n#EXTINF:6.000,\nhttps://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd3642.ts?auth_key=1797750345-77-0-533bfe536d0936ad971fc820edc902e3\n#EXTINF:4.000,\nhttps://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd3643.ts?auth_key=1797750345-77-0-d0b35ee79f6c52c529efefbef3a31a77\n#EXTINF:6.000,\nhttps://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd3644.ts?auth_key=1797750345-77-0-89cb75ce200b3b74aa1120f8a44fe88c\n#EXTINF:4.000,\nhttps://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd3645.ts?auth_key=1797750345-77-0-42595aee225fed35b954bf8e989d3143\n#EXTINF:6.000,\nhttps://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd3646.ts?auth_key=1797750345-77-0-5403bf399d1832412ce945ffcd3388e7\n#EXTINF:4.000,\nhttps://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd3647.ts?auth_key=1797750345-77-0-47a7d47573ad72bf2877eceb1110e720\n#EXTINF:6.000,\nhttps://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd3648.ts?auth_key=1797750345-77-0-d031cd7d67050fcbe1c7fe934f75f29c\n#EXTINF:4.000,\nhttps://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd3649.ts?auth_key=1797750345-77-0-9931db77ab6f3f5c43035054658538b9\n#EXTINF:6.000,\nhttps://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd36410.ts?auth_key=1797750345-77-0-62a232100831a14e249ac650234bc76e\n#EXTINF:4.000,\nhttps://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd36411.ts?auth_key=1797750345-77-0-3eba7fa8b321ee8e96828c0474008e04\n#EXTINF:6.000,\nhttps://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd36412.ts?auth_key=1797750345-77-0-3ae438956b60cca8928a2b3adc09c893\n#EXTINF:4.000,\nhttps://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd36413.ts?auth_key=1797750345-77-0-ca587a139ce0b16ecab990c36faf68c4\n#EXTINF:6.000,\nhttps://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd36414.ts?auth_key=1797750345-77-0-65e3170d9ad40c90ac8b2b2189b75b5d\n#EXTINF:4.000,\nhttps://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd36415.ts?auth_key=1797750345-77-0-d4d0c9e6e9ac1c082ba8882fdf3f1008\n#EXTINF:6.000,\nhttps://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd36416.ts?auth_key=1797750345-77-0-48a036069f8fc6660a619a4ec20e780a\n#EXTINF:4.000,\nhttps://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd36417.ts?auth_key=1797750345-77-0-54b298353325a962bfb206a5006cbed9\n#EXTINF:6.000,\nhttps://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd36418.ts?auth_key=1797750345-77-0-ba85765e2a96b2319c6d16b2a6e6ef43\n#EXTINF:4.000,\nhttps://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd36419.ts?auth_key=1797750345-77-0-524bf70ce9b8efa32785b00a0013b0f1\n#EXTINF:6.000,\nhttps://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd36420.ts?auth_key=",
+      "播放清单状态": "已获取",
+      "播放清单未获取原因": null
+    }
+  ],
+  "播放地址接口": {
+    "状态": "未获取",
+    "原因": "未发现命中通用播放地址特征的接口"
+  },
+  "媒体分片折叠": [
+    {
+      "分片目录特征": "mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e",
+      "分片数": 7,
+      "状态码分布": {
+        "200": 7
+      },
+      "样例": [
+        "https://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e0.ts?auth_key=%2A%2A%2AREDACTED%2A%2A%2A",
+        "https://mts.hhjd.mobi/videos5/a4d3527fa2d58fa1f47d2d6b4e04379e/a4d3527fa2d58fa1f47d2d6b4e04379e1.ts?auth_key=%2A%2A%2AREDACTED%2A%2A%2A"
+      ],
+      "说明": "重复媒体分片已折叠为计数，不逐条保存、不下载内容"
+    },
+    {
+      "分片目录特征": "ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364",
+      "分片数": 3,
+      "状态码分布": {
+        "200": 3
+      },
+      "样例": [
+        "https://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd3640.ts?auth_key=%2A%2A%2AREDACTED%2A%2A%2A",
+        "https://ts.zhixunkeji.xyz/videos5/2c4c679fabc37d9ed43fd435119fd364/2c4c679fabc37d9ed43fd435119fd3641.ts?auth_key=%2A%2A%2AREDACTED%2A%2A%2A"
+      ],
+      "说明": "重复媒体分片已折叠为计数，不逐条保存、不下载内容"
+    }
+  ],
+  "未获取项": [
+    {
+      "项目": "媒体请求对应剧集",
+      "状态": "未获取",
+      "原因": "正常播放过程中未产生该数据"
+    }
+  ]
+}
