@@ -40,7 +40,7 @@ async function test(name, fn, { optional = false } = {}) {
   }
 }
 
-const loaded = await test('v0.17.0 runtime load + manifest', async () => {
+const loaded = await test('v0.15.6 runtime load + manifest', async () => {
   const result = await loadSource('huangguo-duanju.js');
   call = result.call;
   sourceDef = result.def;
