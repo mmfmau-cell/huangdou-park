@@ -5,11 +5,11 @@
     {
       "key": "huangguo_official",
       "name": "黄果短剧（官方测试版）",
-      "version": "0.4.3",
+      "version": "0.4.4",
       "minAppVersion": "0.9.2",
-      "description": "0.4.3：补充 CloudFront 与 HLS 分片 CDN 媒体权限；封面 XOR 解码仍待 0.15.6 兼容方案与实机验证。",
+      "description": "0.4.4：修正 v0.15.6 原生 HLS 会话媒体权限声明，并将短剧卡片与详情封面布局设为 9:16；封面 XOR 解码仍待兼容方案。",
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/huangguo-duanju.js",
-      "sha256": "68920fc6c1ede056f7077db21ccf596720071a8977eafdbf48c2c0e941651565",
+      "sha256": "c5ebdf3727c886e526a4bad5bfa1919efd203063cde30b487b02711634ad564a",
       "apiVersion": 2
     },
     {
