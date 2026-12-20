@@ -65,7 +65,7 @@ function extractCards(html, pageUrl) {
     );
     const subtitle = clean(card.querySelector('[class*="desc"],[class*="episode"],[class*="meta"]'));
     seen.add(href);
-    items.push({ id: slug, title, cover: cover || '', subtitle: subtitle || undefined });
+    items.push({ id: slug, title, cover: cover || '', coverAspect: 9 / 16, subtitle: subtitle || undefined });
   }
   return items;
 }
@@ -134,7 +134,7 @@ function parseDetail(html, pageUrl, id) {
     .filter(ep => ep && ep.chapterId && ep.url && Number(ep.episode) > 0)
     .map(ep => ({ id: String(ep.chapterId), title: ep.title || ('第' + ep.episode + '集') }));
   // Hentai-Park 0.15.6 only declares AES-CBC image decryption; keep the detail cover empty until a compatible XOR decoder is available.
-  const result = { id: String(id), title, cover: '', subtitle: description, chapters: chapters.length > 1 ? chapters : [] };
+  const result = { id: String(id), title, cover: '', coverAspect: 9 / 16, subtitle: description, chapters: chapters.length > 1 ? chapters : [] };
   if (chapters.length === 1) result.singleChapterId = chapters[0].id;
   return result;
 }
@@ -154,7 +154,7 @@ function buildSearchFields(form, fieldName, keyword, page) {
 Park.register({
   key: 'huangguo_official',
   name: '黄果短剧（官方）',
-  version: '0.4.3',
+  version: '0.4.4',
   minAppVersion: '0.9.2',
   type: 'video',
   category: 'aiDrama',
@@ -165,15 +165,12 @@ Park.register({
   idPattern: '^[a-z0-9-]+$',
   network: { mode: 'auto' },
   media: {
+    // v0.15.6 session scope authorizes exact URLs returned by videos(); do not pin CDN domains.
+    // Origin and Referer are supplied per videos() result; referrerDomains permits the official site Referer.
     mode: 'native',
     scope: 'session',
     origin: ORIGIN,
-    domains: ['dqsibjrdsxx5r.cloudfront.net', 'andhsja.kuqawj.cn'],
-    referrerDomains: ['huangguo.com'],
-    requestHeaders: {
-      Origin: { scope: 'playback-origin' },
-      Referer: { scope: 'playback-origin' }
-    }
+    referrerDomains: ['huangguo.com']
   },
   browseLayout: 'grid',
   defaultFeed: 'original_latest',
