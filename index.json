@@ -35,12 +35,12 @@
     {
       "key": "2048ai",
       "name": "2048AI短剧",
-      "version": "0.1.8",
+      "version": "0.1.9",
       "minAppVersion": "0.15.6",
-      "description": "统一短剧归组：短剧、最新视频、热门视频和分类栏目按作品合并多集，单剧只显示一张卡片；保留 0.1.5 封面比例与栏目顺序。",
-      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju-0.1.8.js",
+      "description": "修复最新视频和热门视频误用单集接口的问题，改用短剧作品接口；每部剧单卡展示并可正常进入详情分集。",
+      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju-0.1.9.js",
       "apiVersion": 2,
-      "sha256": "2025756e3313a46aba17f875507ed686a6212db2fe2f4b05b4a8ea9271405698"
+      "sha256": ""
     }
   ]
 }
