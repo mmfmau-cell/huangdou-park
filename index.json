@@ -39,7 +39,7 @@
       "minAppVersion": "0.15.6",
       "description": "修复分集重复展示：按短剧作品 ID 归组；插件分类调整为 AI 短剧。",
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju-0.1.1.js",
-      "sha256": "22d9d585c54136098aea09fa0b923ac7dcaf6ae33e9316561e9aacda9c6cd7f8",
+      "sha256": "9d22b80968ec5f24bde951268a2696f0672f05fbd29f815cf5980e4bd855db42",
       "apiVersion": 2
     }
   ]
