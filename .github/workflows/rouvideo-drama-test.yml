@@ -1,0 +1,34 @@
+name: RouVideo AI drama plugin validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sources/rouvideo-drama-fixed-0.1.0.js"
+      - "index.json"
+      - ".github/workflows/rouvideo-drama-test.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check plugin syntax
+        run: node --check sources/rouvideo-drama-fixed-0.1.0.js
+      - name: Verify install index
+        run: |
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const source = fs.readFileSync('sources/rouvideo-drama-fixed-0.1.0.js', 'utf8');
+          const index = JSON.parse(fs.readFileSync('index.json', 'utf8'));
+          const item = index.sources.find(x => x.key === 'rouvideo-drama-fixed');
+          if (!item) throw new Error('source missing from index');
+          if (item.version !== '0.1.0') throw new Error('index version mismatch');
+          if (!source.includes("key: 'rouvideo-drama-fixed'") || !source.includes("version: '0.1.0'")) throw new Error('manifest mismatch');
+          if (item.apiVersion !== 2) throw new Error('apiVersion mismatch');
+          console.log('PASS manifest and index');
+          NODE
