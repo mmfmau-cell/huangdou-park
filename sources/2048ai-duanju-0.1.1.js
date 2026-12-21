@@ -127,9 +127,9 @@ function postWorkItem(row) {
 
 function normalizeDramaTitle(value) {
   return String(value || '')
-    .replace(/[（(]\\s*第\\s*\\d+\\s*[集话期]\\s*[）)]/g, '')
-    .replace(/\\s*第\\s*\\d+\\s*[集话期]\\s*$/g, '')
-    .replace(/\\s+/g, ' ')
+    .replace(/[（(]\s*第\s*\\d+\s*[集话期]\s*[）)]/g, '')
+    .replace(/\s*第\s*\\d+\s*[集话期]\s*$/g, '')
+    .replace(/\s+/g, ' ')
     .trim();
 }
 
@@ -169,7 +169,7 @@ function groupedDramaItems(rows) {
   for (const row of Array.isArray(rows) ? rows : []) {
     const item = dramaWorkItem(row);
     if (!item) continue;
-    const titleKey = item.title.toLocaleLowerCase().replace(/[\\s·•：:，,。.!！?？_-]/g, '');
+    const titleKey = item.title.toLocaleLowerCase().replace(/[\s·•：:，,。.!！?？_-]/g, '');
     // 首选作品 ID；若接口没有提供父作品 ID，则用去掉“第 N 集”后的标题合并重复卡片。
     if (seenIds.has(item.id) || (titleKey && seenTitles.has(titleKey))) continue;
     seenIds.add(item.id);
