@@ -282,7 +282,7 @@ Park.register({
   },
   key: '2048ai',
   name: '2048AI短剧',
-  version: '0.1.3',
+  version: '0.1.4',
   minAppVersion: '0.15.6',
   type: 'video',
   category: 'aiDrama',
