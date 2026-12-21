@@ -127,8 +127,8 @@ function postWorkItem(row) {
 
 function normalizeDramaTitle(value) {
   return String(value || '')
-    .replace(/[（(]\s*第\s*\\d+\s*[集话期]\s*[）)]/g, '')
-    .replace(/\s*第\s*\\d+\s*[集话期]\s*$/g, '')
+    .replace(/[（(]\s*第\s*\d+\s*[集话期]\s*[）)]/g, '')
+    .replace(/\s*第\s*\d+\s*[集话期]\s*$/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -295,10 +295,10 @@ Park.register({
   media: { mode: 'native', scope: 'session', origin: SITE },
   imageHeaders: { Referer: SITE + '/' },
   linkPatterns: [
-    '2048ai\\.vip/(?:media/)?videos/(\\d+)',
-    '2048ai\\.vip/(?:media/)?posts/(\\d+)',
+    '2048ai\\.vip/(?:media/)?videos/(\d+)',
+    '2048ai\\.vip/(?:media/)?posts/(\d+)',
   ],
-  idPattern: '^(?:(?:v|p|d):)?\\d{1,12}$',
+  idPattern: '^(?:(?:v|p|d):)?\d{1,12}$',
   defaultFeed: 'dramas',
   feeds: [
     { key: 'dramas', label: '短剧' },
