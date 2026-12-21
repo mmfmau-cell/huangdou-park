@@ -40,7 +40,7 @@
       "description": "修复最新视频和热门视频封面缺失：从短剧详情及首集视频详情补齐封面，保留单剧单卡与详情分集。",
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju-0.1.10.js",
       "apiVersion": 2,
-      "sha256": ""
+      "sha256": "fcf4871eb46ab2f7a7f6ff66fed77c082e45764f8ef25c8a43128c166c3c1664"
     }
   ]
 }
