@@ -126,11 +126,11 @@ function postWorkItem(row) {
 }
 
 function normalizeDramaTitle(value) {
-  return String(value || '')
-    .replace(/[（(]\s*第\s*\d+\s*[集话期]\s*[）)]/g, '')
-    .replace(/\s*第\s*\d+\s*[集话期]\s*$/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+  let title = String(value || '').trim();
+  title = title.replace(/\s*[（(【\[]?\s*第\s*\d+\s*[集话期][）)】\]]?.*$/i, '');
+  title = title.replace(/\s*[:：-]\s*第?\s*\d+\s*[集话期].*$/i, '');
+  title = title.replace(/[【\[][^】\]]*(?:AI|短剧|成人)[^】\]]*[】\]]/gi, '');
+  return title.replace(/\s+/g, ' ').trim();
 }
 
 function dramaWorkItem(row) {
