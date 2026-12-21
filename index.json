@@ -40,7 +40,7 @@
       "description": "修复短剧详情分集识别：兼容多种集数数组与视频 ID 字段，分集播放按对应视频 ID 请求；保留 0.1.5 封面与栏目布局。",
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju-0.1.7.js",
       "apiVersion": 2,
-      "sha256": "329708d6ffee79a61b91bf3cbf52012044d96f37f77902302f8f6ec5d05b25e3"
+      "sha256": "2473bb15b8dd24057bb6ed91baa32b49c5993d066e598e2f2035a97af992d2ec"
     }
   ]
 }
