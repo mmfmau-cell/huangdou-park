@@ -35,11 +35,11 @@
     {
       "key": "2048ai",
       "name": "2048AI短剧",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "minAppVersion": "0.15.6",
-      "description": "修复最新/热门短剧封面：列表封面缺失时回查作品详情，并回退到首集视频封面。",
-      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju-0.1.4.js",
-      "sha256": "11bf1153743e23877e67f8e1f0506d0bc2c4b8a7342535870438215ab68710b6",
+      "description": "修复短剧、最新视频和热门视频封面加载；黑料吃瓜栏目移至最后。",
+      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju-0.1.5.js",
+      "sha256": "",
       "apiVersion": 2
     }
   ]
