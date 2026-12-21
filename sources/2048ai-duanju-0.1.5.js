@@ -162,6 +162,20 @@ function dramaWorkItem(row) {
   };
 }
 
+function dramaEpisodes(detail) {
+  if (Array.isArray(detail?.episodes)) return detail.episodes;
+  if (Array.isArray(detail?.episodeList)) return detail.episodeList;
+  if (Array.isArray(detail?.episodes?.items)) return detail.episodes.items;
+  if (Array.isArray(detail?.data?.episodes)) return detail.data.episodes;
+  if (Array.isArray(detail?.data?.episodeList)) return detail.data.episodeList;
+  return [];
+}
+
+function episodeVideoId(ep) {
+  const id = ep?.videoId ?? ep?.video_id ?? ep?.video?.id ?? ep?.id;
+  return id == null ? '' : String(id).trim();
+}
+
 function groupedDramaItems(rows) {
   const out = [];
   const seenIds = new Set();
@@ -282,7 +296,7 @@ Park.register({
   },
   key: '2048ai',
   name: '2048AI短剧',
-  version: '0.1.4',
+  version: '0.1.7',
   minAppVersion: '0.15.6',
   type: 'video',
   category: 'aiDrama',
@@ -452,8 +466,8 @@ Park.register({
       const d = await this.apiJson('/short-dramas/' + ref.num, { productId: 1 });
       const title = String(d.title || '').trim();
       if (!title) throw Park.error('NOT_FOUND', '作品编号无效');
-      const eps = Array.isArray(d.episodes) ? d.episodes : [];
-      let cover = imageUrl(d.coverUrl);
+      const eps = dramaEpisodes(d);
+      let cover = imageUrl(d.coverUrl || d.posterUrl || d.thumbnailUrl || d.cover || d.imageUrl || d.image);
       // hr-ai 短剧封面代理返回 502 时，回退取第 1 集视频的加密封面（走 jhimage 代理可正常解码）。
       if ((!cover || cover.includes('/hr-ai/')) && eps[0]?.videoId) {
         try {
@@ -462,10 +476,14 @@ Park.register({
           if (epCov) cover = epCov;
         } catch (_) {}
       }
-      const chapters = eps.map(ep => ({
-        id: `v:${ep.videoId}`,
-        title: String(ep.titleOverride || ep.title || `第 ${ep.episodeNo || 1} 集`).trim(),
-      }));
+      const chapters = eps.map((ep, index) => {
+        const videoId = episodeVideoId(ep);
+        if (!videoId) return null;
+        return {
+          id: `v:${videoId}`,
+          title: String(ep.titleOverride || ep.title || ep.name || `第 ${ep.episodeNo || ep.episode || index + 1} 集`).trim(),
+        };
+      }).filter(Boolean);
       return {
         id: ref.id,
         title,
@@ -530,7 +548,9 @@ Park.register({
       videoUrl = d.videoUrl || '';
     } else if (ref.kind === 'drama') {
       const d = await this.apiJson('/short-dramas/' + ref.num, { productId: 1 });
-      videoUrl = d.episodes?.[0]?.videoUrl || d.previewVideoUrl || '';
+      const eps = dramaEpisodes(d);
+      const first = eps[0] || {};
+      videoUrl = first.videoUrl || first.video_url || first.video?.url || d.previewVideoUrl || '';
     } else {
       const d = await this.apiJson('/videos/' + ref.num);
       videoUrl = d.videoUrl || '';
