@@ -39,7 +39,7 @@
       "minAppVersion": "0.15.6",
       "description": "修复短剧、最新视频和热门视频封面加载；黑料吃瓜栏目移至最后。",
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju-0.1.5.js",
-      "sha256": "",
+      "sha256": "f04288a042657e2f34fa316c81f7c107fd6b91c8e72fa6cc8f52477f471f2743",
       "apiVersion": 2
     }
   ]
