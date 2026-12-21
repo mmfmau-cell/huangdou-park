@@ -40,7 +40,7 @@
       "description": "修复最新视频和热门视频误用单集接口的问题，改用短剧作品接口；每部剧单卡展示并可正常进入详情分集。",
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju-0.1.9.js",
       "apiVersion": 2,
-      "sha256": ""
+      "sha256": "63536f66568d43bb7116a85412812db3249f74945c6c95ccb1d1c00736120e38"
     }
   ]
 }
