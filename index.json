@@ -35,11 +35,11 @@
     {
       "key": "2048ai",
       "name": "2048AI短剧",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "minAppVersion": "0.15.6",
-      "description": "移植第三方兼容版：默认进入短剧作品列表，一部剧一张封面，详情页按集选择播放；保留视频、帖子和搜索。",
-      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju-0.1.0.js",
-      "sha256": "f5a14dde5b472c774eb5f529680e41033edcec9ae1884f978ec052e258447755",
+      "description": "修复分集重复展示：按短剧作品 ID 归组；插件分类调整为 AI 短剧。",
+      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju-0.1.1.js",
+      "sha256": "012d0e2bda46a4b2338af3f4bf2d225c70c9a856391044a7a6f7a4af2f8d682b",
       "apiVersion": 2
     }
   ]
