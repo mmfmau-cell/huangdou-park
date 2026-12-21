@@ -41,6 +41,15 @@
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju-0.1.10.js",
       "apiVersion": 2,
       "sha256": "fcf4871eb46ab2f7a7f6ff66fed77c082e45764f8ef25c8a43128c166c3c1664"
+    },
+    {
+      "key": "rouvideo-drama-fixed",
+      "name": "肉视频短剧（修复版）",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "description": "基于官方肉视频短剧插件复刻，增强首页、最新、分类、搜索列表解析与懒加载封面兼容。",
+      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/rouvideo-drama-fixed-0.1.0.js",
+      "apiVersion": 2
     }
   ]
 }
