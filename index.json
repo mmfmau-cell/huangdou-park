@@ -35,11 +35,11 @@
     {
       "key": "2048ai",
       "name": "2048AI短剧",
-      "version": "0.0.2",
-      "minAppVersion": "0.17.5",
-      "description": "2048AI短剧：推荐、追剧榜、更新日历、全部、搜索、详情与分集HLS播放；封面前100字节XOR解密。",
-      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju-0.0.2.js",
-      "sha256": "c15da8e45a777feeed422936305fbd4012d87b3cc681f179e8057c855efbdb39",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "description": "移植第三方兼容版：默认进入短剧作品列表，一部剧一张封面，详情页按集选择播放；保留视频、帖子和搜索。",
+      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju-0.1.0.js",
+      "sha256": "f5a14dde5b472c774eb5f529680e41033edcec9ae1884f978ec052e258447755",
       "apiVersion": 2
     }
   ]
