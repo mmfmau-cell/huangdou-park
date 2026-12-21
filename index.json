@@ -39,7 +39,7 @@
       "minAppVersion": "0.15.6",
       "description": "修复短剧列表：最新/热门/短剧栏目统一读取作品级短剧接口，不再把单集视频当作独立作品；详情页按作品 ID 加载全部分集。分类为 AI 短剧。",
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju-0.1.3.js",
-      "sha256": "",
+      "sha256": "d0d19b4e4593800a2ee6684b5e5dc4fd2194b2a31e6dccd0e08d358d0c1f58e4",
       "apiVersion": 2
     }
   ]
