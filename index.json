@@ -58,7 +58,7 @@
       "minAppVersion": "0.13.3",
       "description": "复刻夜社视频 > AI短剧分类，支持列表、搜索、详情、分集与原生播放。",
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/yeshe-ai-drama-0.1.0.js",
-      "sha256": "536309e552ea88602f68de7ff3530b03332fe035a035ce76e123290de2c67431",
+      "sha256": "61b6dea847fc8e4050954182697d05f006c9b448added90b4ced1e868347eb15",
       "apiVersion": 2
     }
   ]
