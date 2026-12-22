@@ -1,0 +1,39 @@
+name: 夜社 AI短剧插件检查
+
+on:
+  push:
+    paths:
+      - 'sources/yeshe-ai-drama-0.1.0.js'
+      - 'index.json'
+      - '.github/workflows/yeshe-ai-drama-test.yml'
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: JavaScript syntax
+        run: node --check sources/yeshe-ai-drama-0.1.0.js
+      - name: Manifest and SHA-256
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import crypto from 'node:crypto';
+          const sourcePath = 'sources/yeshe-ai-drama-0.1.0.js';
+          const source = fs.readFileSync(sourcePath, 'utf8');
+          const index = JSON.parse(fs.readFileSync('index.json', 'utf8'));
+          const row = index.sources.find(x => x.key === 'yeshe_ai_drama');
+          if (!row) throw new Error('manifest entry missing');
+          if (row.version !== '0.1.0') throw new Error('unexpected version');
+          if (row.url !== 'https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/' + sourcePath) throw new Error('source URL mismatch');
+          const digest = crypto.createHash('sha256').update(source, 'utf8').digest('hex');
+          if (digest !== row.sha256) throw new Error('SHA-256 mismatch: ' + digest);
+          if (!source.includes("defaultFeed: 'ai-drama'") || !source.includes("legacy: 'vod/28'")) throw new Error('AI short-drama feed config missing');
+          console.log('PASS 夜社 AI短剧 manifest');
+          console.log('PASS source SHA-256 ' + digest);
+          console.log('PASS AI短剧分类路由 vod/28');
+          NODE
