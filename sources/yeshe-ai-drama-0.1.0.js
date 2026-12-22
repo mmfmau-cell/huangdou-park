@@ -1,4 +1,4 @@
-// Adapted from HSwupolkt/hentaipark-site-plugins sources/yeshe.js.
+// Adapted from HSwupolkt/hentaipark-site-plugins sources/yeshe.js; original project credited.
 // Narrowed to the site's AI short-drama category for Hentai-Park.
 (function () {
 'use strict';
