@@ -3,7 +3,7 @@ name: 夜社 AI短剧插件检查
 on:
   push:
     paths:
-      - 'sources/yeshe-ai-drama-0.1.0.js'
+      - 'sources/yeshe-ai-drama-0.1.1.js'
       - 'index.json'
       - '.github/workflows/yeshe-ai-drama-test.yml'
   workflow_dispatch:
@@ -17,18 +17,18 @@ jobs:
         with:
           node-version: 20
       - name: JavaScript syntax
-        run: node --check sources/yeshe-ai-drama-0.1.0.js
+        run: node --check sources/yeshe-ai-drama-0.1.1.js
       - name: Manifest and SHA-256
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           import crypto from 'node:crypto';
-          const sourcePath = 'sources/yeshe-ai-drama-0.1.0.js';
+          const sourcePath = 'sources/yeshe-ai-drama-0.1.1.js';
           const source = fs.readFileSync(sourcePath, 'utf8');
           const index = JSON.parse(fs.readFileSync('index.json', 'utf8'));
           const row = index.sources.find(x => x.key === 'yeshe_ai_drama');
           if (!row) throw new Error('manifest entry missing');
-          if (row.version !== '0.1.0') throw new Error('unexpected version');
+          if (row.version !== '0.1.1') throw new Error('unexpected version');
           if (row.url !== 'https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/' + sourcePath) throw new Error('source URL mismatch');
           const digest = crypto.createHash('sha256').update(source, 'utf8').digest('hex');
           if (digest !== row.sha256) throw new Error('SHA-256 mismatch: ' + digest);
