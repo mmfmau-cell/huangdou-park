@@ -50,6 +50,16 @@
       "description": "基于官方肉视频短剧插件复刻，增强首页、最新、分类、搜索列表解析与懒加载封面兼容。",
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/rouvideo-drama-fixed-0.1.0.js",
       "apiVersion": 2
+    },
+    {
+      "key": "yeshe_ai_drama",
+      "name": "夜社 AI短剧",
+      "version": "0.1.0",
+      "minAppVersion": "0.13.3",
+      "description": "复刻夜社视频 > AI短剧分类，支持列表、搜索、详情、分集与原生播放。",
+      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/yeshe-ai-drama-0.1.0.js",
+      "sha256": "6cb80c5f80c4b72c3ace536eaacf9ac6c8981750f2288f109e8d560ffc2549f0",
+      "apiVersion": 2
     }
   ]
 }
