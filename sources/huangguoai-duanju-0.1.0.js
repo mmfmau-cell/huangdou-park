@@ -344,10 +344,32 @@ Park.register({
     throw Park.error('NOT_FOUND','未知黄果栏目');
   },
   async search({keyword,page=1}={}) {
-    const q=String(keyword||'').trim();if(!q)return {items:[],page:1,hasNext:false};
+    const q=String(keyword||'').trim();if(!q)return {items:[],page:1,total:0,totalPages:1,hasNext:false};
     const p=Math.max(1,Number(page)||1);
-    const data=await dynamicGet(this,'/api/search?q='+encodeURIComponent(q)+'&page='+p);
-    return parsePage(data,p);
+    let primaryError=null;
+    try {
+      const data=await dynamicGet(this,'/api/search?q='+encodeURIComponent(q)+'&page='+p);
+      const result=parsePage(data,p);
+      if(result.items.length)return result;
+    } catch(e) { primaryError=e; }
+    // 主搜索接口异常或未返回可识别卡片时，使用官网 public 搜索联想接口的 content 结果兜底。
+    try {
+      const suggest=await publicGet(this,'/api/search/suggest?q='+encodeURIComponent(q));
+      const rows=Array.isArray(suggest?.content)?suggest.content:
+        (Array.isArray(suggest?.items)?suggest.items:[]);
+      const items=rows.map(x=>{
+        const id=x?.id??x?.video_id;
+        const title=String(x?.title||'').trim();
+        if(id==null||!title)return null;
+        const tags=Array.isArray(x.tags)?x.tags.map(String):[];
+        return {id:String(id),title,cover:safeCover(x.cover||x.image),coverAspect:9/16,
+          subtitle:String(x.badge||x.cate_name||'').trim()||undefined,
+          tags:tags.length?tags:undefined};
+      }).filter(Boolean);
+      return {items,page:1,total:items.length,totalPages:1,hasNext:false};
+    } catch(fallbackError) {
+      throw Park.error('PARSE','黄果搜索接口解析失败；主搜索：'+String(primaryError?.message||'无可识别结果')+'；备用搜索：'+String(fallbackError?.message||fallbackError));
+    }
   },
   async detail(id) {
     const work=String(id||'');if(!/^[0-9]+$/.test(work))throw Park.error('INVALID_ID','黄果作品编号无效');
