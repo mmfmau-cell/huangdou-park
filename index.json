@@ -40,7 +40,7 @@
       "description": "0.1.13：新增搜索入口与短剧关键词搜索，支持分页；保留缩略页封面修复和缓存优化。",
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju-0.1.13.js",
       "apiVersion": 2,
-      "sha256": "453535dfcece0bc16cdd989f9283ba3f6ea9abad3dec99301340db489b400497"
+      "sha256": "44b0f7cd02a531156a2db5b72805a2dcc56240ecdd682a23877e5cf6d79067ce"
     },
     {
       "key": "rouvideo-drama-fixed",
