@@ -35,12 +35,12 @@
     {
       "key": "2048ai",
       "name": "2048AI短剧",
-      "version": "0.1.12",
+      "version": "0.1.13",
       "minAppVersion": "0.15.6",
-      "description": "0.1.12：修复短剧缩略页 hr-ai 封面回退；保留并发补图与缓存优化。",
-      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju-0.1.12.js",
+      "description": "0.1.13：新增搜索入口与短剧关键词搜索，支持分页；保留缩略页封面修复和缓存优化。",
+      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju-0.1.13.js",
       "apiVersion": 2,
-      "sha256": "85be8af8d8b1804711578e346657798b247f13a80434aa05943332b3546c6efc"
+      "sha256": "453535dfcece0bc16cdd989f9283ba3f6ea9abad3dec99301340db489b400497"
     },
     {
       "key": "rouvideo-drama-fixed",
