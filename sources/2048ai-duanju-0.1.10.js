@@ -217,15 +217,17 @@ async function enrichDramaCovers(items, rows) {
     item.cover = item.cover || imageUrl(ep.coverUrl || ep.posterUrl || ep.thumbnailUrl ||
       row.posterUrl || row.thumbnailUrl || row.cover || row.imageUrl || row.image);
     const cached = dramaCoverCache.get(item.id);
-    if (item.cover) {
+    // hr-ai 封面在列表中可能返回地址但图片本身不可用；不能把它当作已完成封面。
+    if (item.cover && !item.cover.includes('/hr-ai/')) {
       cacheDramaCover(item.id, item.cover);
       continue;
     }
-    if (cached && Date.now() - cached.at < DRAMA_COVER_TTL) {
+    if (!item.cover && cached && Date.now() - cached.at < DRAMA_COVER_TTL &&
+        (!cached.cover || !cached.cover.includes('/hr-ai/'))) {
       item.cover = cached.cover;
       continue;
     }
-    tasks.push({ item, row });
+    tasks.push({ item, row, fallbackCover: item.cover });
   }
 
   let cursor = 0;
@@ -233,18 +235,24 @@ async function enrichDramaCovers(items, rows) {
     while (cursor < tasks.length) {
       const task = tasks[cursor++];
       const { item, row } = task;
-      let cover = '';
+      let cover = task.fallbackCover || '';
       try {
         const detail = await this.apiJson('/short-dramas/' + row.id, { productId: 1 });
-        cover = imageUrl(detail.coverUrl || detail.posterUrl || detail.thumbnailUrl ||
+        const detailCover = imageUrl(detail.coverUrl || detail.posterUrl || detail.thumbnailUrl ||
           detail.cover || detail.imageUrl || detail.image);
-        if (!cover) {
+        if (detailCover && !detailCover.includes('/hr-ai/')) {
+          cover = detailCover;
+        } else {
+          // 与详情页保持一致：封面属于 hr-ai 或缺失时，回退第一集视频的封面。
           const eps = dramaEpisodes(detail);
-          const firstVideoId = episodeVideoId(eps[0]);
+          const rowEp = row.episodes?.[0] || row.firstEpisode || row.latestEpisode || {};
+          const firstVideoId = episodeVideoId(eps[0] || rowEp);
           if (firstVideoId) {
             const video = await this.apiJson('/videos/' + firstVideoId);
-            cover = imageUrl(video.coverUrl || video.posterUrl || video.thumbnailUrl ||
-              video.cover || video.imageUrl || video.image);
+            const episodeCover = imageUrl(video.coverUrl || video.posterUrl || video.thumbnailUrl ||
+              video.cover || video.imageUrl || video.image ||
+              eps[0]?.coverUrl || eps[0]?.posterUrl || eps[0]?.thumbnailUrl);
+            if (episodeCover) cover = episodeCover;
           }
         }
       } catch (_) {}
@@ -445,9 +453,10 @@ Park.register({
         sortBy: key === 'latest' ? 'latest' : 'heat',
       });
       const rows = Array.isArray(data) ? data : (data.items || data.list || data.records || []);
-      const validRows = rows.filter(row => row && row.id && row.title);
-      const items = validRows.map(dramaWorkItem).filter(Boolean);
-      await enrichDramaCovers.call(this, items, validRows);
+      const pairs = rows.filter(row => row && row.id && row.title)
+        .map(row => ({ row, item: dramaWorkItem(row) })).filter(pair => pair.item);
+      const items = pairs.map(pair => pair.item);
+      await enrichDramaCovers.call(this, items, pairs.map(pair => pair.row));
       const totalPages = Number(data.totalPages || data.pagination?.totalPages || 0);
       return { items, page, totalPages: totalPages || undefined,
         hasNext: totalPages ? page < totalPages : rows.length >= PAGE_SIZE };
