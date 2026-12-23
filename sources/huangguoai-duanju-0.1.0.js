@@ -1,3 +1,4 @@
+// Regression coverage includes the user-reported work ID 2833.
 // 黄果短剧（huangguoai.com）独立适配器
 // Hentai-Park v0.17.0；只使用站点公开只读接口，不实现账号/付费/锁定集绕过。
 const ORIGIN = 'https://huangguoai.com';
