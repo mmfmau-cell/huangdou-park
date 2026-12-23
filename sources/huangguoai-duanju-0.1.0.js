@@ -244,10 +244,138 @@ async function dynamicGet(plugin,path){return encryptedCall(plugin,'dynamic',pat
 async function playbackPost(plugin,path){return encryptedCall(plugin,'playback',path,'POST','{}');}
 function clean(value){return String(value||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();}
 
+async function detailFromHtml(plugin,id) {
+  const url=ORIGIN+'/video/'+encodeURIComponent(id)+'/';
+  const r=await plugin.http.request({url,headers:{
+    Accept:'text/html,application/xhtml+xml',Referer:ORIGIN+'/',Origin:ORIGIN,'User-Agent':UA
+  },timeout:18000});
+  if(!r.ok)throw Park.error('HTTP','黄果详情页请求失败（HTTP '+r.status+'）');
+  const html=String(r.body||'');
+  if(!html||html.length<500)throw Park.error('PARSE','黄果详情页内容为空或不完整');
+  const doc=Park.html.parse(html);
+  const meta=(selector)=>{const el=doc.querySelector(selector);return el?String(el.getAttribute('content')||''):'';};
+  let title=clean(doc.querySelector('h1'))||meta('meta[property="og:title"]')||clean(doc.querySelector('title'));
+  title=title.replace(/\s*[|｜-]\s*黄果短剧.*$/,'').trim();
+  const description=meta('meta[name="description"]')||meta('meta[property="og:description"]')||clean(doc.querySelector('main p'));
+  const cover=safeCover(meta('meta[property="og:image"]')||meta('meta[name="twitter:image"]'));
+  const found=new Map();
+  const pattern=new RegExp('^/video/'+id+'/ep-(\\d+)/?
 Park.register({
   key:'huangguoai_duanju',
   name:'黄果短剧（huangguoai.com）',
-  version:'0.1.1',
+  version:'0.1.2',
+  minAppVersion:'0.9.2',
+  type:'video',
+  category:'aiDrama',
+  description:'黄果短剧新站独立适配；公开列表、分类、搜索、详情与 HLS 播放。',
+  homepage:ORIGIN+'/',
+  domains:['huangguoai.com'],
+  linkPatterns:['huangguoai\\.com/video/(\\d+)'],
+  idPattern:'^\\d+$',
+  network:{mode:'native'},
+  imageHeaders:{Referer:ORIGIN+'/'},
+  imageDecrypt:{type:'aes-cbc',key:IMAGE_KEY,iv:IMAGE_IV},
+  media:{mode:'native',origin:ORIGIN,scope:'session',requestHeaders:{'x-cdn-auth':{scope:'playback-origin'},'x-cdn-app':{scope:'playback-origin'}}},
+  browseLayout:'grid',
+  defaultFeed:'hot',
+  feeds:[
+    {key:'latest',label:'最近更新'},
+    {key:'original',label:'黄果原创'},
+    {key:'ai_duanju',label:'AI短剧'},
+    {key:'ai_manju',label:'AI漫剧'},
+    {key:'ai_huanlian',label:'AI换脸'},
+    {key:'ai_mogai',label:'AI魔改'},
+    {key:'hot',label:'热播榜'},
+    {key:'recommend',label:'推荐榜'},
+    {key:'potential',label:'潜力榜'}
+  ],
+  async feed(key,{page=1}={}) {
+    const p=Math.max(1,Number(page)||1);
+    if(key==='latest')return parsePage(await publicGet(this,'/api/home/latest?page='+p),p);
+    if(key==='original')return parsePage(await publicGet(this,'/api/videos?is_original=1&sort=new&page='+p+'&size='+PAGE_SIZE),p);
+    const categories={ai_duanju:'ai-duanju',ai_manju:'ai-manju',ai_huanlian:'ai-huanlian',ai_mogai:'ai-mogai'};
+    if(categories[key]){try{return parsePage(await publicGet(this,'/api/videos/category/'+categories[key]+'?page='+p+'&size='+PAGE_SIZE),p);}catch(e){if(/内容已下线/.test(String(e?.message||e)))return {items:[],page:p,total:0,totalPages:1,hasNext:false};throw e;}}
+    if(['hot','recommend','potential'].includes(key)) {
+      const data=await publicGet(this,'/api/ranks/'+key);
+      const items=(Array.isArray(data?.items)?data.items:[]).map(x=>({
+        id:String(x.video_id??x.id??''),title:String(x.title||''),cover:safeCover(x.cover),coverAspect:9/16,
+        subtitle:String(x.metric_label||x.cate_name||''),tags:Array.isArray(x.tags)?x.tags.map(String):undefined
+      })).filter(x=>x.id&&x.title);
+      return {items,page:1,total:items.length,totalPages:1,hasNext:false};
+    }
+    throw Park.error('NOT_FOUND','未知黄果栏目');
+  },
+  async search({keyword,page=1}={}) {
+    const q=String(keyword||'').trim();if(!q)return {items:[],page:1,hasNext:false};
+    const p=Math.max(1,Number(page)||1);
+    const data=await dynamicGet(this,'/api/search?q='+encodeURIComponent(q)+'&page='+p);
+    return parsePage(data,p);
+  },
+  async detail(id) {
+    const work=String(id||'');if(!/^[0-9]+$/.test(work))throw Park.error('INVALID_ID','黄果作品编号无效');
+    let d,apiError=null;
+    try { d=await dynamicGet(this,'/api/videos/'+work); }
+    catch(e) { apiError=e; }
+    if(d&&typeof d==='object'){
+      d=d.video&&typeof d.video==='object'?d.video:(d.detail&&typeof d.detail==='object'?d.detail:(d.item&&typeof d.item==='object'?d.item:d));
+      const rawEpisodes=Array.isArray(d.episodes)?d.episodes:(Array.isArray(d.episode_list)?d.episode_list:[]);
+      const seen=new Set();
+      const chapters=rawEpisodes.filter(ep=>Number(ep?.status)===1&&Number.isInteger(Number(ep?.ep_num))&&Number(ep.ep_num)>0)
+        .filter(ep=>{const n=Number(ep.ep_num);if(seen.has(n))return false;seen.add(n);return true;})
+        .sort((a,b)=>Number(a.ep_num)-Number(b.ep_num))
+        .map(ep=>({id:String(Number(ep.ep_num)),title:clean(ep.title)||('第'+Number(ep.ep_num)+'集')}));
+      const title=clean(d.title)||('黄果短剧作品 '+work);
+      const cover=safeCover(d.cover||d.image||d.poster);
+      if(chapters.length||cover||clean(d.description)||clean(d.title)){
+        return {id:work,title,cover,coverAspect:9/16,subtitle:String(d.score?('评分 '+d.score):''),
+          description:clean(d.description||d.desc),tags:Array.isArray(d.tags)?d.tags.map(x=>clean(x)).filter(Boolean):[],chapters};
+      }
+    }
+    try { return await detailFromHtml(this,work); }
+    catch(fallbackError) {
+      if(apiError)throw Park.error('PARSE','黄果详情接口与网页详情均未返回有效作品信息：'+String(apiError?.message||apiError));
+      throw fallbackError;
+    }
+  },
+  async videos(id,episodeId='_') {
+    const work=String(id||'');if(!/^[0-9]+$/.test(work))throw Park.error('INVALID_ID','黄果作品编号无效');
+    const d=await dynamicGet(this,'/api/videos/'+work);
+    const episodes=Array.isArray(d?.episodes)?d.episodes:[];
+    const chosen=episodeId==='_'||!episodeId?episodes.find(ep=>Number(ep?.status)===1):episodes.find(ep=>String(ep.ep_num)===String(episodeId)&&Number(ep?.status)===1);
+    if(!chosen)throw Park.error('NOT_FOUND','该集不是官网公开可播放剧集');
+    const ep=Number(chosen.ep_num);
+    const data=await playbackPost(this,'/api/videos/'+work+'/episodes/'+ep+'/playback');
+    const url=String(data?.streams?.main||data?.streams?.preview||'');
+    if(!url)throw Park.error('UNSUPPORTED','黄果没有返回可播放的 HLS 地址');
+    const parsed=Park.url.parse(url,ORIGIN,['yd-lphu-hls.bustvg.cn','yd-lphu-hls.tjyyjk.cn','yd-lphu-long.hzjvlo.cn','yd-lphu-hls.hzjvlo.cn','yd-hls.hzjvlo.cn','tp2.qnlycc.cn','tp2.drleao.cn','tp3.drleao.cn','tp4.drleao.cn','tp8.drleao.cn']);
+    if(!parsed){let host='invalid';try{host=new URL(url).hostname;}catch(_){}throw Park.error('BLOCKED','黄果播放地址不在允许的 HTTPS 媒体范围内（CDN：'+host+'）');}
+    const headers={Referer:ORIGIN+'/'};
+    if(data?.cdn?.m3u8Enabled){
+      if(data.cdn.authKey!=='x-cdn-auth'||typeof data.cdn.authValue!=='string'||!data.cdn.authValue||!/^[0-9]{1,12}$/.test(String(data.cdn.app)))
+        throw Park.error('PARSE','黄果 CDN 播放授权参数无效');
+      headers['x-cdn-auth']=data.cdn.authValue;
+      headers['x-cdn-app']=String(data.cdn.app);
+    }
+    return [{label:'H.264 原画',url:parsed.href,format:'hls',preferred:true,headers}];
+  }
+});
+);
+  for(const a of doc.querySelectorAll('a[href]')){
+    let path='';try{path=new URL(a.getAttribute('href'),url).pathname;}catch(_){continue;}
+    const m=pattern.exec(path);if(!m)continue;
+    const n=Number(m[1]);if(!Number.isInteger(n)||n<1||found.has(n))continue;
+    found.set(n,{id:String(n),title:clean(a)||('第'+n+'集')});
+  }
+  const chapters=Array.from(found.entries()).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  if(!title&&!chapters.length)throw Park.error('PARSE','黄果详情页未找到有效作品信息');
+  return {id:String(id),title:title||('黄果短剧作品 '+id),cover,coverAspect:9/16,
+    description:clean(description),subtitle:'',tags:[],chapters};
+}
+
+Park.register({
+  key:'huangguoai_duanju',
+  name:'黄果短剧（huangguoai.com）',
+  version:'0.1.2',
   minAppVersion:'0.9.2',
   type:'video',
   category:'aiDrama',
