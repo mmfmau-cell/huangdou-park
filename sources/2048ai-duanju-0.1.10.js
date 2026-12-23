@@ -427,9 +427,10 @@ Park.register({
         productId: 1, page, size: PAGE_SIZE, sortBy: 'heat',
       });
       const rows = Array.isArray(data) ? data : (data.items || data.list || data.records || []);
-      const validRows = rows.filter(row => row && row.id && row.title);
-      const items = validRows.map(dramaWorkItem).filter(Boolean);
-      await enrichDramaCovers.call(this, items, validRows);
+      const pairs = rows.filter(row => row && row.id && row.title)
+        .map(row => ({ row, item: dramaWorkItem(row) })).filter(pair => pair.item);
+      const items = pairs.map(pair => pair.item);
+      await enrichDramaCovers.call(this, items, pairs.map(pair => pair.row));
       const totalPages = Number(data.totalPages || data.pagination?.totalPages || 0);
       return { items, page, totalPages: totalPages || undefined,
         hasNext: totalPages ? page < totalPages : rows.length >= PAGE_SIZE };
