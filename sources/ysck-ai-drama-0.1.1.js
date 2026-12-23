@@ -17,7 +17,7 @@
     description: '淫涩仓库 AI短剧分类，支持竖屏封面、同剧合并、分集播放与下载。',
     domains: ['ope.ysck6.casa', 'agr.ysck6.casa', 'rny.ysck8.pics'],
     network: {mode: 'native', origin: BASE, vpnHint: true},
-    media: {mode: 'native', scope: 'session', origin: BASE},
+    media: {mode: 'native', scope: 'session', origin: 'https://ope.ysck6.casa'},
     imageHeaders: {Referer: BASE + '/'},
     defaultFeed: 'type36',
     feeds: [{key: 'type36', label: 'AI短剧'}],
