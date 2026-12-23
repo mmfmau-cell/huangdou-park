@@ -242,6 +242,35 @@ async function publicGet(plugin,path) {
 }
 async function dynamicGet(plugin,path){return encryptedCall(plugin,'dynamic',path);}
 async function playbackPost(plugin,path){return encryptedCall(plugin,'playback',path,'POST','{}');}
+
+function unwrapVideoData(value) {
+  let d=value;
+  for(let i=0;i<5&&d&&typeof d==='object';i++){
+    if(Array.isArray(d.episodes)||Array.isArray(d.episode_list)||Array.isArray(d.episodeList))return d;
+    const next=[d.video,d.detail,d.item,d.data,d.result].find(x=>x&&typeof x==='object'&&!Array.isArray(x));
+    if(!next||next===d)break;
+    d=next;
+  }
+  return d&&typeof d==='object'?d:{};
+}
+function episodeRows(value) {
+  const d=unwrapVideoData(value);
+  const rows=Array.isArray(d.episodes)?d.episodes:
+    (Array.isArray(d.episode_list)?d.episode_list:
+    (Array.isArray(d.episodeList)?d.episodeList:[]));
+  return rows.map(ep=>{
+    const n=Number(ep?.ep_num??ep?.episode_num??ep?.episode??ep?.number??ep?.sort);
+    return {raw:ep,num:n};
+  }).filter(x=>x.raw&&Number.isInteger(x.num)&&x.num>0);
+}
+function isPublicEpisode(ep) {
+  if(!ep||typeof ep!=='object')return false;
+  const status=ep.status??ep.is_public??ep.is_free;
+  if(status===undefined||status===null||status==='')return true;
+  if(status===true||status===1||status==='1')return true;
+  return ['public','free','available','normal'].includes(String(status).toLowerCase());
+}
+
 function clean(value){return String(value||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();}
 
 async function detailFromHtml(plugin,id) {
@@ -325,39 +354,49 @@ Park.register({
   },
   async detail(id) {
     const work=String(id||'');if(!/^[0-9]+$/.test(work))throw Park.error('INVALID_ID','黄果作品编号无效');
-    let d,apiError=null;
-    try { d=await dynamicGet(this,'/api/videos/'+work); }
+    let response,apiError=null;
+    try { response=await dynamicGet(this,'/api/videos/'+work); }
     catch(e) { apiError=e; }
-    if(d&&typeof d==='object'){
-      d=d.video&&typeof d.video==='object'?d.video:(d.detail&&typeof d.detail==='object'?d.detail:(d.item&&typeof d.item==='object'?d.item:d));
-      const rawEpisodes=Array.isArray(d.episodes)?d.episodes:(Array.isArray(d.episode_list)?d.episode_list:[]);
+    const d=unwrapVideoData(response);
+    if(response&&typeof response==='object'){
       const seen=new Set();
-      const chapters=rawEpisodes.filter(ep=>Number(ep?.status)===1&&Number.isInteger(Number(ep?.ep_num))&&Number(ep.ep_num)>0)
-        .filter(ep=>{const n=Number(ep.ep_num);if(seen.has(n))return false;seen.add(n);return true;})
-        .sort((a,b)=>Number(a.ep_num)-Number(b.ep_num))
-        .map(ep=>({id:String(Number(ep.ep_num)),title:clean(ep.title)||('第'+Number(ep.ep_num)+'集')}));
-      const title=clean(d.title)||('黄果短剧作品 '+work);
-      const cover=safeCover(d.cover||d.image||d.poster);
-      if(chapters.length||cover||clean(d.description)||clean(d.title)){
+      const chapters=episodeRows(d).filter(x=>isPublicEpisode(x.raw))
+        .filter(x=>{if(seen.has(x.num))return false;seen.add(x.num);return true;})
+        .sort((a,b)=>a.num-b.num)
+        .map(x=>({id:String(x.num),title:clean(x.raw.title||x.raw.name)||('第'+x.num+'集')}));
+      const title=clean(d.title||d.name)||('黄果短剧作品 '+work);
+      const cover=safeCover(d.cover||d.image||d.poster||d.pic);
+      if(chapters.length){
         return {id:work,title,cover,coverAspect:9/16,subtitle:String(d.score?('评分 '+d.score):''),
-          description:clean(d.description||d.desc),tags:Array.isArray(d.tags)?d.tags.map(x=>clean(x)).filter(Boolean):[],chapters};
+          description:clean(d.description||d.desc||d.intro),tags:Array.isArray(d.tags)?d.tags.map(x=>clean(x)).filter(Boolean):[],chapters};
       }
     }
-    try { return await detailFromHtml(this,work); }
-    catch(fallbackError) {
-      if(apiError)throw Park.error('PARSE','黄果详情接口与网页详情均未返回有效作品信息：'+String(apiError?.message||apiError));
-      throw fallbackError;
+    try {
+      const htmlDetail=await detailFromHtml(this,work);
+      if(htmlDetail.chapters?.length||!response)return htmlDetail;
+      if(!d||(!d.title&&!d.name))return htmlDetail;
+    } catch(fallbackError) {
+      if(!response&&apiError)throw Park.error('PARSE','黄果详情接口与网页详情均未返回有效作品信息：'+String(apiError?.message||apiError));
     }
+    if(response&&typeof response==='object'){
+      return {id:work,title:clean(d.title||d.name)||('黄果短剧作品 '+work),
+        cover:safeCover(d.cover||d.image||d.poster||d.pic),coverAspect:9/16,
+        description:clean(d.description||d.desc||d.intro),chapters:[]};
+    }
+    throw Park.error('PARSE','黄果详情信息无法解析');
   },
   async videos(id,episodeId='_') {
     const work=String(id||'');if(!/^[0-9]+$/.test(work))throw Park.error('INVALID_ID','黄果作品编号无效');
-    const d=await dynamicGet(this,'/api/videos/'+work);
-    const episodes=Array.isArray(d?.episodes)?d.episodes:[];
-    const chosen=episodeId==='_'||!episodeId?episodes.find(ep=>Number(ep?.status)===1):episodes.find(ep=>String(ep.ep_num)===String(episodeId)&&Number(ep?.status)===1);
-    if(!chosen)throw Park.error('NOT_FOUND','该集不是官网公开可播放剧集');
-    const ep=Number(chosen.ep_num);
-    const data=await playbackPost(this,'/api/videos/'+work+'/episodes/'+ep+'/playback');
-    const url=String(data?.streams?.main||data?.streams?.preview||'');
+    const response=await dynamicGet(this,'/api/videos/'+work);
+    const d=unwrapVideoData(response);
+    const episodes=episodeRows(d).filter(x=>isPublicEpisode(x.raw));
+    const chosen=episodeId==='_'||!episodeId?episodes[0]:episodes.find(x=>String(x.num)===String(episodeId));
+    if(!chosen)throw Park.error('NOT_FOUND','该集不在官网公开可播放剧集列表中');
+    const ep=chosen.num;
+    const playback=await playbackPost(this,'/api/videos/'+work+'/episodes/'+ep+'/playback');
+    const data=unwrapVideoData(playback);
+    const streams=data?.streams||data?.stream||{};
+    const url=String(streams.main||streams.preview||data?.play_url||data?.playUrl||data?.url||'');
     if(!url)throw Park.error('UNSUPPORTED','黄果没有返回可播放的 HLS 地址');
     const parsed=Park.url.parse(url,ORIGIN,['yd-lphu-hls.bustvg.cn','yd-lphu-hls.tjyyjk.cn','yd-lphu-long.hzjvlo.cn','yd-lphu-hls.hzjvlo.cn','yd-hls.hzjvlo.cn','tp2.qnlycc.cn','tp2.drleao.cn','tp3.drleao.cn','tp4.drleao.cn','tp8.drleao.cn']);
     if(!parsed){let host='invalid';try{host=new URL(url).hostname;}catch(_){}throw Park.error('BLOCKED','黄果播放地址不在允许的 HTTPS 媒体范围内（CDN：'+host+'）');}
