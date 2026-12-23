@@ -80,6 +80,16 @@
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/drama91-enhanced-0.1.0.js",
       "sha256": "551b3e5cf5562b68160dc2f52c075248449655815c46a95b20620f678d18d2fb",
       "apiVersion": 2
+    },
+    {
+      "key": "huangdou_plus",
+      "name": "黄豆短剧增强版",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "description": "扩充首页栏目：最新更新、热门短剧、排行榜、AI短剧、AI漫剧、AI魔改、AI美女；保留搜索、详情、分集和原生播放。",
+      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/huangdou-enhanced-0.1.0.js",
+      "sha256": "PENDING",
+      "apiVersion": 2
     }
   ]
 }
