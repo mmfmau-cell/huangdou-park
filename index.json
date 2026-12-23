@@ -60,6 +60,16 @@
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/yeshe-ai-drama-0.1.1.js",
       "sha256": "dba554c7e98b4833aa40458eaaad74d8c5a082dbd231d48a4a3ac3a44665708e",
       "apiVersion": 2
+    },
+    {
+      "key": "ysck_ai_drama",
+      "name": "淫涩仓库 AI短剧",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "description": "复刻淫涩仓库 AI短剧分类（type=36），支持列表、搜索、详情与原生播放。",
+      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/ysck-ai-drama-0.1.0.js",
+      "sha256": "66021c30d32b1d4c5c17ee1031e19193745a00fb705047441e8f1067537bb4bc",
+      "apiVersion": 2
     }
   ]
 }
