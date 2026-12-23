@@ -40,7 +40,7 @@
       "description": "0.1.11：列表自带封面优先；缺失时最多4路并发补齐，封面缓存10分钟，减少重复请求。",
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju-0.1.10.js",
       "apiVersion": 2,
-      "sha256": ""
+      "sha256": "74facc281aa8b35a4aaa39957a371546341f18cb89cd9a3e07f7f6abb85a2c98"
     },
     {
       "key": "rouvideo-drama-fixed",
