@@ -18,6 +18,9 @@ const API = 'https://mdaiapi.2346dv1m.work/api/v1';
 const MEDIA_ORIGIN = 'https://madou.ymkizv84.work';
 const PAGE_SIZE = 20;
 const catCache = { at: 0, values: [] };
+const dramaCoverCache = new Map();
+const DRAMA_COVER_TTL = 10 * 60 * 1000;
+const DRAMA_COVER_CACHE_LIMIT = 300;
 
 const pageOf = value => Math.max(1, Math.floor(Number(value) || 1));
 
@@ -183,7 +186,7 @@ function groupedDramaItems(rows) {
   for (const row of Array.isArray(rows) ? rows : []) {
     const item = dramaWorkItem(row);
     if (!item) continue;
-    const titleKey = item.title.toLocaleLowerCase().replace(/[\s·•：:，,。.!！?？_-]/g, '');
+    const titleKey = item.title.toLocaleLowerCase().replace(/[\\s·•：:，,。.!！?？_-]/g, '');
     // 首选作品 ID；若接口没有提供父作品 ID，则用去掉“第 N 集”后的标题合并重复卡片。
     if (seenIds.has(item.id) || (titleKey && seenTitles.has(titleKey))) continue;
     seenIds.add(item.id);
@@ -191,6 +194,66 @@ function groupedDramaItems(rows) {
     out.push(item);
   }
   return out;
+}
+
+// 列表优先使用自带封面；只有封面确实缺失时才请求详情接口。
+// 缺失封面最多 4 路并发，结果按原列表顺序写回；封面元数据短暂缓存，避免反复进出栏目重复请求。
+function cacheDramaCover(id, cover) {
+  const key = String(id || '');
+  if (!key) return;
+  dramaCoverCache.delete(key);
+  dramaCoverCache.set(key, { cover: cover || '', at: Date.now() });
+  while (dramaCoverCache.size > DRAMA_COVER_CACHE_LIMIT) {
+    dramaCoverCache.delete(dramaCoverCache.keys().next().value);
+  }
+}
+
+async function enrichDramaCovers(items, rows) {
+  const tasks = [];
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i];
+    const row = rows[i] || {};
+    const ep = row.episodes?.[0] || row.firstEpisode || row.latestEpisode || {};
+    item.cover = item.cover || imageUrl(ep.coverUrl || ep.posterUrl || ep.thumbnailUrl ||
+      row.posterUrl || row.thumbnailUrl || row.cover || row.imageUrl || row.image);
+    const cached = dramaCoverCache.get(item.id);
+    if (item.cover) {
+      cacheDramaCover(item.id, item.cover);
+      continue;
+    }
+    if (cached && Date.now() - cached.at < DRAMA_COVER_TTL) {
+      item.cover = cached.cover;
+      continue;
+    }
+    tasks.push({ item, row });
+  }
+
+  let cursor = 0;
+  const worker = async () => {
+    while (cursor < tasks.length) {
+      const task = tasks[cursor++];
+      const { item, row } = task;
+      let cover = '';
+      try {
+        const detail = await this.apiJson('/short-dramas/' + row.id, { productId: 1 });
+        cover = imageUrl(detail.coverUrl || detail.posterUrl || detail.thumbnailUrl ||
+          detail.cover || detail.imageUrl || detail.image);
+        if (!cover) {
+          const eps = dramaEpisodes(detail);
+          const firstVideoId = episodeVideoId(eps[0]);
+          if (firstVideoId) {
+            const video = await this.apiJson('/videos/' + firstVideoId);
+            cover = imageUrl(video.coverUrl || video.posterUrl || video.thumbnailUrl ||
+              video.cover || video.imageUrl || video.image);
+          }
+        }
+      } catch (_) {}
+      item.cover = cover;
+      cacheDramaCover(item.id, cover);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(4, tasks.length) }, () => worker()));
+  return items;
 }
 
 Park.register({
@@ -296,13 +359,13 @@ Park.register({
   },
   key: '2048ai',
   name: '2048AI短剧',
-  version: '0.1.10',
+  version: '0.1.11',
   minAppVersion: '0.15.6',
   type: 'video',
   category: 'aiDrama',
   color: '#EC4899',
   language: 'zh',
-  description: '2048AI 短剧作品库，按整部剧归组展示，详情页选择分集播放。',
+  description: '2048AI 短剧作品库，封面按需补齐并发缓存优化，详情页选择分集播放。',
   homepage: SITE + '/media/posts',
   domains: ['2048ai.vip', 'mdaiapi.2346dv1m.work'],
   network: { mode: 'native', vpnHint: true },
@@ -364,31 +427,9 @@ Park.register({
         productId: 1, page, size: PAGE_SIZE, sortBy: 'heat',
       });
       const rows = Array.isArray(data) ? data : (data.items || data.list || data.records || []);
-      const items = [];
-      for (const row of rows) {
-        if (!row || !row.id || !row.title) continue;
-        const item = dramaWorkItem(row);
-        if (!item) continue;
-        // 作品列表未提供可用封面时，优先从作品详情及首集视频详情补齐。
-        try {
-          const detail = await this.apiJson('/short-dramas/' + row.id, { productId: 1 });
-          const detailCover = detail.coverUrl || detail.posterUrl || detail.thumbnailUrl ||
-            detail.cover || detail.imageUrl || detail.image;
-          item.cover = imageUrl(detailCover) || item.cover;
-          const eps = Array.isArray(detail.episodes) ? detail.episodes : [];
-          if (eps[0]?.videoId) {
-            const ep = await this.apiJson('/videos/' + eps[0].videoId);
-            item.cover = imageUrl(ep.coverUrl || ep.posterUrl || ep.thumbnailUrl || ep.cover ||
-              ep.imageUrl || ep.image) || item.cover;
-          }
-        } catch (_) {}
-        if (!item.cover) {
-          const ep = row.episodes?.[0] || row.firstEpisode || row.latestEpisode || {};
-          item.cover = imageUrl(ep.coverUrl || ep.posterUrl || ep.thumbnailUrl ||
-            row.posterUrl || row.thumbnailUrl || row.cover || row.imageUrl || row.image);
-        }
-        items.push(item);
-      }
+      const validRows = rows.filter(row => row && row.id && row.title);
+      const items = validRows.map(dramaWorkItem).filter(Boolean);
+      await enrichDramaCovers.call(this, items, validRows);
       const totalPages = Number(data.totalPages || data.pagination?.totalPages || 0);
       return { items, page, totalPages: totalPages || undefined,
         hasNext: totalPages ? page < totalPages : rows.length >= PAGE_SIZE };
@@ -403,33 +444,9 @@ Park.register({
         sortBy: key === 'latest' ? 'latest' : 'heat',
       });
       const rows = Array.isArray(data) ? data : (data.items || data.list || data.records || []);
-      const items = [];
-      for (const row of rows) {
-        if (!row || !row.id || !row.title) continue;
-        const item = dramaWorkItem(row);
-        if (!item) continue;
-        // 最新/热门接口的作品行经常不带封面字段；与“短剧”栏目保持一致，
-        // 逐部读取短剧详情，再从首集视频详情补齐真实封面。
-        try {
-          const detail = await this.apiJson('/short-dramas/' + row.id, { productId: 1 });
-          const detailCover = detail.coverUrl || detail.posterUrl || detail.thumbnailUrl ||
-            detail.cover || detail.imageUrl || detail.image;
-          item.cover = imageUrl(detailCover) || item.cover;
-          const eps = dramaEpisodes(detail);
-          const firstVideoId = episodeVideoId(eps[0]);
-          if (firstVideoId) {
-            const ep = await this.apiJson('/videos/' + firstVideoId);
-            item.cover = imageUrl(ep.coverUrl || ep.posterUrl || ep.thumbnailUrl || ep.cover ||
-              ep.imageUrl || ep.image) || item.cover;
-          }
-        } catch (_) {}
-        if (!item.cover) {
-          const ep = row.episodes?.[0] || row.firstEpisode || row.latestEpisode || {};
-          item.cover = imageUrl(ep.coverUrl || ep.posterUrl || ep.thumbnailUrl ||
-            row.posterUrl || row.thumbnailUrl || row.cover || row.imageUrl || row.image);
-        }
-        items.push(item);
-      }
+      const validRows = rows.filter(row => row && row.id && row.title);
+      const items = validRows.map(dramaWorkItem).filter(Boolean);
+      await enrichDramaCovers.call(this, items, validRows);
       const totalPages = Number(data.totalPages || data.pagination?.totalPages || 0);
       return { items, page, totalPages: totalPages || undefined,
         hasNext: totalPages ? page < totalPages : rows.length >= PAGE_SIZE };
