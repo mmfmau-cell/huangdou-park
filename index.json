@@ -38,9 +38,9 @@
       "version": "0.1.12",
       "minAppVersion": "0.15.6",
       "description": "0.1.12：修复短剧缩略页 hr-ai 封面回退；保留并发补图与缓存优化。",
-      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju-0.1.10.js",
+      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/2048ai-duanju-0.1.12.js",
       "apiVersion": 2,
-      "sha256": "e465bdbd2d26ebf0fb21d478237b40f9c7d750ff91d94c843863528dbfcaa8cd"
+      "sha256": "85be8af8d8b1804711578e346657798b247f13a80434aa05943332b3546c6efc"
     },
     {
       "key": "rouvideo-drama-fixed",
