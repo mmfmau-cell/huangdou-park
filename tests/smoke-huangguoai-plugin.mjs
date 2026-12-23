@@ -81,5 +81,17 @@ if(publicChapter){
   }else check('HLS segment endpoint',false,'segment URL not found');
  }
 }
+// Regression test for the exact user-reported detail page: /video/2833/
+try {
+ const target=await call('detail','2833');
+ check('target 2833 detail metadata',!!target.title&&String(target.id)==='2833','title='+target.title);
+ check('target 2833 episodes 1 and 2',Array.isArray(target.chapters)&&target.chapters.length>=2,'chapters='+(target.chapters?.length||0));
+ for(const chapter of (target.chapters||[]).slice(0,2)){
+  try{
+   const targetVideos=await call('videos','2833',chapter.id);
+   check('target 2833 episode '+chapter.id+' playback resolver',Array.isArray(targetVideos)&&!!targetVideos[0]?.url&&targetVideos[0]?.format==='hls',targetVideos?.[0]?.url||'');
+  }catch(e){check('target 2833 episode '+chapter.id+' playback resolver',false,String(e));}
+ }
+}catch(e){check('target 2833 detail request',false,String(e));}
 console.log('SUMMARY',JSON.stringify(checks));
 if(checks.some(x=>!x.ok))process.exitCode=1;
