@@ -1,0 +1,37 @@
+name: 91短剧增强版插件检查
+on:
+  push:
+    paths:
+      - 'sources/drama91-enhanced-0.1.0.js'
+      - 'index.json'
+      - '.github/workflows/drama91-enhanced-test.yml'
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: JavaScript syntax
+        run: node --check sources/drama91-enhanced-0.1.0.js
+      - name: Manifest and SHA-256
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import crypto from 'node:crypto';
+          const p='sources/drama91-enhanced-0.1.0.js';
+          const source=fs.readFileSync(p,'utf8');
+          const index=JSON.parse(fs.readFileSync('index.json','utf8'));
+          const row=index.sources.find(x=>x.key==='drama91_plus');
+          if(!row) throw new Error('manifest entry missing');
+          const digest=crypto.createHash('sha256').update(source,'utf8').digest('hex');
+          console.log('ACTUAL_SHA256='+digest);
+          console.log('INDEX_SHA256='+row.sha256);
+          if(digest!==row.sha256) throw new Error('SHA-256 mismatch');
+          for (const key of ['recommend','ranking','duanju_hot','duanju_new','manju_hot','manju_new','zhenrenju_hot','zhenrenju_new','shipin_hot','shipin_new','category']) {
+            if (!source.includes("key: '"+key+"'")) throw new Error('feed missing: '+key);
+          }
+          console.log('PASS manifest, SHA-256 and expanded feeds');
+          NODE
