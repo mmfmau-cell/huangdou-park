@@ -34,7 +34,9 @@
 
     idValue(value) {
       const v = String(value == null ? '' : value).trim();
-      const m = /\/vod\/(?:play|detail)\/id\/(\d+)/.exec(v) || /^(\d+)$/.exec(v);
+      const group = /^g:([\\d,]+)$/.exec(v);
+      if (group) return group[1];
+      const m = /\\/vod\\/(?:play|detail)\\/id\\/(\\d+)/.exec(v) || /^(\\d+)$/.exec(v);
       if (!m) throw Park.error('NOT_FOUND', '影片编号无效');
       return m[1];
     },
@@ -63,7 +65,7 @@
 
     normalizeTitle(value) {
       return String(value || '').replace(/\\s+/g, ' ').trim()
-        .replace(/[\\s_-]*(?:第\\s*\\d+\\s*[集话期]|EP\\s*\\d+|Episode\\s*\\d+|第\\s*\\d+\\s*季).*$/i, '')
+        .replace(/[\\s_-]*(?:第\\s*\\d+\\s*[集话期]|EP\\s*\\d+|Episode\\s*\\d+).*$/i, '')
         .replace(/[（(【\\[]?\\s*(?:上|下)集[）)】\\]]?$/,'')
         .replace(/\\s+/g, ' ').trim();
     },
@@ -81,11 +83,10 @@
         const title = this.normalizeTitle(rawTitle);
         if (!title) continue;
         const key = title.toLocaleLowerCase().replace(/[\\s·•：:，,。.!！?？_-]/g, '');
-        if (!groups.has(key)) groups.set(key, {title, ids: [], cover, rawTitles: []});
+        if (!groups.has(key)) groups.set(key, {title, ids: [], cover});
         const group = groups.get(key);
         if (!group.ids.includes(m[1])) group.ids.push(m[1]);
         if (!group.cover && cover) group.cover = cover;
-        if (rawTitle && !group.rawTitles.includes(rawTitle)) group.rawTitles.push(rawTitle);
       }
       return [...groups.values()].filter(g => g.ids.length && g.cover).map(g => ({
         id: g.ids.length > 1 ? 'g:' + g.ids.join(',') : g.ids[0],
@@ -140,9 +141,10 @@
       const id = ids[0];
       const url = playUrl(id, 1, 1);
       const {html, doc} = await this.page(url);
-      const title = (Park.html.text(doc.querySelector('.single-video-title h2 a, .single-video-title h2')) || '')
-        .replace(/\s+/g, ' ').trim() ||
-        (doc.title || '').replace(/\s*-\s*淫涩仓库\s*$/, '').trim();
+      const title = this.normalizeTitle(
+        (Park.html.text(doc.querySelector('.single-video-title h2 a, .single-video-title h2')) || '') ||
+        (doc.title || '').replace(/\\s*-\\s*淫涩仓库\\s*$/, '')
+      );
       if (!title) throw Park.error('NOT_FOUND', '影片不存在');
       const pd = this.playerData(html);
       const imgEl = doc.querySelector('.single-video-author img');
@@ -151,36 +153,34 @@
       );
       const descEl = doc.querySelector('meta[name="description"]');
       const desc = (descEl ? String(descEl.getAttribute('content') || '') : '')
-        .replace(/\s*-\s*高清视频在线观看\s*-\s*淫涩仓库\s*$/, '').trim();
+        .replace(/\\s*-\\s*高清视频在线观看\\s*-\\s*淫涩仓库\\s*$/, '').trim();
+      const chapters = [];
+      const seen = new Set();
+      for (const a of doc.querySelectorAll('a[href*="/vod/play/id/"]')) {
+        const href = a.getAttribute('href') || '';
+        const m = /\\/vod\\/play\\/id\\/(\\d+)\\/sid\\/(\\d+)\\/nid\\/(\\d+)/.exec(href);
+        if (!m) continue;
+        const key = m[1] + '.' + m[2] + '.' + m[3];
+        if (seen.has(key)) continue;
+        seen.add(key);
+        chapters.push({id: key, title: (Park.html.text(a) || ('第 ' + m[3] + ' 集')).replace(/\\s+/g, ' ').trim()});
+      }
+      for (const otherId of ids) {
+        const key = otherId + '.1.1';
+        if (!seen.has(key)) {
+          seen.add(key);
+          chapters.push({id: key, title: '第 ' + (chapters.length + 1) + ' 集'});
+        }
+      }
       return {
-        id,
+        id: ids.length > 1 ? 'g:' + ids.join(',') : id,
         title,
         cover,
         coverAspect: 9 / 16,
         url,
         description: desc && desc !== title ? desc : undefined,
         language: 'zh',
-        chapters: (() => {
-          const found = [];
-          const seen = new Set();
-          for (const a of doc.querySelectorAll('a[href*="/vod/play/id/"]')) {
-            const href = a.getAttribute('href') || '';
-            const m = /\\/vod\\/play\\/id\\/(\\d+)\\/sid\\/(\\d+)\\/nid\\/(\\d+)/.exec(href);
-            if (!m) continue;
-            const key = m[1] + '.' + m[2] + '.' + m[3];
-            if (seen.has(key)) continue;
-            seen.add(key);
-            found.push({id: key, title: (Park.html.text(a) || ('第 ' + m[3] + ' 集')).replace(/\\s+/g, ' ').trim()});
-          }
-          for (const otherId of ids) {
-            const key = otherId + '.1.1';
-            if (!seen.has(key)) {
-              seen.add(key);
-              found.push({id: key, title: '第 ' + (found.length + 1) + ' 集'});
-            }
-          }
-          return found.length ? found : null;
-        })(),
+        chapters: chapters.length ? chapters : null,
         related: this.cards(doc).filter(x => x.id !== id).slice(0, 12),
       };
     },
@@ -206,7 +206,7 @@
         headers: {Referer: url},
         preferred: true,
       }];
-    }
+    },
   });
 })();
 ,
