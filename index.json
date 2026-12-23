@@ -88,7 +88,7 @@
       "minAppVersion": "0.15.6",
       "description": "扩充首页栏目：最新更新、热门短剧、排行榜、AI短剧、AI漫剧、AI魔改、AI美女；保留搜索、详情、分集和原生播放。",
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/huangdou-enhanced-0.1.0.js",
-      "sha256": "PENDING",
+      "sha256": "156ebfbc0ff33c341d87ff228ddfbc916c4cace690cd6f7f3e1332958c26713f",
       "apiVersion": 2
     }
   ]
