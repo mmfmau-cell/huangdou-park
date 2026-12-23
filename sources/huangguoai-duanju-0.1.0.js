@@ -259,7 +259,19 @@ async function detailFromHtml(plugin,id) {
   const description=meta('meta[name="description"]')||meta('meta[property="og:description"]')||clean(doc.querySelector('main p'));
   const cover=safeCover(meta('meta[property="og:image"]')||meta('meta[name="twitter:image"]'));
   const found=new Map();
-  const pattern=new RegExp('^/video/'+id+'/ep-(\\d+)/?
+  const pattern=new RegExp('^/video/'+id+'/ep-([0-9]+)/?$');
+  for(const a of doc.querySelectorAll('a[href]')){
+    let path='';try{path=new URL(a.getAttribute('href'),url).pathname;}catch(_){continue;}
+    const m=pattern.exec(path);if(!m)continue;
+    const n=Number(m[1]);if(!Number.isInteger(n)||n<1||found.has(n))continue;
+    found.set(n,{id:String(n),title:clean(a)||('第'+n+'集')});
+  }
+  const chapters=Array.from(found.entries()).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  if(!title&&!chapters.length)throw Park.error('PARSE','黄果详情页未找到有效作品信息');
+  return {id:String(id),title:title||('黄果短剧作品 '+id),cover,coverAspect:9/16,
+    description:clean(description),subtitle:'',tags:[],chapters};
+}
+
 Park.register({
   key:'huangguoai_duanju',
   name:'黄果短剧（huangguoai.com）',
