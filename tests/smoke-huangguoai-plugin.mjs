@@ -29,6 +29,25 @@ check('latest feed page 1',Array.isArray(latest.items)&&latest.items.length>0,'i
 check('vertical cover ratio',latest.items?.every(x=>x.coverAspect===9/16),'ratio='+latest.items?.[0]?.coverAspect);
 check('cover URLs are public HTTPS',latest.items?.every(x=>!x.cover||String(x.cover).startsWith('https://')),'covers='+(latest.items?.filter(x=>x.cover).length||0));
 check('latest feed has cover URLs',latest.items?.some(x=>!!x.cover),'covers='+(latest.items?.filter(x=>x.cover).length||0));
+const latestCoverProbeHosts=['pic.bnghgs.cn','pic.qnlycc.cn','new.qnlycc.cn','image.qnlycc.cn','pic.aluxvl.cn','pic.drleao.cn','new2.drleao.cn','new.drleao.cn'];
+let latestWorkingMirror='';
+for(const candidate of (latest.items||[]).filter(x=>x.cover).slice(0,3)){
+ const u=new URL(candidate.cover);
+ console.log('LATEST_COVER_ORIGINAL',candidate.id,u.href);
+ for(const host of latestCoverProbeHosts){
+  const mirror=new URL(candidate.cover);mirror.hostname=host;
+  try{
+   const rr=await fetch(mirror.href,{headers:{Referer:'https://huangguoai.com/'},signal:AbortSignal.timeout(6000)});
+   if(!rr.ok){console.log('LATEST_COVER_MIRROR',candidate.id,host,'HTTP',rr.status);continue;}
+   const bytes=Buffer.from(await rr.arrayBuffer());
+   let valid=false;try{const plain=decryptCover(bytes);valid=plain[0]===0xff&&plain[1]===0xd8&&plain[2]===0xff;}catch(_){}
+   console.log('LATEST_COVER_MIRROR',candidate.id,host,'HTTP',rr.status,'bytes',bytes.length,'jpegAfterDecrypt',valid);
+   if(valid&&!latestWorkingMirror)latestWorkingMirror=host;
+  }catch(e){console.log('LATEST_COVER_MIRROR',candidate.id,host,'ERROR',String(e).slice(0,140));}
+ }
+}
+check('latest cover CDN mirror found',!!latestWorkingMirror,'host='+latestWorkingMirror);
+
 const second=await call('feed','latest',{page:2});
 check('latest feed page 2',Array.isArray(second.items)&&second.items.length>0,'items='+(second.items?.length||0));
 const original=await call('feed','original',{page:1});
