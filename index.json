@@ -24,12 +24,12 @@
     },
     {
       "key": "huangguoai_duanju",
-      "name": "黄果短剧（官方移植）",
-      "version": "0.1.8",
+      "name": "黄果短剧",
+      "version": "0.1.9",
       "minAppVersion": "0.9.2",
-      "description": "移植 Hentai-Park 官方黄果短剧 0.0.18，采用官方封面 URL、Referer 与 AES-CBC 解密处理。",
+      "description": "恢复原有九个栏目；仅最近更新采用官方封面解析，其他栏目、搜索、详情、分集和播放保持原版。",
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/huangguoai-duanju-0.1.0.js",
-      "sha256": "271fadd8517e94714a3eecbdbc599c138dad2f1cdb3413e781dac14d6bb2876c",
+      "sha256": "b461afc2dfa2b852b59dad1e5fa92310f8f3bb78f2d310aceeb0f4ba5f5896c5",
       "apiVersion": 2
     },
     {
