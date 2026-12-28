@@ -25,11 +25,11 @@
     {
       "key": "huangguoai_duanju",
       "name": "黄果短剧",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "minAppVersion": "0.9.2",
-      "description": "恢复原有九个栏目；仅最近更新采用官方封面解析，其他栏目、搜索、详情、分集和播放保持原版。",
+      "description": "移除 AI换脸、AI魔改栏目；保留其余七个栏目、官方最近更新封面解析及原搜索、详情、分集和播放功能。",
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/huangguoai-duanju-0.1.0.js",
-      "sha256": "b461afc2dfa2b852b59dad1e5fa92310f8f3bb78f2d310aceeb0f4ba5f5896c5",
+      "sha256": "8d1533e003c7f465b9cf0afbee1ef4ceb1f5dbed40b542d11ba16ae08d113809",
       "apiVersion": 2
     },
     {
