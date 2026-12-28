@@ -25,11 +25,11 @@
     {
       "key": "huangguoai_duanju",
       "name": "黄果短剧（huangguoai.com）",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "minAppVersion": "0.9.2",
-      "description": "0.1.6：修复最近更新列表封面字段兼容，支持 cover、poster、image、thumbnail 等字段。",
+      "description": "0.1.7：修复最近更新封面加载，封面 CDN 启用浏览器网络回退并声明图片域名。",
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/huangguoai-duanju-0.1.0.js",
-      "sha256": "7aba5cc23ddf81189895f2e65a981d9b2e80079d7011933d746022cfe259e4fe",
+      "sha256": "41206e7a77cecf9898c6b7260fecf12ad09bd8add43db815b7fee71b8db1e6dd",
       "apiVersion": 2
     },
     {
