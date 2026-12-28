@@ -1,5 +1,5 @@
 // 黄果短剧（huangguoai.com）独立适配器
-// 0.1.7：封面 CDN 启用浏览器网络回退，解决部分 CDN 域名原生 DNS/网络不可达。
+// 0.1.7：封面 CDN 启用浏览器网络回退；持续验证最近更新 CDN 镜像。
 // Hentai-Park v0.17.0；只使用站点公开只读接口，不实现账号/付费/锁定集绕过。
 const ORIGIN = 'https://huangguoai.com';
 const UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36';
