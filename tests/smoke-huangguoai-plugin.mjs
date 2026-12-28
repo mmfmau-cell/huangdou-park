@@ -23,6 +23,20 @@ check('HLS native session media permission',manifest.media?.mode==='native'&&man
 check('HLS CDN headers declared',!!manifest.media?.requestHeaders?.['x-cdn-auth']&&!!manifest.media?.requestHeaders?.['x-cdn-app']);
 check('cover native image transport',!manifest.imageNetwork||manifest.imageNetwork.mode==='native');
 check('cover Referer and AES decrypt configured',manifest.imageHeaders?.Referer==='https://huangguoai.com/'&&manifest.imageDecrypt?.type==='aes-cbc');
+// Diagnose raw latest-feed image fields and host availability before asserting normalized cards.
+try {
+ const rawResp=await fetch('https://huangguoai.com/api/home/latest?page=1',{headers:{Accept:'application/json',Referer:'https://huangguoai.com/','Origin':'https://huangguoai.com','User-Agent':'Mozilla/5.0'},signal:AbortSignal.timeout(15000)});
+ const rawJson=await rawResp.json();
+ const rawRows=Array.isArray(rawJson?.data?.items)?rawJson.data.items:(Array.isArray(rawJson?.data?.list)?rawJson.data.list:[]);
+ console.log('LATEST_RAW_DIAG',JSON.stringify({http:rawResp.status,topKeys:Object.keys(rawJson||{}),dataKeys:Object.keys(rawJson?.data||{}),rows:rawRows.slice(0,5).map(x=>({id:x.id,title:x.title,keys:Object.keys(x||{}),images:Object.fromEntries(Object.entries(x||{}).filter(([k,v])=>/cover|poster|image|pic|thumb/i.test(k)&&typeof v==='string'))}))}));
+ for(const [i,item] of rawRows.slice(0,10).entries()){
+  const candidates=Object.entries(item||{}).filter(([k,v])=>/cover|poster|image|pic|thumb/i.test(k)&&typeof v==='string');
+  for(const [field,url] of candidates.slice(0,4)){
+   try{const u=new URL(url,'https://huangguoai.com');const rr=await fetch(u.href,{headers:{Referer:'https://huangguoai.com/'},signal:AbortSignal.timeout(8000)});console.log('LATEST_IMAGE_PROBE',i,item.id,field,u.hostname,'HTTP',rr.status,'bytes',Number(rr.headers.get('content-length')||0));}
+   catch(e){console.log('LATEST_IMAGE_PROBE',i,item.id,field,new URL(url,'https://huangguoai.com').hostname,'ERROR',String(e));}
+  }
+ }
+} catch(e) { console.log('LATEST_RAW_DIAG_ERROR',String(e)); }
 const latest=await call('feed','latest',{page:1});
 check('latest feed page 1',Array.isArray(latest.items)&&latest.items.length>0,'items='+(latest.items?.length||0));
 check('vertical cover ratio',latest.items?.every(x=>x.coverAspect===9/16),'ratio='+latest.items?.[0]?.coverAspect);
