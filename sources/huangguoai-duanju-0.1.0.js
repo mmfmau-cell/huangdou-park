@@ -5,7 +5,7 @@ const UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, 
 const PAGE_SIZE = 20;
 const IMAGE_KEY = 'f5d965df75336270';
 const IMAGE_IV = '97b60394abc2fbe1';
-const IMAGE_HOSTS = ['pic.qnlycc.cn','new.qnlycc.cn','image.qnlycc.cn','pic.aluxvl.cn','new2.qnlycc.cn','pic.hfdqcn.cn','pic.drleao.cn','new2.drleao.cn','new.drleao.cn'];
+const IMAGE_HOSTS = ['pic.qnlycc.cn','new.qnlycc.cn','image.qnlycc.cn','pic.aluxvl.cn','new2.qnlycc.cn','pic.hfdqcn.cn','pic.drleao.cn','new2.drleao.cn','new.drleao.cn','pic.bnghgs.cn'];
 const P = 0xffffffff00000001000000000000000000000000ffffffffffffffffffffffffn;
 const A = P - 3n;
 const N = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n;
@@ -301,17 +301,18 @@ async function detailFromHtml(plugin,id) {
 Park.register({
   key:'huangguoai_duanju',
   name:'黄果短剧（huangguoai.com）',
-  version:'0.1.6',
+  version:'0.1.7',
   minAppVersion:'0.9.2',
   type:'video',
   category:'aiDrama',
-  description:'黄果短剧新站独立适配；公开列表、分类、搜索、详情与 HLS 播放。',
+  description:'黄果短剧新站独立适配；封面启用浏览器网络回退并声明 CDN 域名，支持列表、搜索、详情与 HLS 播放。',
   homepage:ORIGIN+'/',
   domains:['huangguoai.com'],
   linkPatterns:['huangguoai\\.com/video/(\\d+)'],
   idPattern:'^\\d+$',
   network:{mode:'native'},
   imageHeaders:{Referer:ORIGIN+'/'},
+  imageNetwork:{mode:'browser',origin:ORIGIN,domains:IMAGE_HOSTS},
   imageDecrypt:{type:'aes-cbc',key:IMAGE_KEY,iv:IMAGE_IV},
   media:{mode:'native',origin:ORIGIN,scope:'session',requestHeaders:{'x-cdn-auth':{scope:'playback-origin'},'x-cdn-app':{scope:'playback-origin'}}},
   browseLayout:'grid',
