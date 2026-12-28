@@ -1,5 +1,5 @@
 // 黄果短剧（huangguoai.com）独立适配器
-// 0.1.9：恢复原有九个栏目；仅最近更新栏目改用官方网页卡片封面解析。
+// 0.1.10：移除 AI换脸、AI魔改栏目，保留其余七个栏目及原有功能。
 // Hentai-Park v0.17.0；只使用站点公开只读接口，不实现账号/付费/锁定集绕过。
 const ORIGIN = 'https://huangguoai.com';
 const UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36';
@@ -338,11 +338,11 @@ async function officialLatestPage(plugin,page) {
 Park.register({
   key:'huangguoai_duanju',
   name:'黄果短剧（huangguoai.com）',
-  version:'0.1.9',
+  version:'0.1.10',
   minAppVersion:'0.9.2',
   type:'video',
   category:'aiDrama',
-  description:'恢复原有九个栏目；最近更新栏目采用官方封面解析方式，保留原搜索、详情、分集与 HLS 播放功能。',
+  description:'移除 AI换脸、AI魔改栏目；保留其余七个栏目、官方最近更新封面解析及原搜索、详情、分集与 HLS 播放功能。',
   homepage:ORIGIN+'/',
   domains:['huangguoai.com'],
   linkPatterns:['huangguoai\\.com/video/(\\d+)'],
@@ -359,8 +359,6 @@ Park.register({
     {key:'original',label:'黄果原创'},
     {key:'ai_duanju',label:'AI短剧'},
     {key:'ai_manju',label:'AI漫剧'},
-    {key:'ai_huanlian',label:'AI换脸'},
-    {key:'ai_mogai',label:'AI魔改'},
     {key:'hot',label:'热播榜'},
     {key:'recommend',label:'推荐榜'},
     {key:'potential',label:'潜力榜'}
@@ -369,7 +367,7 @@ Park.register({
     const p=Math.max(1,Number(page)||1);
     if(key==='latest')return officialLatestPage(this,p);
     if(key==='original')return parsePage(await publicGet(this,'/api/videos?is_original=1&sort=new&page='+p+'&size='+PAGE_SIZE),p);
-    const categories={ai_duanju:'ai-duanju',ai_manju:'ai-manju',ai_huanlian:'ai-huanlian',ai_mogai:'ai-mogai'};
+    const categories={ai_duanju:'ai-duanju',ai_manju:'ai-manju'};
     if(categories[key]){try{return parsePage(await publicGet(this,'/api/videos/category/'+categories[key]+'?page='+p+'&size='+PAGE_SIZE),p);}catch(e){if(/内容已下线/.test(String(e?.message||e)))return {items:[],page:p,total:0,totalPages:1,hasNext:false};throw e;}}
     if(['hot','recommend','potential'].includes(key)) {
       const data=await publicGet(this,'/api/ranks/'+key);
