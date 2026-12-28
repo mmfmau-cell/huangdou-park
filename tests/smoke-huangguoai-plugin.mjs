@@ -27,6 +27,17 @@ const latest=await call('feed','latest',{page:1});
 check('latest feed page 1',Array.isArray(latest.items)&&latest.items.length>0,'items='+(latest.items?.length||0));
 check('vertical cover ratio',latest.items?.every(x=>x.coverAspect===9/16),'ratio='+latest.items?.[0]?.coverAspect);
 check('cover URLs are public HTTPS',latest.items?.every(x=>!x.cover||String(x.cover).startsWith('https://')),'covers='+(latest.items?.filter(x=>x.cover).length||0));
+if(latest.items?.[0]?.cover){
+ try {
+  const latestImage=await probeImage(latest.items[0].cover,{Referer:'https://huangguoai.com/'});
+  check('latest feed cover HTTP',latestImage.status>=200&&latestImage.status<300,'HTTP '+latestImage.status+' bytes='+latestImage.bytes);
+  const latestRaw=await fetch(latest.items[0].cover,{headers:{Referer:'https://huangguoai.com/'},signal:AbortSignal.timeout(15000)});
+  const latestEncrypted=Buffer.from(await latestRaw.arrayBuffer());
+  const latestPlain=decryptCover(latestEncrypted);
+  const latestJpeg=latestPlain[0]===0xff&&latestPlain[1]===0xd8&&latestPlain[2]===0xff;
+  check('latest feed cover AES decrypt',latestJpeg,'signature='+latestPlain.subarray(0,4).toString('hex')+' bytes='+latestPlain.length);
+ } catch(e) { check('latest feed cover decrypt',false,String(e)); }
+}else check('latest feed cover decrypt',false,'first latest item has no cover URL');
 const second=await call('feed','latest',{page:2});
 check('latest feed page 2',Array.isArray(second.items)&&second.items.length>0,'items='+(second.items?.length||0));
 const original=await call('feed','original',{page:1});
