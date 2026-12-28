@@ -155,7 +155,7 @@ function parsePage(data,page) {
     const title=String(x?.title||'').trim();
     if(id==null||!title)return null;
     const tags=Array.isArray(x.tags)?x.tags.map(String):[];
-    return {id:String(id),title,cover:safeCover(x.cover),coverAspect:9/16,
+    return {id:String(id),title,cover:safeCover(x.cover||x.cover_url||x.poster||x.poster_url||x.image||x.image_url||x.pic||x.thumb||x.thumbnail),coverAspect:9/16,
       subtitle:String(x.badge||x.cate_name||'').trim()||undefined,
       tags:tags.length?tags:undefined};
   }).filter(Boolean);
