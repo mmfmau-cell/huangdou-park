@@ -301,7 +301,7 @@ async function detailFromHtml(plugin,id) {
 Park.register({
   key:'huangguoai_duanju',
   name:'黄果短剧（huangguoai.com）',
-  version:'0.1.5',
+  version:'0.1.6',
   minAppVersion:'0.9.2',
   type:'video',
   category:'aiDrama',
