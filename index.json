@@ -94,12 +94,11 @@
     {
       "key": "chengguo_duanju",
       "name": "橙果短剧",
-      "version": "0.1.7",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
-      "description": "移除原生媒体不允许的 User-Agent 请求头，规范播放源字段。",
+      "description": "0.2.0：参考橙果 Nuxt 1.0.5 源码重构；恢复官网栏目与分页，移植加密搜索、详情解析和 HLS 会话播放。",
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/chengguo-duanju.js",
-      "apiVersion": 2,
-      "sha256": "3f2361bb6f7040bd68565ab67e8e20045062e1113e8a221a8accef7fc54f5860"
+      "apiVersion": 2
     }
   ]
 }
