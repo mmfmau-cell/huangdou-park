@@ -471,8 +471,11 @@ Park.register({
       if (media.web_playable === false || media.action === 'download_app' || data.web_playable === false || data.action === 'download_app') throw Park.error('BLOCKED', '这一集由原站限制为应用内播放，插件不会绕过该限制');
       const raw = clean(media.source_url || media.h265_url || media.play_url || media.url);
       if (raw) {
-        const checked = checkedMediaUrl(raw), isMp4 = /\.mp4(?:$|\?)/i.test(checked) || clean(media.format).toLowerCase() === 'mp4';
-        return [{ quality: Number(media.quality) || 1080, label: clean(media.label || media.quality_label) || (isMp4 ? 'MP4' : '原站 HLS'), url: checked, format: isMp4 ? 'mp4' : 'hls', preferred: true, headers: { Origin: SITE } }];
+        const checked = checkedMediaUrl(raw);
+        if (/\.mp4(?:$|\?)/i.test(checked) || clean(media.format).toLowerCase() === 'mp4') {
+          throw Park.error('UNSUPPORTED', '原站返回了 MP4 直链；当前橙果插件按 HLS 播放模式配置，暂不处理该格式');
+        }
+        return [{ quality: Number(media.quality) || 1080, label: clean(media.label || media.quality_label) || '原站 HLS', url: checked, format: 'hls', preferred: true, headers: { Origin: SITE } }];
       }
       apiError = Park.error('PARSE', '单集接口没有返回可识别的播放地址');
     } catch (e) {
