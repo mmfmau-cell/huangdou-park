@@ -3,6 +3,7 @@
 // 业务接口、签名与字段映射沿用上游；宿主 API 已改为 Park.register。
 const SITE = 'https://chengguodj.com';
 const API = 'https://api2.chengguodj.com';
+const MOBILE_UA = 'Mozilla/5.0 (Linux; Android 10; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Mobile Safari/537.36';
 const CRYPT_KEY = '2acf7e91e9864673';
 const CRYPT_IV = '1c29882d3ddfcfd6';
 const SIGN_KEY = '5589d41f92a597d016b037ac37db243d';
@@ -236,7 +237,7 @@ function pageResult(data, page, hasNextOverride) {
   return { items, page, totalPages: Number.isFinite(totalPages) ? totalPages : undefined, hasNext: items.length > 0 && hasNext };
 }
 async function apiData(plugin, path, body, jsonBody) {
-  let payload, headers = { Accept: 'application/json', Origin: SITE };
+  let payload, headers = { Accept: 'application/json', Origin: SITE, Referer: SITE + '/', 'User-Agent': MOBILE_UA };
   if (jsonBody) {
     headers['Content-Type'] = 'application/json';
     payload = JSON.stringify(body || {});
@@ -312,7 +313,7 @@ async function pageStream(plugin, slug, episode) {
   const pageUrl = SITE + '/play/' + encodeURIComponent(slug) + '/' + encodeURIComponent(episode);
   const response = await plugin.http.request({
     url: pageUrl, method: 'GET',
-    headers: { Accept: 'text/html,application/xhtml+xml', Referer: SITE + '/' },
+    headers: { Accept: 'text/html,application/xhtml+xml', Referer: SITE + '/', 'User-Agent': MOBILE_UA },
     timeout: 20000
   });
   if (!response.ok) throw Park.error('HTTP', '橙果播放页返回 HTTP ' + response.status);
@@ -439,7 +440,7 @@ Park.register({
         const isMp4 = /\.mp4(?:$|\?)/i.test(checked) || clean(media.format).toLowerCase() === 'mp4';
         return [{
           label: '原站 API 线路', url: checked, format: isMp4 ? 'mp4' : 'hls',
-          preferred: true, headers: { Referer: SITE + '/', Origin: SITE }
+          preferred: true, headers: { Referer: SITE + '/', Origin: SITE, 'User-Agent': MOBILE_UA }
         }];
       }
       apiError = Park.error('PARSE', '单集接口没有返回可识别的播放地址');
