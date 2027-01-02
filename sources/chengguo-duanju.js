@@ -15,8 +15,9 @@ const CHANNELS = [
   { code: 'manju', name: 'AI漫剧' }
 ];
 const MEDIA_HOSTS = [
-  'hls.ohjzmm.cn', 'hls.wobiuy.cn', 'imgpublic.ycomesc.live',
-  'pic.gyezbp.cn', 'pic.mmgbaa.cn'
+  'hls.ohjzmm.cn', 'hls.wobiuy.cn', 'mts.hhjd.mobi',
+  'tx-vv.doudou520.online', 'ts.zhixunkeji.xyz',
+  'imgpublic.ycomesc.live', 'pic.gyezbp.cn', 'pic.mmgbaa.cn'
 ];
 const COVER_KEY = 'f5d965df75336270';
 const COVER_IV = '97b60394abc2fbe1';
@@ -284,13 +285,13 @@ function episodeRows(data) {
 Park.register({
   key: 'chengguo_duanju',
   name: '橙果短剧',
-  version: '0.1.2',
+  version: '0.1.3',
   minAppVersion: '0.15.6',
   type: 'video',
   category: 'aiDrama',
-  description: '橙果短剧官方站适配；首页、五个频道、搜索、详情和 HLS 播放。',
+  description: '橙果短剧官方站适配；首页、五个频道、搜索、详情和 HLS 播放，补齐采集确认的 CDN 媒体域名授权。',
   homepage: SITE + '/',
-  domains: ['chengguodj.com', 'api2.chengguodj.com'],
+  domains: ['chengguodj.com', 'api2.chengguodj.com', 'hls.wobiuy.cn', 'mts.hhjd.mobi', 'tx-vv.doudou520.online', 'ts.zhixunkeji.xyz'],
   linkPatterns: ['(?:www\\\\.)?chengguodj\\\\.com/(?:drama|play)/([A-Za-z0-9_-]+)'],
   idPattern: '^[A-Za-z0-9_-]+$',
   network: { mode: 'native' },
