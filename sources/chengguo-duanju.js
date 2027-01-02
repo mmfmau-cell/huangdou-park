@@ -328,11 +328,11 @@ function episodeRows(data) {
 Park.register({
   key: 'chengguo_duanju',
   name: '橙果短剧',
-  version: '0.1.5',
+  version: '0.1.6',
   minAppVersion: '0.15.6',
   type: 'video',
   category: 'aiDrama',
-  description: '0.1.5：保留加密 API 播放解析，新增原站 Nuxt 播放页 m3u8 备用提取。',
+  description: '0.1.6：修正播放失败时的错误类型，显示 API 与网页备用解析的具体原因。',
   homepage: SITE + '/',
   domains: ['chengguodj.com', 'api2.chengguodj.com', 'hls.wobiuy.cn', 'mts.hhjd.mobi', 'tx-vv.doudou520.online', 'ts.zhixunkeji.xyz'],
   linkPatterns: ['(?:www\\\\.)?chengguodj\\\\.com/(?:drama|play)/([A-Za-z0-9_-]+)'],
@@ -458,7 +458,7 @@ Park.register({
     } catch (pageError) {
       const reason = apiError && apiError.message ? apiError.message : 'API 播放地址获取失败';
       const fallback = pageError && pageError.message ? pageError.message : '网页播放页解析失败';
-      throw Park.error('UNSUPPORTED', '橙果播放地址获取失败；API：' + reason + '；网页备用：' + fallback);
+      throw Park.error('PARSE', '橙果播放地址获取失败；API：' + reason + '；网页备用：' + fallback);
     }
   }
 });
