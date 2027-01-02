@@ -3,6 +3,7 @@ import { loadSource, probeImage } from '/tmp/Hentai-Park/tools/source-runner/hos
 
 const { manifest, call } = await loadSource('chengguo-duanju.js');
 assert.equal(manifest.key, 'chengguo_duanju');
+assert.equal(manifest.version, '0.1.5');
 assert.equal(manifest.type, 'video');
 assert.equal(manifest.media?.mode, 'native');
 assert.equal(manifest.media?.scope, 'session');
