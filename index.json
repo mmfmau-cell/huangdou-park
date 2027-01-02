@@ -98,7 +98,8 @@
       "minAppVersion": "0.15.6",
       "description": "0.1.6：修正播放失败时的错误类型，显示 API 与网页备用解析的具体原因。",
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/chengguo-duanju.js",
-      "apiVersion": 2
+      "apiVersion": 2,
+      "sha256": "3f2361bb6f7040bd68565ab67e8e20045062e1113e8a221a8accef7fc54f5860"
     }
   ]
 }
