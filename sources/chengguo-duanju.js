@@ -8,12 +8,14 @@ const CRYPT_KEY = '2acf7e91e9864673';
 const CRYPT_IV = '1c29882d3ddfcfd6';
 const SIGN_KEY = '5589d41f92a597d016b037ac37db243d';
 const CRYPT_VER = 'v0';
-const CHANNELS = [
-  { code: 'yuanchuang', name: '橙果原创' },
-  { code: 'aiduanju', name: 'AI短剧' },
-  { code: 'zhenren', name: '真人短剧' },
-  { code: 'mogai', name: 'AI魔改' },
-  { code: 'manju', name: 'AI漫剧' }
+const CATS = [
+  { id: 'new', name: '最近更新', path: '/', mode: 'none' },
+  { id: 'zhenren', name: '真人短剧', path: '/zhenren', mode: 'none' },
+  { id: 'aiduanju', name: 'AI短剧', path: '/aiduanju', mode: 'none' },
+  { id: 'manju', name: 'AI漫剧', path: '/manju', mode: 'none' },
+  { id: 'mogai', name: 'AI魔改', path: '/mogai', mode: 'none' },
+  { id: 'yuanchuang', name: '原创', path: '/yuanchuang', mode: 'none' },
+  { id: 'browse', name: '全部作品', path: '/browse', mode: 'pageN' }
 ];
 const MEDIA_HOSTS = [
   'hls.ohjzmm.cn', 'hls.wobiuy.cn', 'mts.hhjd.mobi',
