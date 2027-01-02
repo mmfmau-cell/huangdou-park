@@ -285,14 +285,14 @@ function extractPageStream(html) {
     .replace(/\\u0026/g, '&')
     .replace(/&amp;/g, '&');
   const candidates = [];
-  const fieldRe = /"(?:source_url|h265_url|play_url|url)"\\s*:\\s*"([^"]+)"/gi;
+  const fieldRe = /"(?:source_url|h265_url|play_url|url)"\s*:\s*"([^"]+)"/gi;
   let match;
   while ((match = fieldRe.exec(raw))) candidates.push(match[1]);
-  const urlRe = /https?:[^\\s"'<>\\\\]+?\\.m3u8(?:\\?[^\\s"'<>\\\\]*)?/gi;
+  const urlRe = /https?:\/\/[^\s"'<>\\]+?\.m3u8(?:\?[^\s"'<>\\]*)?/gi;
   while ((match = urlRe.exec(raw))) candidates.push(match[0]);
   for (const value of candidates) {
     const url = value.replace(/\\\\u0026/g, '&').replace(/\\\\\//g, '/').replace(/\\\\u003d/gi, '=');
-    if (/^https:\\/\\//i.test(url) && /\\.m3u8(?:$|[?#])/i.test(url)) return url;
+    if (/^https:\/\//i.test(url) && /\.m3u8(?:$|[?#])/i.test(url)) return url;
   }
   return '';
 }
@@ -436,7 +436,7 @@ Park.register({
       const raw = clean(media.source_url || media.h265_url || media.play_url || media.url);
       if (raw) {
         const checked = checkedMediaUrl(raw);
-        const isMp4 = /\\.mp4(?:$|\\?)/i.test(checked) || clean(media.format).toLowerCase() === 'mp4';
+        const isMp4 = /\.mp4(?:$|\?)/i.test(checked) || clean(media.format).toLowerCase() === 'mp4';
         return [{
           label: '原站 API 线路', url: checked, format: isMp4 ? 'mp4' : 'hls',
           preferred: true, headers: { Referer: SITE + '/', Origin: SITE }
