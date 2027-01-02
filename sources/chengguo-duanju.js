@@ -328,11 +328,11 @@ function episodeRows(data) {
 Park.register({
   key: 'chengguo_duanju',
   name: '橙果短剧',
-  version: '0.1.6',
+  version: '0.1.7',
   minAppVersion: '0.15.6',
   type: 'video',
   category: 'aiDrama',
-  description: '0.1.6：修正播放失败时的错误类型，显示 API 与网页备用解析的具体原因。',
+  description: '0.1.7：移除原生媒体不允许的 User-Agent 请求头，规范播放源字段。',
   homepage: SITE + '/',
   domains: ['chengguodj.com', 'api2.chengguodj.com', 'hls.wobiuy.cn', 'mts.hhjd.mobi', 'tx-vv.doudou520.online', 'ts.zhixunkeji.xyz'],
   linkPatterns: ['(?:www\\\\.)?chengguodj\\\\.com/(?:drama|play)/([A-Za-z0-9_-]+)'],
@@ -439,8 +439,8 @@ Park.register({
         const checked = checkedMediaUrl(raw);
         const isMp4 = /\.mp4(?:$|\?)/i.test(checked) || clean(media.format).toLowerCase() === 'mp4';
         return [{
-          label: '原站 API 线路', url: checked, format: isMp4 ? 'mp4' : 'hls',
-          preferred: true, headers: { Referer: SITE + '/', Origin: SITE, 'User-Agent': MOBILE_UA }
+          quality: 1080, label: '原站 API 线路', url: checked, format: isMp4 ? 'mp4' : 'hls',
+          preferred: true, headers: { Referer: SITE + '/', Origin: SITE }
         }];
       }
       apiError = Park.error('PARSE', '单集接口没有返回可识别的播放地址');
@@ -452,7 +452,7 @@ Park.register({
     try {
       const checked = await pageStream(this, slug, chosen);
       return [{
-        label: '原站网页备用线路', url: checked, format: 'hls',
+        quality: 1080, label: '原站网页备用线路', url: checked, format: 'hls',
         preferred: true, headers: { Referer: SITE + '/', Origin: SITE }
       }];
     } catch (pageError) {
