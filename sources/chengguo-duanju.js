@@ -285,17 +285,17 @@ function episodeRows(data) {
 Park.register({
   key: 'chengguo_duanju',
   name: '橙果短剧',
-  version: '0.1.3',
+  version: '0.1.4',
   minAppVersion: '0.15.6',
   type: 'video',
   category: 'aiDrama',
-  description: '橙果短剧官方站适配；首页、五个频道、搜索、详情和 HLS 播放，补齐采集确认的 CDN 媒体域名授权。',
+  description: '橙果短剧官方站适配；切换原生 HLS 网络请求，避免浏览器跨域限制。',
   homepage: SITE + '/',
   domains: ['chengguodj.com', 'api2.chengguodj.com', 'hls.wobiuy.cn', 'mts.hhjd.mobi', 'tx-vv.doudou520.online', 'ts.zhixunkeji.xyz'],
   linkPatterns: ['(?:www\\\\.)?chengguodj\\\\.com/(?:drama|play)/([A-Za-z0-9_-]+)'],
   idPattern: '^[A-Za-z0-9_-]+$',
   network: { mode: 'native' },
-  media: { mode: 'browser', scope: 'session', origin: SITE },
+  media: { mode: 'native', scope: 'session', origin: SITE },
   imageNetwork: {
     mode: 'browser', origin: SITE,
     domains: ['pic.gyezbp.cn', 'pic.mmgbaa.cn', 'imgpublic.ycomesc.live']
