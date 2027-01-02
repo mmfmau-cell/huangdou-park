@@ -272,7 +272,7 @@ async function apiData(plugin, path, body, jsonBody) {
     if (e && e.code) throw e;
     throw Park.error('PARSE', '橙果接口数据解密失败');
   }
-  if (!parsed || parsed.success === false || (parsed.errcode && parsed.errcode !== 0)) throw Park.error('HTTP', clean(parsed && parsed.error && parsed.error.message) || '橙果接口请求失败');
+  if (!parsed || parsed.success === false || (parsed.errcode !== undefined && Number(parsed.errcode) !== 0)) throw Park.error('HTTP', clean(parsed && parsed.error && parsed.error.message) || '橙果接口请求失败');
   return parsed.data !== undefined ? parsed.data : parsed;
 }
 function nuxtArray(html) {
@@ -400,14 +400,14 @@ Park.register({
   category: 'aiDrama',
   description: '0.2.0：参考橙果 Nuxt 1.0.5 源码重构；恢复官网栏目与分页，移植加密搜索、详情解析和 HLS 会话播放。',
   homepage: SITE + '/',
-  domains: ['11.mbghlkyl.cc', 'pic.tukqxb.cn'],
+  domains: ['11.mbghlkyl.cc', 'chengguodj.com', 'api2.chengguodj.com', 'pic.tukqxb.cn'],
   linkPatterns: ['(?:www\\\\.)?chengguodj\\\\.com/(?:drama|play)/([A-Za-z0-9_-]+)'],
   idPattern: '^[A-Za-z0-9_-]+$',
   network: { mode: 'native' },
   media: { mode: 'browser', scope: 'session', origin: SITE },
   imageNetwork: {
     mode: 'browser', origin: SITE,
-    domains: ['pic.tukqxb.cn']
+    domains: ['11.mbghlkyl.cc', 'pic.tukqxb.cn']
   },
   imageDecrypt: { type: 'aes-cbc', key: COVER_KEY, iv: COVER_IV },
   browseLayout: 'grid',
