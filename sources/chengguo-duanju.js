@@ -291,7 +291,7 @@ function extractPageStream(html) {
   const urlRe = /https?:\/\/[^\s"'<>\\]+?\.m3u8(?:\?[^\s"'<>\\]*)?/gi;
   while ((match = urlRe.exec(raw))) candidates.push(match[0]);
   for (const value of candidates) {
-    const url = value.replace(/\\\\u0026/g, '&').replace(/\\\\\//g, '/').replace(/\\\\u003d/gi, '=');
+    const url = value.replace(/\\u0026/g, '&').replace(/\\\//g, '/').replace(/\\u003d/gi, '=');
     if (/^https:\/\//i.test(url) && /\.m3u8(?:$|[?#])/i.test(url)) return url;
   }
   return '';
@@ -426,7 +426,7 @@ Park.register({
       if (!rows.length) throw Park.error('NOT_FOUND', '橙果作品没有可播放剧集');
       chosen = String(Number(rows[0].number));
     }
-    if (!/^\\d+$/.test(chosen)) throw Park.error('INVALID_ID', '橙果剧集编号无效');
+    if (!/^\d+$/.test(chosen)) throw Park.error('INVALID_ID', '橙果剧集编号无效');
 
     let apiError = null;
     try {
