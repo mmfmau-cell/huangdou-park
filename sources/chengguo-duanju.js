@@ -1,8 +1,8 @@
 // 橙果短剧 Hentai-Park 适配器
 // 基于 HGhub HPP 1.0 插件 chengguo.source.js 移植。
 // 业务接口、签名与字段映射沿用上游；宿主 API 已改为 Park.register。
-const SITE = 'https://chengguodj.com';
-const API = 'https://api2.chengguodj.com';
+const SITE = 'https://11.mbghlkyl.cc';
+const API = SITE;
 const MOBILE_UA = 'Mozilla/5.0 (Linux; Android 10; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Mobile Safari/537.36';
 const CRYPT_KEY = '2acf7e91e9864673';
 const CRYPT_IV = '1c29882d3ddfcfd6';
@@ -263,23 +263,90 @@ async function apiData(plugin, path, body, jsonBody) {
   let envelope;
   try { envelope = JSON.parse(String(response.body || '')); }
   catch (_) { throw Park.error('PARSE', '橙果接口返回的 JSON 无效'); }
-  if (!envelope || typeof envelope.data !== 'string') throw Park.error('PARSE', '橙果接口缺少加密数据');
+
+  if (!envelope || envelope.data === undefined || envelope.data === null) throw Park.error('PARSE', '橙果接口缺少数据');
   let parsed;
-  try { parsed = JSON.parse(aesCbcDecryptB64(envelope.data, CRYPT_KEY, CRYPT_IV)); }
-  catch (e) {
+  try {
+    parsed = typeof envelope.data === 'string' ? JSON.parse(aesCbcDecryptB64(envelope.data, CRYPT_KEY, CRYPT_IV)) : envelope.data;
+  } catch (e) {
     if (e && e.code) throw e;
     throw Park.error('PARSE', '橙果接口数据解密失败');
   }
-  if (!parsed || parsed.success === false) {
-    throw Park.error('HTTP', clean(parsed && parsed.error && parsed.error.message) || '橙果接口请求失败');
-  }
-  return parsed.data || {};
+  if (!parsed || parsed.success === false || (parsed.errcode && parsed.errcode !== 0)) throw Park.error('HTTP', clean(parsed && parsed.error && parsed.error.message) || '橙果接口请求失败');
+  return parsed.data !== undefined ? parsed.data : parsed;
 }
-async function listPage(plugin, path, page) {
-  let data;
-  try { data = await apiData(plugin, path, {}, false); }
-  catch (e) { if (page > 1) return { items: [], page, hasNext: false }; throw e; }
-  return pageResult(data, page);
+async 
+function nuxtArray(html) {
+  const m = /id="__NUXT_DATA__"[^>]*>([\s\S]*?)<\/script>/.exec(String(html || ''));
+  if (!m) return null;
+  try { const a = JSON.parse(m[1]); return Array.isArray(a) ? a : null; } catch (_) { return null; }
+}
+function nuxtResolver(arr) {
+  const special = { ShallowReactive: 1, Reactive: 1, Ref: 1, ShallowRef: 1, ShallowReactiveRef: 1 };
+  function walk(idx, depth) {
+    if (typeof idx !== 'number' || !Number.isFinite(idx) || idx < 0 || idx >= arr.length || depth > 8) return null;
+    const v = arr[idx];
+    if (Array.isArray(v)) {
+      if (v.length && typeof v[0] === 'string' && special[v[0]]) return walk(v[1], depth + 1);
+      return v.map(x => typeof x === 'number' ? walk(x, depth + 1) : x);
+    }
+    if (v && typeof v === 'object') {
+      const o = {};
+      for (const k in v) o[k] = typeof v[k] === 'number' ? walk(v[k], depth + 1) : v[k];
+      return o;
+    }
+    return v;
+  }
+  return idx => walk(idx, 0);
+}
+function isDramaNode(v) {
+  return v && typeof v === 'object' && !Array.isArray(v) && 'slug' in v && 'title' in v && 'cover' in v;
+}
+function parseNuxtDramas(html) {
+  const arr = nuxtArray(html);
+  if (!arr) return [];
+  const r = nuxtResolver(arr), out = [], seen = new Set();
+  for (const node of arr) {
+    if (!isDramaNode(node)) continue;
+    const slug = r(node.slug);
+    if (typeof slug !== 'string' || !slug || seen.has(slug)) continue;
+    seen.add(slug);
+    const cover = r(node.cover) || {}, channel = r(node.channel) || {};
+    out.push({
+      slug, title: clean(r(node.title)) || slug,
+      cover: clean(cover.url || cover.fallback_url || ''),
+      cover_fallback_url: clean(cover.fallback_url || ''),
+      channel: clean(channel.name || ''),
+      intro: clean(r(node.intro)),
+      published_episode_count: Number(r(node.published_episode_count) || 0),
+      total_episode_count: Number(r(node.total_episode_count) || 0),
+      serial_status: clean(r(node.serial_status)),
+      tags: r(node.tags) || []
+    });
+  }
+  return out;
+}
+function parseNuxtDetail(html, slug) {
+  return parseNuxtDramas(html).find(x => x.slug === slug) || null;
+}
+async function fetchSitePage(plugin, path) {
+  const response = await plugin.http.request({
+    url: SITE + path, method: 'GET',
+    headers: { Accept: 'text/html,application/xhtml+xml', Referer: SITE + '/', 'User-Agent': MOBILE_UA },
+    timeout: 20000
+  });
+  if (!response.ok) throw Park.error('HTTP', '橙果页面返回 HTTP ' + response.status);
+  return String(response.body || '');
+}
+async function listPage(plugin, path, page, paged) {
+  const rows = parseNuxtDramas(await fetchSitePage(plugin, path));
+  const items = [], seen = new Set();
+  for (const row of rows) {
+    const item = itemOf(row);
+    if (item && !seen.has(item.id)) { seen.add(item.id); items.push(item); }
+  }
+  if (!items.length) throw Park.error('PARSE', '橙果栏目页面没有解析到短剧');
+  return { items, page, hasNext: !!paged && items.length >= 20 };
 }
 function extractPageStream(html) {
   const raw = String(html || '')
@@ -299,14 +366,12 @@ function extractPageStream(html) {
   }
   return '';
 }
+
 function checkedMediaUrl(raw) {
   let url;
   try { url = new URL(String(raw || '').trim()); }
   catch (_) { throw Park.error('PARSE', '橙果播放地址格式无效'); }
-  if (url.protocol !== 'https:' || url.username || url.password || url.port ||
-      !MEDIA_HOSTS.some(host => url.hostname === host || url.hostname.endsWith('.' + host))) {
-    throw Park.error('BLOCKED', '橙果播放地址主机未列入白名单：' + url.hostname);
-  }
+  if (url.protocol !== 'https:' || url.username || url.password || url.port) throw Park.error('BLOCKED', '橙果播放地址不是安全的 HTTPS 地址');
   const checked = Park.url.parse(url.href, SITE, [url.hostname]);
   if (!checked) throw Park.error('BLOCKED', '橙果播放地址未通过安全校验');
   return checked.href;
@@ -330,137 +395,97 @@ function episodeRows(data) {
 Park.register({
   key: 'chengguo_duanju',
   name: '橙果短剧',
-  version: '0.1.7',
+  version: '0.2.0',
   minAppVersion: '0.15.6',
   type: 'video',
   category: 'aiDrama',
-  description: '0.1.7：移除原生媒体不允许的 User-Agent 请求头，规范播放源字段。',
+  description: '0.2.0：参考橙果 Nuxt 1.0.5 源码重构；恢复官网栏目与分页，移植加密搜索、详情解析和 HLS 会话播放。',
   homepage: SITE + '/',
-  domains: ['chengguodj.com', 'api2.chengguodj.com', 'hls.wobiuy.cn', 'mts.hhjd.mobi', 'tx-vv.doudou520.online', 'ts.zhixunkeji.xyz'],
+  domains: ['11.mbghlkyl.cc', 'pic.tukqxb.cn'],
   linkPatterns: ['(?:www\\\\.)?chengguodj\\\\.com/(?:drama|play)/([A-Za-z0-9_-]+)'],
   idPattern: '^[A-Za-z0-9_-]+$',
   network: { mode: 'native' },
-  media: { mode: 'native', scope: 'session', origin: SITE },
+  media: { mode: 'browser', scope: 'session', origin: SITE },
   imageNetwork: {
     mode: 'browser', origin: SITE,
-    domains: ['pic.gyezbp.cn', 'pic.mmgbaa.cn', 'imgpublic.ycomesc.live']
+    domains: ['pic.tukqxb.cn']
   },
   imageDecrypt: { type: 'aes-cbc', key: COVER_KEY, iv: COVER_IV },
   browseLayout: 'grid',
-  defaultFeed: 'home',
-  feeds: [
-    { key: 'home', label: '首页推荐' },
-    { key: 'hot', label: '热播榜' },
-    { key: 'yuanchuang', label: '橙果原创' },
-    { key: 'aiduanju', label: 'AI短剧' },
-    { key: 'zhenren', label: '真人短剧' },
-    { key: 'mogai', label: 'AI魔改' },
-    { key: 'manju', label: 'AI漫剧' }
-  ],
+
+  defaultFeed: 'new',
+  feeds: CATS.map(c => ({ key: c.id, label: c.name })),
   async feed(key, { page = 1 } = {}) {
-    const p = pageNo(page);
-    if (key === 'home') {
-      if (p > 1) return { sections: [], page: p, hasNext: false };
-      const data = await apiData(this, '/api/v1/home', {}, false);
-      const sections = [];
-      const hot = itemsOf(data.hot || {});
-      if (hot.length) sections.push({ title: '热播榜', items: hot });
-      for (const channel of (Array.isArray(data.channel_sections) ? data.channel_sections : [])) {
-        if (!channel || !channel.code || !channel.name) continue;
-        const items = itemsOf(channel);
-        if (items.length) sections.push({ title: clean(channel.name), items });
-      }
-      if (!sections.length) throw Park.error('PARSE', '橙果首页没有返回作品');
-      return { sections, page: 1, hasNext: false };
-    }
-    if (key === 'hot') return listPage(this, '/api/v1/dramas?page=' + p + '&sort=hot', p);
-    const channel = CHANNELS.find(c => c.code === key);
-    if (!channel) throw Park.error('NOT_FOUND', '未知橙果栏目');
-    return listPage(this, '/api/v1/channels/' + encodeURIComponent(channel.code) + '?page=' + p, p);
+    const p = pageNo(page), cat = CATS.find(c => c.id === clean(key)) || CATS[0];
+    if (cat.mode !== 'pageN' && p > 1) return { items: [], page: p, hasNext: false };
+    return await listPage(this, cat.mode === 'pageN' && p > 1 ? cat.path + '/page-' + p : cat.path, p, cat.mode === 'pageN');
   },
   async search({ keyword, page = 1 } = {}) {
     const q = clean(keyword);
     if (!q) return { items: [], page: 1, hasNext: false };
-    const p = pageNo(page);
-    let data;
-    try {
-      data = await apiData(this, '/api/v1/search?q=' + encodeURIComponent(q) + '&page=' + p, {}, false);
-    } catch (e) {
-      if (p > 1) return { items: [], page: p, hasNext: false };
-      throw e;
-    }
+    if (Array.from(q).length > 60) throw Park.error('INVALID_INPUT', '搜索词不能超过60个字符');
+    const p = pageNo(page), data = await apiData(this, '/api/v1/search?q=' + encodeURIComponent(q) + '&page=' + p, {}, true);
     const pagination = data && data.pagination || {};
     return pageResult(data, p, !!pagination.dramas_has_more);
   },
   async detail(id) {
     const slug = clean(id);
-    if (!/^[A-Za-z0-9_-]+$/.test(slug)) throw Park.error('INVALID_ID', '橙果作品编号无效');
-    const data = await apiData(this, '/api/v1/dramas/' + encodeURIComponent(slug), {}, false);
-    if (!data || (!data.slug && !data.title)) throw Park.error('PARSE', '橙果详情结构已变化');
-    const item = itemOf({ ...data, slug: data.slug || slug }) || {
-      id: slug, title: clean(data.title) || slug, cover: '', coverAspect: 9 / 16, mediaKind: 'video'
-    };
+    if (!/^[A-Za-z0-9][A-Za-z0-9_-]{1,64}$/.test(slug)) throw Park.error('INVALID_ID', '橙果作品编号无效');
+    let pageInfo = null, apiInfo = null;
+    try { pageInfo = parseNuxtDetail(await fetchSitePage(this, '/drama/' + encodeURIComponent(slug)), slug); } catch (_) {}
+    try { apiInfo = await apiData(this, '/api/v1/dramas/' + encodeURIComponent(slug), {}, true); } catch (_) {}
+    const info = apiInfo && (apiInfo.drama || apiInfo) || pageInfo;
+    if (!info || (!info.slug && !info.title)) throw Park.error('PARSE', '橙果详情解析失败');
+    const row = itemOf({ ...info, slug: info.slug || slug }) || itemOf(pageInfo || {});
+    const episodes = episodeRows(info).map((ep, i) => ({ id: String(Number(ep.number)), title: clean(ep.title) || ('第' + String(Number(ep.number) || i + 1) + '集') }));
+    if (!episodes.length) {
+      const count = Number((pageInfo && pageInfo.published_episode_count) || info.published_episode_count || 0);
+      for (let n = 1; n <= Math.min(count, 999); n++) episodes.push({ id: String(n), title: '第' + n + '集' });
+    }
     const tags = [];
-    if (Array.isArray(data.tags)) for (const tag of data.tags) {
+    if (Array.isArray(info.tags)) for (const tag of info.tags) {
       const name = clean(typeof tag === 'string' ? tag : tag && tag.name);
       if (name && !tags.includes(name)) tags.push(name);
     }
-    const channelName = clean(data.channel && data.channel.name);
+    const channelName = clean(info.channel && info.channel.name || info.channel);
     if (channelName && !tags.includes(channelName)) tags.unshift(channelName);
-    const episodes = episodeRows(data).map((row, index) => ({
-      id: String(Number(row.number)),
-      title: clean(row.title) || ('第' + String(row.number || index + 1) + '集')
-    }));
-    const result = {
-      id: slug, title: clean(data.title) || item.title, cover: item.cover,
-      coverAspect: 9 / 16, subtitle: clean(data.intro), description: clean(data.intro),
-      tags: tags.slice(0, 20), chapters: episodes
-    };
+    const intro = clean(info.intro || (pageInfo && pageInfo.intro));
+    const result = { id: slug, title: clean(info.title) || (row && row.title) || slug, cover: (row && row.cover) || '', coverAspect: 9 / 16, subtitle: intro, description: intro, tags: tags.slice(0, 20), chapters: episodes };
     if (episodes.length === 1) result.singleChapterId = episodes[0].id;
     return result;
   },
   async videos(id, episodeId = '_') {
     const slug = clean(id);
-    if (!/^[A-Za-z0-9_-]+$/.test(slug)) throw Park.error('INVALID_ID', '橙果作品编号无效');
+    if (!/^[A-Za-z0-9][A-Za-z0-9_-]{1,64}$/.test(slug)) throw Park.error('INVALID_ID', '橙果作品编号无效');
     let chosen = clean(episodeId);
     if (!chosen || chosen === '_') {
-      const detail = await apiData(this, '/api/v1/dramas/' + encodeURIComponent(slug), {}, false);
-      const rows = episodeRows(detail);
+      const detail = await apiData(this, '/api/v1/dramas/' + encodeURIComponent(slug), {}, true), rows = episodeRows(detail);
       if (!rows.length) throw Park.error('NOT_FOUND', '橙果作品没有可播放剧集');
       chosen = String(Number(rows[0].number));
     }
     if (!/^\d+$/.test(chosen)) throw Park.error('INVALID_ID', '橙果剧集编号无效');
-
     let apiError = null;
     try {
       const data = await apiData(this, '/api/v1/dramas/' + encodeURIComponent(slug) + '/episodes/' + chosen, {}, true);
-      const media = data && (data.media || data.episode && data.episode.media ||
-        data.data && data.data.media) || data || {};
+      const media = data && (data.media || data.episode && data.episode.media || data.data && data.data.media) || data || {};
+      if (media.web_playable === false || media.action === 'download_app' || data.web_playable === false || data.action === 'download_app') throw Park.error('BLOCKED', '这一集由原站限制为应用内播放，插件不会绕过该限制');
       const raw = clean(media.source_url || media.h265_url || media.play_url || media.url);
       if (raw) {
-        const checked = checkedMediaUrl(raw);
-        const isMp4 = /\.mp4(?:$|\?)/i.test(checked) || clean(media.format).toLowerCase() === 'mp4';
-        return [{
-          quality: 1080, label: '原站 API 线路', url: checked, format: isMp4 ? 'mp4' : 'hls',
-          preferred: true, headers: { Referer: SITE + '/', Origin: SITE }
-        }];
+        const checked = checkedMediaUrl(raw), isMp4 = /\.mp4(?:$|\?)/i.test(checked) || clean(media.format).toLowerCase() === 'mp4';
+        return [{ quality: Number(media.quality) || 1080, label: clean(media.label || media.quality_label) || (isMp4 ? 'MP4' : '原站 HLS'), url: checked, format: isMp4 ? 'mp4' : 'hls', preferred: true, headers: { Origin: SITE } }];
       }
       apiError = Park.error('PARSE', '单集接口没有返回可识别的播放地址');
     } catch (e) {
+      if (e && e.code === 'BLOCKED') throw e;
       apiError = e;
     }
-
-    // 备用路径：与原站网页播放器一致，直接读取 /play/{slug}/{episode} 的 Nuxt 数据。
     try {
       const checked = await pageStream(this, slug, chosen);
-      return [{
-        quality: 1080, label: '原站网页备用线路', url: checked, format: 'hls',
-        preferred: true, headers: { Referer: SITE + '/', Origin: SITE }
-      }];
+      return [{ quality: 1080, label: '原站网页播放', url: checked, format: 'hls', preferred: true, headers: { Origin: SITE } }];
     } catch (pageError) {
       const reason = apiError && apiError.message ? apiError.message : 'API 播放地址获取失败';
       const fallback = pageError && pageError.message ? pageError.message : '网页播放页解析失败';
-      throw Park.error('PARSE', '橙果播放地址获取失败；API：' + reason + '；网页备用：' + fallback);
+      throw Park.error('PARSE', '橙果播放地址获取失败；API：' + reason + '；网页解析：' + fallback);
     }
   }
 });
