@@ -275,7 +275,6 @@ async function apiData(plugin, path, body, jsonBody) {
   if (!parsed || parsed.success === false || (parsed.errcode && parsed.errcode !== 0)) throw Park.error('HTTP', clean(parsed && parsed.error && parsed.error.message) || '橙果接口请求失败');
   return parsed.data !== undefined ? parsed.data : parsed;
 }
-async 
 function nuxtArray(html) {
   const m = /id="__NUXT_DATA__"[^>]*>([\s\S]*?)<\/script>/.exec(String(html || ''));
   if (!m) return null;
