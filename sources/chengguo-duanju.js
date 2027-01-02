@@ -278,6 +278,48 @@ async function listPage(plugin, path, page) {
   catch (e) { if (page > 1) return { items: [], page, hasNext: false }; throw e; }
   return pageResult(data, page);
 }
+function extractPageStream(html) {
+  const raw = String(html || '')
+    .replace(/\\u002[fF]/g, '/')
+    .replace(/\\\//g, '/')
+    .replace(/\\u0026/g, '&')
+    .replace(/&amp;/g, '&');
+  const candidates = [];
+  const fieldRe = /"(?:source_url|h265_url|play_url|url)"\\s*:\\s*"([^"]+)"/gi;
+  let match;
+  while ((match = fieldRe.exec(raw))) candidates.push(match[1]);
+  const urlRe = /https?:[^\\s"'<>\\\\]+?\\.m3u8(?:\\?[^\\s"'<>\\\\]*)?/gi;
+  while ((match = urlRe.exec(raw))) candidates.push(match[0]);
+  for (const value of candidates) {
+    const url = value.replace(/\\\\u0026/g, '&').replace(/\\\\\//g, '/').replace(/\\\\u003d/gi, '=');
+    if (/^https:\\/\\//i.test(url) && /\\.m3u8(?:$|[?#])/i.test(url)) return url;
+  }
+  return '';
+}
+function checkedMediaUrl(raw) {
+  let url;
+  try { url = new URL(String(raw || '').trim()); }
+  catch (_) { throw Park.error('PARSE', '橙果播放地址格式无效'); }
+  if (url.protocol !== 'https:' || url.username || url.password || url.port ||
+      !MEDIA_HOSTS.some(host => url.hostname === host || url.hostname.endsWith('.' + host))) {
+    throw Park.error('BLOCKED', '橙果播放地址主机未列入白名单：' + url.hostname);
+  }
+  const checked = Park.url.parse(url.href, SITE, [url.hostname]);
+  if (!checked) throw Park.error('BLOCKED', '橙果播放地址未通过安全校验');
+  return checked.href;
+}
+async function pageStream(plugin, slug, episode) {
+  const pageUrl = SITE + '/play/' + encodeURIComponent(slug) + '/' + encodeURIComponent(episode);
+  const response = await plugin.http.request({
+    url: pageUrl, method: 'GET',
+    headers: { Accept: 'text/html,application/xhtml+xml', Referer: SITE + '/' },
+    timeout: 20000
+  });
+  if (!response.ok) throw Park.error('HTTP', '橙果播放页返回 HTTP ' + response.status);
+  const raw = extractPageStream(String(response.body || ''));
+  if (!raw) throw Park.error('PARSE', '橙果播放页未找到 m3u8 地址');
+  return checkedMediaUrl(raw);
+}
 function episodeRows(data) {
   const rows = Array.isArray(data && data.episodes) ? data.episodes : [];
   return rows.filter(row => row && Number.isFinite(Number(row.number)) && Number(row.number) >= 0);
@@ -285,11 +327,11 @@ function episodeRows(data) {
 Park.register({
   key: 'chengguo_duanju',
   name: '橙果短剧',
-  version: '0.1.4',
+  version: '0.1.5',
   minAppVersion: '0.15.6',
   type: 'video',
   category: 'aiDrama',
-  description: '橙果短剧官方站适配；切换原生 HLS 网络请求，避免浏览器跨域限制。',
+  description: '0.1.5：保留加密 API 播放解析，新增原站 Nuxt 播放页 m3u8 备用提取。',
   homepage: SITE + '/',
   domains: ['chengguodj.com', 'api2.chengguodj.com', 'hls.wobiuy.cn', 'mts.hhjd.mobi', 'tx-vv.doudou520.online', 'ts.zhixunkeji.xyz'],
   linkPatterns: ['(?:www\\\\.)?chengguodj\\\\.com/(?:drama|play)/([A-Za-z0-9_-]+)'],
@@ -384,23 +426,38 @@ Park.register({
       if (!rows.length) throw Park.error('NOT_FOUND', '橙果作品没有可播放剧集');
       chosen = String(Number(rows[0].number));
     }
-    if (!/^\d+$/.test(chosen)) throw Park.error('INVALID_ID', '橙果剧集编号无效');
-    const data = await apiData(this, '/api/v1/dramas/' + encodeURIComponent(slug) + '/episodes/' + chosen, {}, true);
-    const media = data && data.media || {};
-    const raw = clean(media.source_url);
-    if (!raw) throw Park.error('UNSUPPORTED', '橙果没有返回该集的播放地址');
-    let url;
-    try { url = new URL(raw); } catch (_) { throw Park.error('PARSE', '橙果播放地址格式无效'); }
-    if (url.protocol !== 'https:' || url.username || url.password || url.port ||
-        !MEDIA_HOSTS.some(host => url.hostname === host || url.hostname.endsWith('.' + host))) {
-      throw Park.error('BLOCKED', '橙果播放地址主机未列入白名单：' + url.hostname);
+    if (!/^\\d+$/.test(chosen)) throw Park.error('INVALID_ID', '橙果剧集编号无效');
+
+    let apiError = null;
+    try {
+      const data = await apiData(this, '/api/v1/dramas/' + encodeURIComponent(slug) + '/episodes/' + chosen, {}, true);
+      const media = data && (data.media || data.episode && data.episode.media ||
+        data.data && data.data.media) || data || {};
+      const raw = clean(media.source_url || media.h265_url || media.play_url || media.url);
+      if (raw) {
+        const checked = checkedMediaUrl(raw);
+        const isMp4 = /\\.mp4(?:$|\\?)/i.test(checked) || clean(media.format).toLowerCase() === 'mp4';
+        return [{
+          label: '原站 API 线路', url: checked, format: isMp4 ? 'mp4' : 'hls',
+          preferred: true, headers: { Referer: SITE + '/', Origin: SITE }
+        }];
+      }
+      apiError = Park.error('PARSE', '单集接口没有返回可识别的播放地址');
+    } catch (e) {
+      apiError = e;
     }
-    const checked = Park.url.parse(url.href, SITE, [url.hostname]);
-    if (!checked) throw Park.error('BLOCKED', '橙果播放地址未通过安全校验');
-    const isMp4 = /\.mp4(?:$|\?)/i.test(checked.href) || clean(media.format).toLowerCase() === 'mp4';
-    return [{
-      label: '原站线路', url: checked.href, format: isMp4 ? 'mp4' : 'hls',
-      preferred: true, headers: { Referer: SITE + '/', Origin: SITE }
-    }];
+
+    // 备用路径：与原站网页播放器一致，直接读取 /play/{slug}/{episode} 的 Nuxt 数据。
+    try {
+      const checked = await pageStream(this, slug, chosen);
+      return [{
+        label: '原站网页备用线路', url: checked, format: 'hls',
+        preferred: true, headers: { Referer: SITE + '/', Origin: SITE }
+      }];
+    } catch (pageError) {
+      const reason = apiError && apiError.message ? apiError.message : 'API 播放地址获取失败';
+      const fallback = pageError && pageError.message ? pageError.message : '网页播放页解析失败';
+      throw Park.error('UNSUPPORTED', '橙果播放地址获取失败；API：' + reason + '；网页备用：' + fallback);
+    }
   }
 });
