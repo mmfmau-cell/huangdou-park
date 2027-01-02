@@ -7,6 +7,9 @@ assert.equal(manifest.type, 'video');
 assert.equal(manifest.media?.mode, 'browser');
 assert.equal(manifest.media?.scope, 'session');
 assert.equal(manifest.media?.origin, 'https://chengguodj.com');
+for (const host of ['hls.wobiuy.cn', 'mts.hhjd.mobi', 'tx-vv.doudou520.online', 'ts.zhixunkeji.xyz']) {
+  assert.ok(manifest.domains.includes(host), 'media CDN must be authorized: ' + host);
+}
 console.log('PASS manifest', manifest.key, manifest.version);
 
 const hot = await call('feed', 'hot', { page: 1 });
