@@ -90,6 +90,15 @@
       "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/huangdou-enhanced-0.1.0.js",
       "sha256": "156ebfbc0ff33c341d87ff228ddfbc916c4cace690cd6f7f3e1332958c26713f",
       "apiVersion": 2
+    },
+    {
+      "key": "chengguo_duanju",
+      "name": "橙果短剧",
+      "version": "0.1.3",
+      "minAppVersion": "0.15.6",
+      "description": "0.1.3：补齐采集报告确认的 HLS 播放清单、密钥和视频分片 CDN 域名授权；保留原有栏目、搜索、详情和播放解析。",
+      "url": "https://raw.githubusercontent.com/mmfmau-cell/huangdou-park/main/sources/chengguo-duanju.js",
+      "apiVersion": 2
     }
   ]
 }
